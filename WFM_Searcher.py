@@ -1,4 +1,5 @@
 import datetime
+import gzip
 import json
 import os
 import sys
@@ -20,6 +21,7 @@ HEADERS = {
 MIN_INTERVAL = 0.35          # 每次請求最小間隔（秒），約 3 req/s 以下
 RETRIES = 3                  # 單一請求最多嘗試次數
 BACKOFF_BASE = 5             # 失敗後等待 5、10、20 秒
+SNAPSHOT_DIR = os.environ.get("SNAPSHOT_DIR", "data/snapshots")   # 每次執行存一份原始快照
 MAX_CONSECUTIVE_FAILS = 8    # 連續失敗幾個物品就判定被擋，直接中止
 MIN_SUCCESS_RATIO = 0.8      # 成功抓到的物品比例低於此值，就不寫入任何資料
 # =================================================
@@ -76,6 +78,28 @@ def best(orders, pick, rank=None):
     if rank is not None:
         orders = [o for o in orders if o.get("rank") == rank]
     return clean(pick(unit_price(o) for o in orders)) if orders else 0
+
+
+def save_snapshot(records, time_str, total_items, ok_count):
+    """把本次抓到的資料原樣存成 gzip JSON（不依賴 Google Sheets，之後網頁直接用）。
+    以 slug 當穩定鍵值：遊戲改名時，商品名會變但 slug 不變。"""
+    os.makedirs(SNAPSHOT_DIR, exist_ok=True)
+    fname = time_str.replace(" ", "_").replace(":", "") + ".json.gz"
+    path = os.path.join(SNAPSHOT_DIR, fname)
+    payload = {
+        "time": time_str,                 # UTC+8
+        "api_items": total_items,         # 物品清單總數
+        "fetched_ok": ok_count,           # 成功抓到的物品數
+        "fields": ["slug", "zh", "en", "tags", "sell_n", "min0_sell", "minmax_sell",
+                   "buy_n", "max0_buy", "maxmax_buy"],
+        "rows": [[r["slug"], r["name"], r["en"], r["tags"], r["sell_n"], r["min0_sell"],
+                  r["minmax_sell"], r["buy_n"], r["max0_buy"], r["maxmax_buy"]] for r in records],
+    }
+    tmp = path + ".tmp"
+    with gzip.open(tmp, "wt", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)                 # 寫完才改名，避免留下半份檔案
+    print(f"💾 快照已存：{path}（{os.path.getsize(path) / 1024:.0f} KB，{len(records)} 筆）", flush=True)
 
 
 def update_history(ws, values_by_name, time_str, fill=0):
@@ -137,6 +161,7 @@ def main():
         slug = item["slug"]
         i18n = item.get("i18n", {})
         name = (i18n.get("zh-hant") or i18n.get("en") or {}).get("name", slug)
+        en_name = (i18n.get("en") or {}).get("name", "")
         tags = item.get("tags", [])
 
         data_item = get_json(f"{API_BASE}/orders/item/{slug}")
@@ -171,7 +196,7 @@ def main():
             continue
 
         records.append({
-            "name": name,
+            "slug": slug, "en": en_name, "name": name,
             "sell_n": len(sell_orders), "min0_sell": min0_sell, "minmax_sell": minmax_sell,
             "buy_n": len(buy_orders), "max0_buy": max0_buy, "maxmax_buy": maxmax_buy,
             "tags": tags,
@@ -187,6 +212,12 @@ def main():
     if ok_count / len(items) < MIN_SUCCESS_RATIO or not records:
         sys.exit(f"❌ 成功率過低（{ok_count}/{len(items)}），資料不可信，"
                  f"中止，不寫入「匯入」表與歷史表")
+
+    # ---------- 3.5 先存快照（Sheets 寫入失敗也不會丟資料；快照失敗不影響 Sheets） ----------
+    try:
+        save_snapshot(records, time_str, len(items), ok_count)
+    except Exception as e:
+        print(f"⚠️ 快照寫入失敗（不影響後續寫入試算表）：{e}", flush=True)
 
     # ---------- 4. 寫入「匯入」表 ----------
     worksheet = sh.worksheet("匯入")
