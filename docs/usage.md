@@ -26,9 +26,11 @@ GitHub Actions 每 12 小時自動執行
 | reputation.csv | 各聲望來源的商品、聲望值、最高等級額外倍數 (只有第一欄有字的列是來源標題) |
 | source_class.csv | 每個商品的標籤與入手方式 1~9 |
 | arcane_list.csv / arcane_convert.csv | 豆卡名單 (最高等級、稀有度) 與核心換算表 |
+| arcane_special.csv | 特殊 MOD (安魂／防毒／效價) 的專用換算：每一級可兌換的核心。名單上的商品先照這張表算，沒列的才用稀有度；這些是消耗品，不算投入量 |
+| rep_sources.csv | 集團聲望排行與概覽只保留這裡列出的入手方式 (一行一個)；刪掉檔案或清空則不過濾 |
 | plains.csv | 平原資源商品 |
 | exchange.csv / exchange_resource.csv | 兌換商品與所需兌換數、各兌換物的資源效率 |
-| augment.csv / augment_sources.csv、vault.csv / vault_sources.csv | 商品、抽取機率、需兌換數、期望值來源清單 |
+| augment.csv / augment_sources.csv、vault.csv / vault_sources.csv | 商品、抽取機率、需兌換數、期望值來源清單 (儲藏箱頁只用抽取機率與期望值，不使用需兌換數) |
 | nightwave_baro.csv | 午夜電波與 Baro 的商品與花費 (來源欄決定放哪一頁) |
 | lang_table.csv | 語言對照表 (繁／簡／英)。**新商品不用再手動加**：建置時會從快照自動補 (簡體優先用 API 提供的名稱，沒有就用 OpenCC 轉換)。這個檔案只用來「覆蓋」自動結果，例如某個簡體名稱轉得不對，就在這裡改，手動填的值永遠優先 |
 | src_names.csv | 來源、陣營、任務等名稱的繁／簡／英 |

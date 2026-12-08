@@ -79,6 +79,18 @@ def page_rep(cx):
         items.append((a, rn(L), rn(M)))
     hdr = ['商品名', '聲望', '額外倍數(滿等)', '掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '價差(0等)', '價差(滿等)', '每白金聲望(0等)', '每白金聲望(滿等)']
     main = {'id': 'main', 'title': '商品明細(依聲望來源)', 'cols': [{'l': '聲望來源'}] + [{'l': h} for h in hdr], 'rows': rows, 'groupCol': 0, 'key': [12, 13]}
+    # 只保留 manual/rep_sources.csv 列出的入手方式 (檔案不存在或是空的就不過濾)
+    allow = set()
+    fp = os.path.join(cx.M, 'rep_sources.csv')
+    if os.path.exists(fp):
+        allow = {r[0].strip() for r in readcsv(fp) if r and r[0].strip()}
+    def pick(n):
+        """商品 n 的入手方式：取前三個裡第一個在名單內的；名單內都沒有 → None (這個商品不放進排行)"""
+        ss = [s for s in cx.sources.get(n, [''] * 9)[:3] if s]
+        if not allow: return ss[0] if ss else None
+        for s in ss:
+            if s in allow: return s
+        return None
     def rank(idx):
         first_row = {}
         for it in items:
@@ -90,13 +102,14 @@ def page_rep(cx):
         names.sort(key=lambda n: (first_row[n] is None, first_row[n] if first_row[n] is not None else 0))
         out = []
         for n in names:
-            srcs = [s for s in cx.sources.get(n, ['']) [:1] if s]
-            out.append([n, first_row[n], srcs[0] if srcs else None])
+            s = pick(n)
+            if allow and s is None: continue
+            out.append([n, first_row[n], s])
         return out
     def best(rk):
         """各入手方式最佳：V,W,X 三欄的來源，各取該來源中最小值對應的第一個商品"""
         order, seen = [], set()
-        srcs = [(n, [s for s in cx.sources.get(n, [''] * 9)[:3]]) for n, _, _ in rk]
+        srcs = [(n, [s if (not allow or s in allow) else '' for s in cx.sources.get(n, [''] * 9)[:3]]) for n, _, _ in rk]
         for col in range(3):
             for n, s in srcs:
                 if s[col] and s[col] not in seen: seen.add(s[col]); order.append(s[col])
@@ -202,7 +215,8 @@ def page_pick(cx, src, pid, name, unit):
     return {'id': pid, 'name': name, 'pick': {'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
 
 # ---------------- 賦能組合包 / 儲藏箱 ----------------
-def page_arcane_like(cx, key, pid, name, ev_bug=False):
+def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
+    """exchange=False：沒有「需兌換數」(例如儲藏箱，只有抽取機率與期望值)，不放需兌換數、價格/兌換數、排行。"""
     rows, raw_p = [], []
     for r in readcsv(os.path.join(cx.M, key + '.csv')):
         if not r[1].strip(): continue
@@ -211,10 +225,13 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False):
         V, W, X, Y = div(E, T), div(G, U), div(M, T), div(O, U)
         mulr = lambda a: (a * S) if isinstance(a, (int, float)) and isinstance(S, (int, float)) else None
         raw_p.append([mulr(V), mulr(W), mulr(X), mulr(Y)])
-        rows.append(it + [rn(S), T, U, rn(V), rn(W), rn(X), rn(Y)] + [rn(z) for z in raw_p[-1]])
-    cols = base_cols() + [col('抽取機率', None, '抽取'), col('0等', None, '需兌換數'), col('滿等', None, '需兌換數'),
-        col('0等', '週', '週 價格/兌換數'), col('滿等', '週', '週 價格/兌換數'), col('0等', '日', '日 價格/兌換數'), col('滿等', '日', '日 價格/兌換數'),
-        col('0等', '週', '週 期望值p'), col('滿等', '週', '週 期望值p'), col('0等', '日', '日 期望值p'), col('滿等', '日', '日 期望值p')]
+        if exchange: rows.append(it + [rn(S), T, U, rn(V), rn(W), rn(X), rn(Y)] + [rn(z) for z in raw_p[-1]])
+        else: rows.append(it + [rn(S)] + [rn(z) for z in raw_p[-1]])
+    cols = base_cols() + [col('抽取機率', None, '抽取')]
+    if exchange:
+        cols += [col('0等', None, '需兌換數'), col('滿等', None, '需兌換數'),
+            col('0等', '週', '週 價格/兌換數'), col('滿等', '週', '週 價格/兌換數'), col('0等', '日', '日 價格/兌換數'), col('滿等', '日', '日 價格/兌換數')]
+    cols += [col('0等', '週', '週 期望值p'), col('滿等', '週', '週 期望值p'), col('0等', '日', '日 期望值p'), col('滿等', '日', '日 期望值p')]
     main = {'id': 'main', 'title': '商品明細', 'cols': cols, 'rows': rows, 'groupCol': 0}
     ev = []
     for r in readcsv(os.path.join(cx.M, key + '_sources.csv')):
@@ -230,7 +247,7 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False):
     evb = {'id': 'ev', 'title': '各來源期望值', 'cols': [{'l': h} for h in ['來源', '週 期望值(0等)', '週 期望值(滿等)', '日 期望值(0等)', '日 期望值(滿等)']], 'rows': ev, 'groupCol': None}
     lab = ['商品名', '價格/每兌換']
     rk = panes('rk', '價格/每兌換 排行', [(rank_desc(rows, 1, 21), lab, '0等'), (rank_desc(rows, 1, 22), lab, '滿等')])
-    return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk]}
+    return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk] if exchange else [main, evb]}
 
 # ---------------- 豆卡 ----------------
 def page_endo(cx, snap_rows):
@@ -239,6 +256,19 @@ def page_endo(cx, snap_rows):
     for r in readcsv(os.path.join(cx.M, 'arcane_list.csv')):
         if r[0].strip() and cx.n(r[0].strip()) not in hand: hand[cx.n(r[0].strip())] = (num(r[1]), r[2].strip())
     conv_rows = readcsv(os.path.join(cx.M, 'arcane_convert.csv'), header=False)
+    # 特殊 MOD (安魂/防毒/效價)：稀有度都是 rare 但換算數字不同，名單上的商品「可兌換核心」先以這張表為準，
+    # 沒列在這裡的才用稀有度對照。特殊 MOD 是消耗品(預設滿等、用一次減一級)，不用投入核心，所以不算投入量。
+    special, special_rows = {}, []
+    fp = os.path.join(cx.M, 'arcane_special.csv')
+    if os.path.exists(fp):
+        for r in readcsv(fp):
+            if len(r) >= 3 and r[1].strip():
+                nm_ = cx.n(r[1].strip())
+                vals = [num(x) for x in r[2:] if x.strip() != '']
+                if nm_ and vals:
+                    special[nm_] = vals
+                    special_rows.append([r[0].strip(), r[1].strip()] + vals)
+                    hand.setdefault(nm_, (len(vals) - 1, 'rare'))
     def table(r0, r1):
         t = {}
         for r in conv_rows[r0:r1]:
@@ -258,11 +288,16 @@ def page_endo(cx, snap_rows):
             mx, rar = hand[n]
             wk = cx.weekly(n)          # [buy_n, sell_n, buy0, sell0, buymax, sellmax,...]
             d = [rn(r[4]), rn(r[5]), rn(r[6]), rn(r[7]), rn(r[8]), rn(r[9])]   # sell_n,sell0,sellmax,buy_n,buy0,buymax
-            S = lk(CORE, rar, 0); T = lk(CORE, rar, (mx if isinstance(mx, (int, float)) else 0)); U = lk(COST, rar, 0); V = lk(COST, rar, (mx if isinstance(mx, (int, float)) else 0))
+            S = lk(CORE, rar, 0); T = lk(CORE, rar, (mx if isinstance(mx, (int, float)) else 0))
+            if n in special:
+                sp_ = special[n]; S = sp_[0]; T = sp_[min(int(mx) if isinstance(mx, (int, float)) else 0, len(sp_) - 1)]
+            U = lk(COST, rar, 0); V = lk(COST, rar, (mx if isinstance(mx, (int, float)) else 0))
+            if n in special: V = None      # 特殊 MOD 是消耗品、預設就是滿等，不用投入核心 → 不算投入量
             mu = max(U if isinstance(U, (int, float)) else 0, 1)
             H, I, K, L = wk[3], wk[4], wk[2], wk[5]
             N, O, Q, R = d[1], d[2], d[4], d[5]
             vals = dict(W=div(mu, H), X=div(S, K), Y=div(V, L), Z=div(T, I), AA=div(mu, N), AB=div(S, Q), AC=div(V, O), AD=div(T, R))
+            if n in special: vals['W'] = vals['AA'] = None      # 沒有投入，投入相關的數字都不算
             items.append((n, mx, vals))
     def srt(key, only10=False):
         rows = [[n, v[key]] for n, mx, v in items if (not only10 or (mx == 10 and v[key] is not None))]
@@ -280,13 +315,14 @@ def page_endo(cx, snap_rows):
     head = [h for h in conv_rows[0][:12]]
     crow = [[num(x) if x.strip() != '' else None for x in r[:12]] for r in conv_rows if r and r[0].strip()]
     conv = {'id': 'conv', 'title': '核心換算表(可兌換/需投入)', 'cols': [{'l': h} for h in head], 'rows': crow[1:], 'groupCol': None}
+    conv2 = {'id': 'conv2', 'title': '特殊MOD換算表(安魂/防毒/效價)', 'cols': [{'l': h} for h in ['類型', '名稱', '0', '1', '2', '3']], 'rows': [r + [None] * (6 - len(r)) for r in special_rows], 'groupCol': None}
     b = [two('db', '每日 平均核心/白金 · 買', 'AD', 'AB', '滿等最高價', '0等最高價'),
          two('ds', '每日 平均核心/白金 · 賣', 'AC', 'AA', '滿等最低價', '0等最低價'),
          two('wb', '每週 平均核心/白金 · 買', 'Z', 'X', '滿等最高價', '0等最高價'),
          two('ws', '每週 平均核心/白金 · 賣', 'Y', 'W', '滿等最低價', '0等最低價'),
          ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金投入豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
          ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
-         conv]
+         conv, conv2]
     return {'id': 'endo', 'name': '豆卡表', 'layout': 'tabs', 'blocks': b}
 
 # ---------------- 概覽 (由其他頁的結果組成) ----------------
