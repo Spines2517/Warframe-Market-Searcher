@@ -52,10 +52,27 @@ for row in load_csv(os.path.join(MANUAL, 'lang_table.csv'))[1:]:
 for row in load_csv(os.path.join(MANUAL, 'src_names.csv'))[1:]:
     if row and row[0].strip() and row[0].strip() not in LT:
         LT[row[0].strip()] = ((row + ['', ''])[1].strip() or row[0].strip(), (row + ['', '', ''])[2].strip() or row[0].strip())
+# ---- 由快照自動補語言對照表：新商品不用再手動更新 (lang_table.csv 手動填的值優先) ----
+t2s_cc = OpenCC('t2s')
+n_new = n_fix = 0
+for sn in snaps[-3:]:
+    for r in sn['rows']:
+        zh, en = (r[1] or '').strip(), (r[2] or '').strip()
+        zhs = (r[10] if len(r) > 10 else '') or ''
+        zhs = zhs.strip()
+        if not zh: continue
+        if zh not in LT:
+            LT[zh] = (zhs or t2s_cc.convert(zh), en or zh); n_new += 1
+        else:
+            s0, e0 = LT[zh]
+            s1 = zhs if (zhs and s0 == zh and zhs != zh) else s0
+            e1 = en if (en and e0 == zh and en != zh) else e0
+            if (s1, e1) != (s0, e0): LT[zh] = (s1, e1); n_fix += 1
+n_zhs = sum(1 for r in snaps[-1]['rows'] if len(r) > 10 and r[10])
+print(f'語言對照表：手動 {len(LT) - n_new} 筆 + 快照自動補 {n_new} 筆 (補空欄 {n_fix})｜最新快照含 API 簡體名稱 {n_zhs}/{len(snaps[-1]["rows"])} 筆')
 LS = {t: v[0] for t, v in LT.items()}; LE = {t: v[1] for t, v in LT.items()}
 SE = {}
 for t, (s_, e_) in LT.items(): SE.setdefault(s_, e_)
-t2s_cc = OpenCC('t2s')
 chars = set()
 def walk(o):
     if isinstance(o, str): chars.update(o)

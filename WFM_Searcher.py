@@ -91,9 +91,9 @@ def save_snapshot(records, time_str, total_items, ok_count):
         "api_items": total_items,         # 物品清單總數
         "fetched_ok": ok_count,           # 成功抓到的物品數
         "fields": ["slug", "zh", "en", "tags", "sell_n", "min0_sell", "minmax_sell",
-                   "buy_n", "max0_buy", "maxmax_buy"],
+                   "buy_n", "max0_buy", "maxmax_buy", "zhs"],
         "rows": [[r["slug"], r["name"], r["en"], r["tags"], r["sell_n"], r["min0_sell"],
-                  r["minmax_sell"], r["buy_n"], r["max0_buy"], r["maxmax_buy"]] for r in records],
+                  r["minmax_sell"], r["buy_n"], r["max0_buy"], r["maxmax_buy"], r.get("zhs", "")] for r in records],
     }
     tmp = path + ".tmp"
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
@@ -162,6 +162,7 @@ def main():
         i18n = item.get("i18n", {})
         name = (i18n.get("zh-hant") or i18n.get("en") or {}).get("name", slug)
         en_name = (i18n.get("en") or {}).get("name", "")
+        zhs_name = (i18n.get("zh-hans") or {}).get("name", "")   # 簡體名稱 (API 有提供才有，用來自動更新語言對照表)
         tags = item.get("tags", [])
 
         data_item = get_json(f"{API_BASE}/orders/item/{slug}")
@@ -196,7 +197,7 @@ def main():
             continue
 
         records.append({
-            "slug": slug, "en": en_name, "name": name,
+            "slug": slug, "en": en_name, "name": name, "zhs": zhs_name,
             "sell_n": len(sell_orders), "min0_sell": min0_sell, "minmax_sell": minmax_sell,
             "buy_n": len(buy_orders), "max0_buy": max0_buy, "maxmax_buy": maxmax_buy,
             "tags": tags,

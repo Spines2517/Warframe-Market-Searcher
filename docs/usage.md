@@ -30,7 +30,7 @@ GitHub Actions 每 12 小時自動執行
 | exchange.csv / exchange_resource.csv | 兌換商品與所需兌換數、各兌換物的資源效率 |
 | augment.csv / augment_sources.csv、vault.csv / vault_sources.csv | 商品、抽取機率、需兌換數、期望值來源清單 |
 | nightwave_baro.csv | 午夜電波與 Baro 的商品與花費 (來源欄決定放哪一頁) |
-| lang_table.csv | 語言對照表 (繁／簡／英) |
+| lang_table.csv | 語言對照表 (繁／簡／英)。**新商品不用再手動加**：建置時會從快照自動補 (簡體優先用 API 提供的名稱，沒有就用 OpenCC 轉換)。這個檔案只用來「覆蓋」自動結果，例如某個簡體名稱轉得不對，就在這裡改，手動填的值永遠優先 |
 | src_names.csv | 來源、陣營、任務等名稱的繁／簡／英 |
 | name_aliases.csv | 舊名稱 → 新名稱 (遊戲改名時，讓舊資料接到新商品) |
 
