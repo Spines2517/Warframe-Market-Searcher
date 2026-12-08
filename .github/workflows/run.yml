@@ -5,6 +5,13 @@ on:
     - cron: "0 */12 * * *"
   workflow_dispatch:        # 允許手動觸發
 
+concurrency:                # 避免兩次執行同時提交快照而互相衝突
+  group: wfm-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write           # 允許把快照提交回倉庫
+
 jobs:
   run-script:
     runs-on: ubuntu-latest
@@ -30,3 +37,13 @@ jobs:
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: python WFM_Searcher.py
+
+      - name: Commit snapshots
+        if: always()            # 即使上一步在寫試算表時失敗，只要快照已存好也會提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots
+          git diff --cached --quiet || git commit -m "snapshot $(date -u +%F_%H%M)"
+          git pull --rebase
+          git push
