@@ -37,8 +37,8 @@ latest = snaps[-1]
 rep, endo, plain, exch = P.page_rep(cx), P.page_endo(cx, latest['rows']), P.page_plain(cx), P.page_exchange(cx)
 nw = P.page_pick(cx, '午夜電波', 'nw', '午夜電波', '電波幣')
 baro = P.page_pick(cx, "Baro Ki'Teer", 'baro', "Baro Ki'Teer", '杜卡德金幣')
-arc = P.page_arcane_like(cx, '賦能', 'arc', '賦能組合包', ev_bug=EV_BUG)
-box = P.page_arcane_like(cx, '儲藏箱', 'box', '儲藏箱', ev_bug=EV_BUG)
+arc = P.page_arcane_like(cx, 'augment', 'arc', '賦能組合包', ev_bug=EV_BUG)
+box = P.page_arcane_like(cx, 'vault', 'box', '儲藏箱', ev_bug=EV_BUG)
 pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
 pages = [P.page_overview(pg), P.page_source(cx), rep, endo, plain, exch, nw, baro, arc, box]
 
@@ -78,13 +78,13 @@ print('data.js', os.path.getsize(os.path.join(OUTD, 'data.js')) // 1024, 'KB', '
 api_names = {r[1] for r in latest['rows']}
 todo = []
 unclass = sorted(n for n in api_names if n not in cx.sources or not any(cx.sources[n]))
-if unclass: todo.append('【尚未分類入手方式的新商品】 請加到 manual/入手方式分類.csv\n' + '\n'.join('  ' + n for n in unclass))
+if unclass: todo.append('【尚未分類入手方式的新商品】 請加到 manual/source_class.csv\n' + '\n'.join('  ' + n for n in unclass))
 missing = {}
 def chk(label, names):
     bad = sorted({n for n in names if n and n not in api_names and n not in alias.values() and n not in store.val['sell0']})
     if bad: missing[label] = bad
-chk('聲望.csv', [cx.n(r[0]) for r in P.readcsv(os.path.join(MANUAL, '聲望.csv')) if r[1].strip()])
-for fn in ('平原', '兌換', '賦能', '儲藏箱', '午夜電波_Baro'):
+chk('reputation.csv', [cx.n(r[0]) for r in P.readcsv(os.path.join(MANUAL, 'reputation.csv')) if r[1].strip()])
+for fn in ('plains', 'exchange', 'augment', 'vault', 'nightwave_baro'):
     chk(fn + '.csv', [cx.n(r[1]) for r in P.readcsv(os.path.join(MANUAL, fn + '.csv'))])
 for k, v in missing.items():
     todo.append(f'【{k} 裡找不到的商品名 (改名或已下架?)】\n' + '\n'.join('  ' + n for n in v))

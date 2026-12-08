@@ -1,0 +1,52 @@
+# 操作說明（不再需要 Google 試算表）
+
+## 整體流程
+
+```
+GitHub Actions 每 12 小時自動執行
+   └─ WFM_Searcher.py   抓 warframe.market → 存快照 data/snapshots/*.json.gz
+   └─ scripts/build_site.py   快照 + manual/ 的手動表 → site/data.js、site/history.js
+   └─ 打包成 artifact「wfm-site」(保留 14 天) 供下載
+```
+
+## 每週看網站
+1. 到 GitHub 專案的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**。
+2. 拉到最下面的 **Artifacts**，下載 **wfm-site**，解壓縮。
+3. 用瀏覽器開啟 `index.html` (資料檔 `data.js`、`history.js` 要和它放在同一個資料夾)。
+4. 同一個壓縮檔裡的 `待處理清單.txt` 會告訴你有哪些商品需要補資料 (見下方)。
+
+## 手動維護的表 (manual/ 資料夾)
+這些是原本試算表裡「需要自己打的欄位」，現在都是 CSV，直接在 GitHub 網頁上改：
+1. 在 GitHub 專案裡點進 `manual/` 的檔案，按右上角的鉛筆圖示 (Edit this file)。
+2. 修改後按右上角綠色的 **Commit changes…**，再按一次確認即可。
+3. 下一次 Actions 執行 (或手動按 **Run workflow**) 就會用新的表。
+
+| 檔案 | 內容 |
+|---|---|
+| reputation.csv | 各聲望來源的商品、聲望值、最高等級額外倍數 (只有第一欄有字的列是來源標題) |
+| source_class.csv | 每個商品的標籤與入手方式 1~9 |
+| arcane_list.csv / arcane_convert.csv | 豆卡名單 (最高等級、稀有度) 與核心換算表 |
+| plains.csv | 平原資源商品 |
+| exchange.csv / exchange_resource.csv | 兌換商品與所需兌換數、各兌換物的資源效率 |
+| augment.csv / augment_sources.csv、vault.csv / vault_sources.csv | 商品、抽取機率、需兌換數、期望值來源清單 |
+| nightwave_baro.csv | 午夜電波與 Baro 的商品與花費 (來源欄決定放哪一頁) |
+| lang_table.csv | 語言對照表 (繁／簡／英) |
+| src_names.csv | 來源、陣營、任務等名稱的繁／簡／英 |
+| name_aliases.csv | 舊名稱 → 新名稱 (遊戲改名時，讓舊資料接到新商品) |
+
+注意：商品名稱必須和遊戲 API 的繁體名稱**完全一致**。不一致的會列在 `待處理清單.txt`。
+
+## 待處理清單.txt
+- 「尚未分類入手方式的新商品」：新上架的商品，請到 `manual/source_class.csv` 補一列 (商品名、標籤、入手方式)。
+- 「○○.csv 裡找不到的商品名」：該商品已改名或下架。改名的話修改 CSV，或在 `name_aliases.csv` 加一列「舊名稱,新名稱」。
+
+## 在自己的電腦上產生網站
+```
+pip install -r requirements.txt
+python scripts/build_site.py      # 需要先 git pull 取得最新快照
+```
+產生的檔案在 `site/`。
+
+## 歷史資料
+- `legacy/` 是 2026-12-07 以前從試算表匯出的歷史價格 (每次抓取一欄)。之後的資料全部來自 `data/snapshots/`。
+- 兩者接在一起使用，不需要再動 `legacy/`。

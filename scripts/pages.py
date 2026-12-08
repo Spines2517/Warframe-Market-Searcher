@@ -36,7 +36,7 @@ class Ctx:
         self._w, self._d = {}, {}
         self.sources = {}                       # 商品名 -> [入手方式1..9] (第一筆為準，同 VLOOKUP)
         self.tags = {}
-        for r in readcsv(os.path.join(manual, '入手方式分類.csv')):
+        for r in readcsv(os.path.join(manual, 'source_class.csv')):
             n = self.n(r[0].strip())
             if n and n not in self.sources:
                 self.sources[n] = [x.strip() for x in r[7:16]] + [''] * (9 - len(r[7:16]))
@@ -66,7 +66,7 @@ def first(rows, key):
 # ---------------- 聲望 ----------------
 def page_rep(cx):
     rows, grp, items = [], None, []
-    for r in readcsv(os.path.join(cx.M, '聲望.csv')):
+    for r in readcsv(os.path.join(cx.M, 'reputation.csv')):
         a, b, c = r[0].strip(), num(r[1]), num(r[2])
         if a and r[1].strip() == '' and r[2].strip() == '': grp = a; continue
         a = cx.n(a)
@@ -143,7 +143,7 @@ def panes(id_, title, defs):
 
 # ---------------- 平原 ----------------
 def page_plain(cx):
-    items = [item_row(cx, r[0].strip(), cx.n(r[1].strip())) for r in readcsv(os.path.join(cx.M, '平原.csv')) if r[1].strip()]
+    items = [item_row(cx, r[0].strip(), cx.n(r[1].strip())) for r in readcsv(os.path.join(cx.M, 'plains.csv')) if r[1].strip()]
     main = {'id': 'main', 'title': '商品明細', 'cols': base_cols(), 'rows': items, 'groupCol': 0}
     lab = ['商品名', '價格']
     pr = panes('pr', '平原資源價格', [(rank_desc(items, 1, 4), lab, '0等'), (rank_desc(items, 1, 6), lab, '滿等')])
@@ -161,12 +161,12 @@ def page_plain(cx):
 
 # ---------------- 兌換 ----------------
 def page_exchange(cx):
-    res = [r for r in readcsv(os.path.join(cx.M, '兌換_資源.csv'), header=True) if r and r[0].strip()]
+    res = [r for r in readcsv(os.path.join(cx.M, 'exchange_resource.csv'), header=True) if r and r[0].strip()]
     per_hr = {}
     for r in res: per_hr.setdefault(r[0].strip(), num(r[4]))
     res_rows = [[x.strip() if not num(x) in (None,) and isinstance(num(x), str) else num(x) for x in (r + [''] * 6)[:6]] for r in res]
     rows = []
-    for r in readcsv(os.path.join(cx.M, '兌換.csv')):
+    for r in readcsv(os.path.join(cx.M, 'exchange.csv')):
         if not r[1].strip(): continue
         it = item_row(cx, r[0].strip(), cx.n(r[1].strip())); S, T = numf(r[2]), numf(r[3])
         ph = per_hr.get(r[0].strip())
@@ -187,7 +187,7 @@ def page_exchange(cx):
 # ---------------- 午夜電波 / Baro ----------------
 def page_pick(cx, src, pid, name, unit):
     out = []
-    for r in readcsv(os.path.join(cx.M, '午夜電波_Baro.csv')):
+    for r in readcsv(os.path.join(cx.M, 'nightwave_baro.csv')):
         if r[0].strip() != src or not r[1].strip(): continue
         cost = numf(r[2]); it = item_row(cx, src, cx.n(r[1].strip()))
         ratio = lambda v: round(v / cost, 4) if (isinstance(v, (int, float)) and cost) else None
@@ -217,7 +217,7 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False):
         col('0等', '週', '週 期望值p'), col('滿等', '週', '週 期望值p'), col('0等', '日', '日 期望值p'), col('滿等', '日', '日 期望值p')]
     main = {'id': 'main', 'title': '商品明細', 'cols': cols, 'rows': rows, 'groupCol': 0}
     ev = []
-    for r in readcsv(os.path.join(cx.M, key + '_來源.csv')):
+    for r in readcsv(os.path.join(cx.M, key + '_sources.csv')):
         s = r[0].strip()
         if not s: continue
         grp = [i for i, x in enumerate(rows) if x[0] == s]
@@ -236,9 +236,9 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False):
 def page_endo(cx, snap_rows):
     """snap_rows: 最新快照的 rows (順序=匯入分頁順序)。欄位 [slug,zh,en,tags,sell_n,min0_sell,minmax_sell,buy_n,max0_buy,maxmax_buy]"""
     hand = {}
-    for r in readcsv(os.path.join(cx.M, '豆卡_名單.csv')):
+    for r in readcsv(os.path.join(cx.M, 'arcane_list.csv')):
         if r[0].strip() and cx.n(r[0].strip()) not in hand: hand[cx.n(r[0].strip())] = (num(r[1]), r[2].strip())
-    conv_rows = readcsv(os.path.join(cx.M, '豆卡_換算.csv'), header=False)
+    conv_rows = readcsv(os.path.join(cx.M, 'arcane_convert.csv'), header=False)
     def table(r0, r1):
         t = {}
         for r in conv_rows[r0:r1]:
