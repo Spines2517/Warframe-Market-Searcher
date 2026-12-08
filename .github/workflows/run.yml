@@ -38,6 +38,23 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: python WFM_Searcher.py
 
+      - name: Build site
+        if: always()            # 由快照 + manual/ 產生 site/data.js、site/history.js
+        continue-on-error: true
+        run: python scripts/build_site.py
+
+      - name: Upload site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wfm-site
+          path: |
+            site/index.html
+            site/data.js
+            site/history.js
+            site/待處理清單.txt
+          retention-days: 14
+
       - name: Commit snapshots
         if: always()            # 即使上一步在寫試算表時失敗，只要快照已存好也會提交
         run: |

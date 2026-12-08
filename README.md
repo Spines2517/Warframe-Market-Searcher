@@ -18,3 +18,8 @@
 ## 範例試算表
 以下提供一份簡易試算表範例，供檢視輸出結果。  目前資料由程式持有者手動更新，更新頻率不定。  
 https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYwtzo/edit?usp=sharing
+
+
+## 網站與自動化 (2026/12 起)
+不再依賴 Google 試算表產生網站：爬蟲每次執行會存下原始快照 (`data/snapshots/`)，再由 `scripts/build_site.py` 搭配 `manual/` 裡手動維護的 CSV 產生本機用的網站 (`site/`)。
+詳細操作請看 [docs/操作說明.md](docs/操作說明.md)。

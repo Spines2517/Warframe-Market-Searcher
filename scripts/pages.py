@@ -1,0 +1,341 @@
+"""由 manual/*.csv + 歷史(Store) 算出各分頁的 blocks (與 build_data.py 原本的輸出格式相同)。"""
+import csv, os
+from wfm_core import Store
+
+def rn(x):
+    if x is None: return None
+    x = float(x); x = round(x + (1e-12 if x >= 0 else -1e-12), 3)
+    return int(x) if x == int(x) else x
+
+def readcsv(path, header=True):
+    rows = list(csv.reader(open(path, encoding='utf-8-sig')))
+    return rows[1:] if header else rows
+
+def num(t):
+    t = (t or '').strip().replace(',', '')
+    if t == '': return None
+    try: return rn(float(t))
+    except ValueError: return t
+
+def numf(t):
+    """不四捨五入的數字(機率等需要完整精度)"""
+    t = (t or '').strip().replace(',', '')
+    if t == '': return None
+    try: return float(t)
+    except ValueError: return t
+
+def div(a, b):
+    """試算表的 IFERROR(a/b,"")：任何一邊空白/文字、或除以 0 → None"""
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or b == 0: return None
+    return a / b
+
+class Ctx:
+    def __init__(self, store, manual, today, daily_bug=False, alias=None):
+        self.S, self.M, self.today, self.daily_bug = store, manual, today, daily_bug
+        self.alias = alias or {}
+        self._w, self._d = {}, {}
+        self.sources = {}                       # 商品名 -> [入手方式1..9] (第一筆為準，同 VLOOKUP)
+        self.tags = {}
+        for r in readcsv(os.path.join(manual, '入手方式分類.csv')):
+            n = self.n(r[0].strip())
+            if n and n not in self.sources:
+                self.sources[n] = [x.strip() for x in r[7:16]] + [''] * (9 - len(r[7:16]))
+                self.tags[n] = [x.strip() for x in r[1:7]]
+    def n(self, name):
+        """舊名稱/暫代名稱 → 現行名稱 (name_aliases.csv)"""
+        return self.alias.get(name, name)
+    # 順序：買單數, 賣單數, 最高買0, 最低賣0, 最高買滿, 最低賣滿, 價差0, 價差滿
+    KINDS = ['buy_n', 'sell_n', 'buy0', 'sell0', 'buymax', 'sellmax', 'spread0', 'spreadmax']
+    def weekly(self, name):
+        if name not in self._w:
+            ok = name in self.S.val['sell0']
+            self._w[name] = [rn(self.S.weekly(name, k, self.today)) if ok else None for k in self.KINDS]
+        return self._w[name]
+    def daily(self, name):
+        if self.daily_bug: return self.weekly(name)
+        if name not in self._d:
+            ok = name in self.S.val['sell0']
+            self._d[name] = [rn(self.S.latest(name, k)) if ok else None for k in self.KINDS]
+        return self._d[name]
+
+def first(rows, key):
+    for r in rows:
+        if r[0] == key: return r
+    return None
+
+# ---------------- 聲望 ----------------
+def page_rep(cx):
+    rows, grp, items = [], None, []
+    for r in readcsv(os.path.join(cx.M, '聲望.csv')):
+        a, b, c = r[0].strip(), num(r[1]), num(r[2])
+        if a and r[1].strip() == '' and r[2].strip() == '': grp = a; continue
+        a = cx.n(a)
+        if not a: continue
+        w = cx.weekly(a)
+        # 欄: 商品名, 聲望, 倍數, 買單數, 賣單數, 最高買0, 最低賣0, 最高買滿, 最低賣滿, 價差0, 價差滿, L, M
+        buy_n, sell_n, buy0, sell0, buymax, sellmax, sp0, spm = w
+        L = div(b, buy0); M = div(b * c if isinstance(b, (int, float)) and isinstance(c, (int, float)) else None, buymax)
+        rows.append([grp, a, b, c, buy_n, sell_n, buy0, sell0, buymax, sellmax, sp0, spm, rn(L), rn(M)])
+        items.append((a, rn(L), rn(M)))
+    hdr = ['商品名', '聲望', '額外倍數(滿等)', '掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '價差(0等)', '價差(滿等)', '每白金聲望(0等)', '每白金聲望(滿等)']
+    main = {'id': 'main', 'title': '商品明細(依聲望來源)', 'cols': [{'l': '聲望來源'}] + [{'l': h} for h in hdr], 'rows': rows, 'groupCol': 0, 'key': [12, 13]}
+    def rank(idx):
+        first_row = {}
+        for it in items:
+            first_row.setdefault(it[0], it[idx])
+        names = []
+        seen = set()
+        for it in items:
+            if it[idx] is not None and it[0] not in seen: seen.add(it[0]); names.append(it[0])
+        names.sort(key=lambda n: (first_row[n] is None, first_row[n] if first_row[n] is not None else 0))
+        out = []
+        for n in names:
+            srcs = [s for s in cx.sources.get(n, ['']) [:1] if s]
+            out.append([n, first_row[n], srcs[0] if srcs else None])
+        return out
+    def best(rk):
+        """各入手方式最佳：V,W,X 三欄的來源，各取該來源中最小值對應的第一個商品"""
+        order, seen = [], set()
+        srcs = [(n, [s for s in cx.sources.get(n, [''] * 9)[:3]]) for n, _, _ in rk]
+        for col in range(3):
+            for n, s in srcs:
+                if s[col] and s[col] not in seen: seen.add(s[col]); order.append(s[col])
+        val = {n: v for n, v, _ in rk}
+        out = []
+        for src in order:
+            m = min(val[n] for n, s in srcs if src in s)
+            name = None
+            for col in range(3):
+                for n, s in srcs:
+                    if s[col] == src and val[n] == m: name = n; break
+                if name: break
+            out.append([src, m, name])
+        return out
+    r0, r1 = rank(1), rank(2)
+    def blkr(id_, title, labels, rows_): return {'id': id_, 'title': title, 'cols': [{'l': l} for l in labels], 'rows': rows_, 'groupCol': None, 'key': [1]}
+    b = [main,
+         blkr('r0', '每白金聲望排行 (最高買單 0等)', ['名稱', '每白金/聲望', '入手方式'], r0),
+         blkr('r1', '每白金聲望排行 (最高買單 滿等)', ['名稱', '每白金/聲望', '入手方式'], r1),
+         blkr('s0', '各入手方式最佳 (0等)', ['入手方式', '每白金/聲望', '名稱'], best(r0)),
+         blkr('s1', '各入手方式最佳 (滿等)', ['入手方式', '每白金/聲望', '名稱'], best(r1))]
+    return {'id': 'rep', 'name': '以聲望為基準的項目表', 'layout': 'tabs', 'blocks': b}
+
+# ---------------- 共用 ----------------
+def rank_desc(rows, ci, vi):
+    """sort({FILTER(名稱, 值<>"", 值<>0), FILTER(值,...)}, 值, 0) → 由大到小(穩定排序)"""
+    out = [[r[ci], r[vi]] for r in rows if isinstance(r[vi], (int, float)) and r[vi] != 0]
+    out.sort(key=lambda x: -x[1])
+    return out
+
+def item_row(cx, src, name):
+    w, d = cx.weekly(name), cx.daily(name)
+    return [src, name] + w + d          # idx: 2..9 週, 10..17 日 (買單數,賣單數,買0,賣0,買滿,賣滿,價差0,價差滿)
+
+BASE = ['掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '價差(0等)', '價差(滿等)']
+def base_cols():
+    c = [{'l': '來源', 'g': None, 'grp': None}, {'l': '商品名', 'g': None, 'grp': None}]
+    for l in BASE: c.append({'l': l, 'g': '週', 'grp': '週(上週中位數)'})
+    for l in BASE: c.append({'l': l, 'g': '日', 'grp': '日(最新一天)'})
+    return c
+def col(l, g=None, grp=None): return {'l': l, 'g': g, 'grp': grp}
+def panes(id_, title, defs):
+    return {'id': id_, 'title': title, 'panes': [{'id': f'{id_}_{i}', 'title': f'{title} · {sub}', 'cols': [{'l': l} for l in labs], 'rows': rows, 'groupCol': None, 'key': [1]} for i, (rows, labs, sub) in enumerate(defs)]}
+
+# ---------------- 平原 ----------------
+def page_plain(cx):
+    items = [item_row(cx, r[0].strip(), cx.n(r[1].strip())) for r in readcsv(os.path.join(cx.M, '平原.csv')) if r[1].strip()]
+    main = {'id': 'main', 'title': '商品明細', 'cols': base_cols(), 'rows': items, 'groupCol': 0}
+    lab = ['商品名', '價格']
+    pr = panes('pr', '平原資源價格', [(rank_desc(items, 1, 4), lab, '0等'), (rank_desc(items, 1, 6), lab, '滿等')])
+    # 保育活動等：各來源(有買價的)列出 商品名… 再接 價格…
+    srcs, seen = ['來源'], {'來源'}
+    for it in items:
+        if it[0] not in seen and it[4] not in (None, 0): seen.add(it[0]); srcs.append(it[0])
+    raw = [['來源', '商品名', '最高買單價格(0等)']]
+    for s in srcs[1:]:
+        sel = [it for it in items if it[0] == s and it[2] not in (None, 0)]
+        raw.append([s] + [it[1] for it in sel] + [it[4] for it in sel])
+    wd = max(len(x) for x in raw); raw = [x + [None] * (wd - len(x)) for x in raw]
+    rawb = {'id': 'raw', 'title': '保育活動等(原樣)', 'cols': [{'l': ''} for _ in range(wd)], 'rows': raw, 'groupCol': None, 'noHeader': True}
+    return {'id': 'plain', 'name': '平原資源相關', 'layout': 'tabs', 'blocks': [main, pr, rawb]}
+
+# ---------------- 兌換 ----------------
+def page_exchange(cx):
+    res = [r for r in readcsv(os.path.join(cx.M, '兌換_資源.csv'), header=True) if r and r[0].strip()]
+    per_hr = {}
+    for r in res: per_hr.setdefault(r[0].strip(), num(r[4]))
+    res_rows = [[x.strip() if not num(x) in (None,) and isinstance(num(x), str) else num(x) for x in (r + [''] * 6)[:6]] for r in res]
+    rows = []
+    for r in readcsv(os.path.join(cx.M, '兌換.csv')):
+        if not r[1].strip(): continue
+        it = item_row(cx, r[0].strip(), cx.n(r[1].strip())); S, T = numf(r[2]), numf(r[3])
+        ph = per_hr.get(r[0].strip())
+        E, G, M, O = it[4], it[6], it[12], it[14]
+        mul = lambda a, b: (a * b) if isinstance(a, (int, float)) and isinstance(b, (int, float)) else None
+        rows.append(it + [S, T, rn(div(E, S)), rn(div(G, T)), rn(mul(div(ph, S), E)), rn(mul(div(ph, T), G)), rn(div(M, S)), rn(div(O, T)), rn(mul(div(ph, S), M)), rn(mul(div(ph, T), O))])
+    cols = base_cols() + [col('需兌換數(0等)'.replace('需兌換數(0等)', '0等'), None, '需兌換數'), col('滿等', None, '需兌換數'),
+        col('0等', '週', '週 價格/兌換數'), col('滿等', '週', '週 價格/兌換數'), col('0等', '週', '週 價格/每小時'), col('滿等', '週', '週 價格/每小時'),
+        col('0等', '日', '日 價格/兌換數'), col('滿等', '日', '日 價格/兌換數'), col('0等', '日', '日 價格/每小時'), col('滿等', '日', '日 價格/每小時')]
+    main = {'id': 'main', 'title': '商品明細', 'cols': cols, 'rows': rows, 'groupCol': 0}
+    items = {'id': 'items', 'title': '兌換物資源效率', 'cols': [{'l': h} for h in ['兌換物', '名稱', '一輪平均可獲得', '一小時可打幾輪', '一小時平均獲得', '備註']], 'rows': res_rows, 'groupCol': None}
+    lab = ['商品名', '價格/兌換']
+    b = [main, items]
+    for id_, t, (a, c) in (('w1', '週 價格/兌換數 排行', (20, 21)), ('w2', '週 價格/每小時 排行', (22, 23)), ('d2', '日 價格/每小時 排行', (26, 27))):
+        b.append(panes(id_, t, [(rank_desc(rows, 1, a), lab, '0等'), (rank_desc(rows, 1, c), lab, '滿等')]))
+    return {'id': 'exch', 'name': '兌換', 'layout': 'tabs', 'blocks': b}
+
+# ---------------- 午夜電波 / Baro ----------------
+def page_pick(cx, src, pid, name, unit):
+    out = []
+    for r in readcsv(os.path.join(cx.M, '午夜電波_Baro.csv')):
+        if r[0].strip() != src or not r[1].strip(): continue
+        cost = numf(r[2]); it = item_row(cx, src, cx.n(r[1].strip()))
+        ratio = lambda v: round(v / cost, 4) if (isinstance(v, (int, float)) and cost) else None
+        row = [src, it[1], cost]
+        for off in (2, 10):
+            row += it[off:off + 6] + [ratio(it[off + 2]), ratio(it[off + 4])]
+        out.append(row)
+    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '花費(' + unit + ')', 'g': None, 'grp': None}]
+    for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
+        for l in ('掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '白金/每' + unit + '(0等買)', '白金/每' + unit + '(滿等買)'):
+            cols.append({'l': l, 'g': gk, 'grp': grp})
+    return {'id': pid, 'name': name, 'pick': {'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
+
+# ---------------- 賦能組合包 / 儲藏箱 ----------------
+def page_arcane_like(cx, key, pid, name, ev_bug=False):
+    rows, raw_p = [], []
+    for r in readcsv(os.path.join(cx.M, key + '.csv')):
+        if not r[1].strip(): continue
+        it = item_row(cx, r[0].strip(), cx.n(r[1].strip())); S, T, U = numf(r[2]), numf(r[3]), numf(r[4])
+        E, G, M, O = it[4], it[6], it[12], it[14]
+        V, W, X, Y = div(E, T), div(G, U), div(M, T), div(O, U)
+        mulr = lambda a: (a * S) if isinstance(a, (int, float)) and isinstance(S, (int, float)) else None
+        raw_p.append([mulr(V), mulr(W), mulr(X), mulr(Y)])
+        rows.append(it + [rn(S), T, U, rn(V), rn(W), rn(X), rn(Y)] + [rn(z) for z in raw_p[-1]])
+    cols = base_cols() + [col('抽取機率', None, '抽取'), col('0等', None, '需兌換數'), col('滿等', None, '需兌換數'),
+        col('0等', '週', '週 價格/兌換數'), col('滿等', '週', '週 價格/兌換數'), col('0等', '日', '日 價格/兌換數'), col('滿等', '日', '日 價格/兌換數'),
+        col('0等', '週', '週 期望值p'), col('滿等', '週', '週 期望值p'), col('0等', '日', '日 期望值p'), col('滿等', '日', '日 期望值p')]
+    main = {'id': 'main', 'title': '商品明細', 'cols': cols, 'rows': rows, 'groupCol': 0}
+    ev = []
+    for r in readcsv(os.path.join(cx.M, key + '_來源.csv')):
+        s = r[0].strip()
+        if not s: continue
+        grp = [i for i, x in enumerate(rows) if x[0] == s]
+        res = [s]
+        for k in range(4):
+            tot = sum(raw_p[i][k] for i in grp if isinstance(raw_p[i][k], (int, float)))
+            if ev_bug: tot = tot / len(grp) if (k == 0 and grp) else tot       # 試算表只有第一欄除以筆數
+            res.append(rn(tot))
+        ev.append(res)
+    evb = {'id': 'ev', 'title': '各來源期望值', 'cols': [{'l': h} for h in ['來源', '週 期望值(0等)', '週 期望值(滿等)', '日 期望值(0等)', '日 期望值(滿等)']], 'rows': ev, 'groupCol': None}
+    lab = ['商品名', '價格/每兌換']
+    rk = panes('rk', '價格/每兌換 排行', [(rank_desc(rows, 1, 21), lab, '0等'), (rank_desc(rows, 1, 22), lab, '滿等')])
+    return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk]}
+
+# ---------------- 豆卡 ----------------
+def page_endo(cx, snap_rows):
+    """snap_rows: 最新快照的 rows (順序=匯入分頁順序)。欄位 [slug,zh,en,tags,sell_n,min0_sell,minmax_sell,buy_n,max0_buy,maxmax_buy]"""
+    hand = {}
+    for r in readcsv(os.path.join(cx.M, '豆卡_名單.csv')):
+        if r[0].strip() and cx.n(r[0].strip()) not in hand: hand[cx.n(r[0].strip())] = (num(r[1]), r[2].strip())
+    conv_rows = readcsv(os.path.join(cx.M, '豆卡_換算.csv'), header=False)
+    def table(r0, r1):
+        t = {}
+        for r in conv_rows[r0:r1]:
+            if r[0].strip() and r[0].strip() not in t: t[r[0].strip()] = [num(x) for x in r[1:12]]
+        return t
+    CORE, COST = table(1, 11), table(13, 23)
+    def lk(t, rar, k):
+        v = t.get(rar); 
+        if v is None or k >= len(v): return None
+        return v[k] if v[k] != '' else None
+    items = []
+    seen = set()
+    for r in snap_rows:
+        n = r[1]
+        if n in hand and n not in seen:
+            seen.add(n)
+            mx, rar = hand[n]
+            wk = cx.weekly(n)          # [buy_n, sell_n, buy0, sell0, buymax, sellmax,...]
+            d = [rn(r[4]), rn(r[5]), rn(r[6]), rn(r[7]), rn(r[8]), rn(r[9])]   # sell_n,sell0,sellmax,buy_n,buy0,buymax
+            S = lk(CORE, rar, 0); T = lk(CORE, rar, (mx if isinstance(mx, (int, float)) else 0)); U = lk(COST, rar, 0); V = lk(COST, rar, (mx if isinstance(mx, (int, float)) else 0))
+            mu = max(U if isinstance(U, (int, float)) else 0, 1)
+            H, I, K, L = wk[3], wk[4], wk[2], wk[5]
+            N, O, Q, R = d[1], d[2], d[4], d[5]
+            vals = dict(W=div(mu, H), X=div(S, K), Y=div(V, L), Z=div(T, I), AA=div(mu, N), AB=div(S, Q), AC=div(V, O), AD=div(T, R))
+            items.append((n, mx, vals))
+    def srt(key, only10=False):
+        rows = [[n, v[key]] for n, mx, v in items if (not only10 or (mx == 10 and v[key] is not None))]
+        withv = sorted([x for x in rows if x[1] is not None], key=lambda x: -x[1])
+        out = withv      # 沒有數字的列不放進網站資料
+        return [[a, rn(b)] for a, b in out]
+    nm = ['名稱', '核心/白金']
+    def two(id_, title, a, b, la, lb):
+        return {'id': id_, 'title': title, 'panes': [
+            {'id': f'{id_}_0', 'title': f'{title} · {la}', 'cols': [{'l': l} for l in nm], 'rows': srt(a), 'groupCol': None, 'key': [1]},
+            {'id': f'{id_}_1', 'title': f'{title} · {lb}', 'cols': [{'l': l} for l in nm], 'rows': srt(b), 'groupCol': None, 'key': [1]}]}
+    def ten(id_, title, specs):
+        return {'id': id_, 'title': title, 'panes': [{'id': f'{id_}_{i}', 'title': f'{title} · {sub}', 'cols': [{'l': l} for l in labs], 'rows': srt(k, True), 'groupCol': None, 'key': [1]} for i, (k, labs, sub) in enumerate(specs)]}
+    head = [str(x) if x is not None else '' for x in [num(x) if num(x) is not None else '' for x in conv_rows[0][:12]]]
+    head = [h for h in conv_rows[0][:12]]
+    crow = [[num(x) if x.strip() != '' else None for x in r[:12]] for r in conv_rows if r and r[0].strip()]
+    conv = {'id': 'conv', 'title': '核心換算表(可兌換/需投入)', 'cols': [{'l': h} for h in head], 'rows': crow[1:], 'groupCol': None}
+    b = [two('db', '每日 平均核心/白金 · 買', 'AD', 'AB', '滿等最高價', '0等最高價'),
+         two('ds', '每日 平均核心/白金 · 賣', 'AC', 'AA', '滿等最低價', '0等最低價'),
+         two('wb', '每週 平均核心/白金 · 買', 'Z', 'X', '滿等最高價', '0等最高價'),
+         two('ws', '每週 平均核心/白金 · 賣', 'Y', 'W', '滿等最低價', '0等最低價'),
+         ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金投入豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
+         ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
+         conv]
+    return {'id': 'endo', 'name': '豆卡表', 'layout': 'tabs', 'blocks': b}
+
+# ---------------- 概覽 (由其他頁的結果組成) ----------------
+def _blocks(page):
+    o = {}
+    for b in page['blocks']:
+        for p in (b['panes'] if 'panes' in b else [b]): o[p['id']] = p
+    return o
+
+def page_overview(P):
+    """P: {page id: page}。概覽頁是把各分頁的重點表並排放在一起。"""
+    def zipcols(blks, labels, grps):
+        n = max(len(b['rows']) for b in blks)
+        rows = []
+        for i in range(n):
+            row = []
+            for b in blks:
+                row += (b['rows'][i] if i < len(b['rows']) else [None] * len(b['cols']))
+            rows.append(row)
+        return rows
+    def mk(id_, title, labels, grps, rows):
+        return {'id': id_, 'title': title, 'cols': [{'l': l, 'grp': g} for l, g in zip(labels, grps)], 'rows': rows, 'groupCol': None}
+    R, E, PL, EX, AR = (_blocks(P[k]) for k in ('rep', 'endo', 'plain', 'exch', 'arc'))
+    out = [mk('rep0', '聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows']),
+           mk('rep1', '聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'])]
+    ev = [E['vd_0'], E['vd_1'], E['vw_0'], E['vw_1']]
+    out.append(mk('endo', '豆卡表', ['滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子', '滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子'],
+                  ['每日(僅十等) 最高買價'] * 2 + ['每日(僅十等) 最低賣價'] * 2 + ['每周(僅十等) 最高買價'] * 2 + ['每周(僅十等) 最低賣價'] * 2, zipcols(ev, None, None)))
+    out.append(mk('plain', '平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None)))
+    out.append(mk('exch', '兌換', ['商品名', '價格/每兌換', '商品名', '價格/每兌換'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([EX['w2_0'], EX['w2_1']], None, None)))
+    out.append(mk('arc', '賦能組合包', ['各自期望值', '最高買單價格(0等)', '最高買單價格(滿等)', '最高買單價格(0等)', '最高買單價格(滿等)'],
+                  [None, '期望值 周 價格/兌換數', '期望值 周 價格/兌換數', '期望值 日 價格/兌換數', '期望值 日 價格/兌換數'], AR['ev']['rows']))
+    return {'id': 'video', 'name': '概覽', 'layout': 'row', 'blocks': out}
+
+# ---------------- 入手方式分類篩選 ----------------
+def page_source(cx):
+    cnt, order = {}, []
+    for n, srcs in cx.sources.items():
+        for s in srcs:
+            if s:
+                if s not in cnt: order.append(s)
+                cnt[s] = cnt.get(s, 0) + 1
+    tags = [[s, cnt[s]] for s in sorted(order, key=lambda s: -cnt[s])]
+    rows = []
+    for n, srcs in cx.sources.items():
+        if not any(srcs): continue
+        w = cx.weekly(n)
+        rows.append([srcs[0] or None, n, ' / '.join(s for s in srcs[1:] if s) or None, ' · '.join(t for t in cx.tags[n] if t) or None, w[0], w[1], w[2], w[3], w[4], w[5]])
+    b = [{'id': 'tags', 'title': '入手方式一覽 (商品數)', 'cols': [{'l': '入手方式'}, {'l': '商品數'}], 'rows': tags, 'groupCol': None},
+         {'id': 'filt', 'title': '全部商品的入手方式', 'cols': [{'l': h, 'g': ('週' if i >= 4 else None), 'grp': ('週(上週中位數)' if i >= 4 else None)} for i, h in enumerate(['主要入手方式', '商品名', '其他入手方式', '標籤', '掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)'])],
+          'rows': rows, 'groupCol': 0}]
+    return {'id': 'src', 'name': '入手方式分類篩選', 'layout': 'tabs', 'blocks': b}
