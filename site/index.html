@@ -42,6 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{box-shadow:inset 0
 input.n{width:74px;text-align:center;padding:0 6px}
 .sp{flex:1}
 .lbl{font-size:15px;color:var(--dim);white-space:nowrap}
+#ver{font-size:10px;color:#3a5062;letter-spacing:.04em;user-select:none;margin-left:-4px}
 #content{position:absolute;left:40px;right:40px;top:84px;bottom:20px;transition:opacity .28s ease}
 #content.fo{opacity:0;transition:opacity .22s ease}
 .chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap}
@@ -57,24 +58,38 @@ input.n{width:74px;text-align:center;padding:0 6px}
 .bt>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bt .n{font-size:14px;color:var(--dim);white-space:nowrap}
 .bt select{min-width:190px;height:30px;font-size:15px}
-.tw{flex:1;overflow:auto;padding:0 10px 10px}
+.tw{flex:1;overflow:auto;padding:0 0 10px;margin:0 10px}
 .tw::-webkit-scrollbar{width:10px;height:10px}.tw::-webkit-scrollbar-thumb{background:#2f4556}.tw::-webkit-scrollbar-track{background:#0a1118}
+.tw.auto::-webkit-scrollbar-thumb{background:transparent}.tw.auto tbody{will-change:transform}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:17px;font-variant-numeric:tabular-nums}
 table.nar{max-width:680px;margin:0 auto;font-size:19px}table.nar td{padding:8px 12px}table.nar th{font-size:17px}
 th,td{border-right:1px solid var(--grid)}
 th:last-child,td:last-child{border-right:0}
 th.gs,td.gs{border-left:2px solid #4a6275}
-th{position:sticky;top:0;background:#142230;color:var(--gold);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--gold2);white-space:nowrap;cursor:pointer;z-index:2;font-size:16px}
+th{position:sticky;top:0;background:#142230;color:var(--gold);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--gold2);white-space:nowrap;cursor:pointer;z-index:2;font-size:16px;box-shadow:0 -1px 0 #142230}
 th.l{text-align:left}th.r{text-align:right}
 th[data-i]:hover{color:#fff;background:#1a2d3e}
 .sa{opacity:.4;font-size:12px;margin-left:4px}
 td.stk,th.stk{position:sticky;z-index:1}th.stk{z-index:4}
 tr td.stk{background:#0d1721}tr:nth-child(even) td.stk{background:#101b26}tr:hover td.stk{background:#12303d}
 td.stk.s2,th.stk.s2{border-right:2px solid #4a6275}
-th.g{top:0;font-size:15px;color:var(--cyan);cursor:default;border-bottom:1px solid var(--line);background:#0f1b27;text-align:center}
+thead tr+tr th{box-shadow:none}
+th.g.e.s2{border-right:2px solid #4a6275!important}
+thead tr:first-child th.g.e:first-child{border-right:1px solid var(--grid)!important}
+th.g.e{background:#142230;border-bottom:0;border-right:0;box-shadow:0 -1px 0 #142230}
+th.g{top:0;font-size:15px;color:var(--cyan);cursor:default;border-bottom:1px solid var(--line);background:#0f1b27;text-align:center;box-shadow:0 -1px 0 #0f1b27}
 td{padding:6px 10px;border-bottom:1px solid #223445;white-space:nowrap}
 td.t{text-align:left;color:#e6edf2}
 td.r{text-align:right}
+/* 概覽：同一列有多個商品名時，各組之間留出明顯間隔並交替底色 */
+.mn{table-layout:fixed}
+.mn th.stk:first-child,.mn td.x0{padding:0;border-right:0}
+.mn td.nmc,.mn th.nmc{border-right:2px solid #4a6275}
+table.tl th:nth-child(2),table.tl td:nth-child(2){border-right:2px solid #4a6275}
+td.gl,th.gl,th.g{border-right:0!important}.mn td.t .hx{width:20px;height:20px;font-size:12px;margin-right:7px;vertical-align:middle}
+.mn th.gs,.mn td.gs{border-left:8px solid #05090e}
+.mn th.g.gs:nth-child(2){border-left:0}
+.mn th.ga{background:#1b3144}.mn th.g.ga{background:#15283a}.mn td.ga{box-shadow:inset 0 0 0 999px rgba(82,214,234,.045)}
 td.x{width:34px;padding:2px;text-align:center}
 td.x input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);cursor:pointer;vertical-align:middle}
 td.x input[disabled]{opacity:.3;cursor:not-allowed}
@@ -83,7 +98,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,.04)}
 tr:hover td{background:rgba(82,214,234,.09)}
 .hx{width:24px;height:24px;padding:0;border:1px solid #3a4c5a;font-size:14px;color:#6f8394;clip-path:none}
 .hx:hover{color:#ff8a7a;border-color:#ff8a7a}
-.row .blk{font-size:16px}.row th{white-space:normal;padding:6px 5px;font-size:14px}.row td{padding:5px 6px;font-size:16px}.row td.t{white-space:normal}.row .bt{padding:8px 12px 6px;font-size:16px}.row .tw{padding:0 4px 8px}
+.row .blk{font-size:16px}.row th{white-space:normal;padding:6px 5px;font-size:14px}.row td{padding:5px 6px;font-size:16px}.row td.t{white-space:normal}.row .bt{padding:8px 12px 6px;font-size:16px}.row .tw{padding:0 0 8px;margin:0 4px}
 /* 開場頁 */
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
 #intro .t1{font-size:34px;letter-spacing:.5em;color:var(--cyan)}
@@ -127,6 +142,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
   <button id="scrollbtn">▶ 滾動</button><button id="spdbtn">×1</button>
   <span id="lang" class="seg"><button data-l="t">繁</button><button data-l="s">简</button><button data-l="e">EN</button></span>
   <span id="zoom"><button id="zm" title="字體縮小">A−</button><span id="zv">100%</span><button id="zp" title="字體放大">A+</button></span>
+  <span id="ver"></span>
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
  <div id="content"></div>
@@ -142,8 +158,9 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
+const VER='2026-12-08 r17';
 let Z=1;
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px'}
+function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px'}
 addEventListener('resize',fit);fit();
 
 /* ---------- 狀態 ---------- */
@@ -196,6 +213,8 @@ function prep(b){
       else if(/^-?[\d.,]+%?$/.test(v))n++});
     c.num=t>0&&n/t>=0.6;c.dec=Math.min(dec,mx>=1000?1:mx>=100?2:3);
   });
+  const pc=b.cols.filter(c=>c.num&&/^(最高買|最低賣|價差)/.test(c.l||'')),pd=Math.min(2,Math.max(0,...pc.map(c=>c.dec)));
+  pc.forEach(c=>c.dec=pd);
   b._bi=b.cols.findIndex(c=>c.l==='掛買單總數');b._si=b.cols.findIndex(c=>c.l==='掛賣單總數');
   if(b._bi>=0&&b._si>=0)b.rows.forEach(r=>{const nm=r[1];if(typeof nm!=='string')return;
     for(const k of [nm,conv(nm,'s')]){const e=CNT[k]||(CNT[k]={b:0,s:0});e.b=Math.max(e.b,r[b._bi]||0);e.s=Math.max(e.s,r[b._si]||0)}});
@@ -264,15 +283,21 @@ $('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>
 let sc={on:false,spd:1,t:0,last:0,wait:0,raf:0};
 const SPD=[1,2,3],BASE=45;
 function scLabel(){$('#scrollbtn').textContent=(sc.on?'⏸ ':'▶ ')+conv('滾動',S.lang);$('#scrollbtn').className=sc.on?'on':'';$('#spdbtn').textContent='×'+sc.spd;$('#spdbtn').style.display=sc.on?'':'none'}
-function scStop(reset){sc.on=false;cancelAnimationFrame(sc.raf);if(reset)sc.t=0;scLabel()}
+function scRelease(reset){document.querySelectorAll('#content .tw').forEach(e=>{if(!e._auto)return;e._auto=false;e.classList.remove('auto');const tb=e.querySelector('tbody');if(tb)tb.style.transform='';e.scrollTop=reset?0:Math.min(sc.t,e.scrollHeight-e.clientHeight)})}
+function scStop(reset){sc.on=false;cancelAnimationFrame(sc.raf);scRelease(reset);if(reset)sc.t=0;scLabel()}
 function scTick(ts){
   if(!sc.on)return;
   const dt=Math.min(0.1,(ts-sc.last)/1000);sc.last=ts;
   const els=[...document.querySelectorAll('#content .tw')];
+  /* 自動滾動不動 scrollTop：表頭固定在原位，只讓表身用 transform 位移，避免 sticky 表頭比內容慢一格而抖動 */
+  els.forEach(e=>{if(!e._auto){e._auto=true;e.classList.add('auto');e.scrollTop=0}});
   const max=Math.max(0,...els.map(e=>e.scrollHeight-e.clientHeight));
-  if(sc.wait>0){sc.wait-=dt;if(sc.wait<=0){sc.t=0;els.forEach(e=>e.scrollTop=0)}}
-  else{sc.t+=BASE*sc.spd*dt;els.forEach(e=>{e.scrollTop=sc.t});
-    if(sc.t>=max-1&&els.every(e=>e.scrollTop>=Math.min(sc.t,e.scrollHeight-e.clientHeight)-1)){sc.wait=2.5}}
+  const dp=window.devicePixelRatio||1;
+  if(sc.wait>0){sc.wait-=dt;if(sc.wait<=0)sc.t=0}
+  else{sc.t+=BASE*sc.spd*dt;if(sc.t>=max-1){sc.t=Math.max(0,max);sc.wait=2.5}}
+  const y=Math.round(sc.t*dp)/dp;
+  els.forEach(e=>{const tb=e.querySelector('tbody');if(tb)tb.style.transform=`translate3d(0,${-y}px,0)`;
+    if(e._more&&y+e.clientHeight>e.scrollHeight-300)e._more()});
   sc.raf=requestAnimationFrame(scTick);
 }
 $('#scrollbtn').onclick=()=>{if(sc.on){scStop(false)}else{sc.on=true;sc.last=performance.now();sc.t=Math.max(0,...[...document.querySelectorAll('#content .tw')].map(e=>e.scrollTop));sc.wait=0;scLabel();sc.raf=requestAnimationFrame(scTick)}};
@@ -381,9 +406,9 @@ function blockEl(p,b){
   let shown=0,view=[],stkL=[];
   function filtered(){
     const gs=grpSel?grpSel.value:'';
-    let rows=b.rows.filter(r=>{
+    let rows=(gMulti?regroup():b.rows).filter(r=>{
       if(pk&&pk.mode==='list')return !!pk.sel[r[1]];
-      if(S.hidden[hkey(p,b,r)])return false;
+      if(!gMulti&&S.hidden[hkey(p,b,r)])return false;
       if(gs&&String(r[b.groupCol])!==gs)return false;
       if(!passCount(b,r))return false;
       if(b.key){const v=kv(r);if(v==null||v<(S.minV[key]||0))return false}
@@ -400,18 +425,19 @@ function blockEl(p,b){
       sum.textContent=S.lang==='e'?`${ks.length} items · Est. total cost ${tot.toLocaleString()} ${u}`:`${ks.length} 項 · 預估總花費 ${tot.toLocaleString()} ${u}`;
       if(S.lang==='s')sum.textContent=conv(sum.textContent,'s')}
     const hasGrp=cols.some(c=>c.grp),gs=(c,k)=>k>0&&cols[k-1].grp!==c.grp?' gs':'';
-    let h=(cols.length<=3&&p.layout!=='row'?'<table class="nar">':'<table>')+'<thead>';
-    if(hasGrp){h+='<tr><th class="g"></th>';let k=0;while(k<cols.length){let j=k;while(j<cols.length&&cols[j].grp===cols[k].grp)j++;h+=`<th class="g gs" colspan="${j-k}">${esc(L(cols[k].grp||'',p))}</th>`;k=j}h+='</tr>'}
+    let h=(cols.length<=3&&p.layout!=='row'?'<table class="nar">':(gMulti?'<table class="mn">'+mnCols():'<table>'))+'<thead>';
+    if(hasGrp){h+='<tr><th class="g e"></th>';let k=0;while(k<cols.length){let j=k;while(j<cols.length&&cols[j].grp===cols[k].grp)j++;if(cols[k].grp)h+=`<th class="g${k>0?' gs':''}${gMulti&&gIdx[k]%2===1?' ga':''}" colspan="${j-k}">${esc(L(cols[k].grp,p))}</th>`;else for(let m=k;m<j;m++)h+=`<th class="g e${m===stkN-1&&m<j-1?' s2':''}"></th>`;k=j}h+='</tr>'}
     h+='<tr><th class="stk" style="left:0"></th>';
     cols.forEach((c,k)=>{const st=sortState[key],mark=st&&st.i===c.i?(st.d>0?' ▲':' ▼'):'';
-      h+=b.noHeader?'<th></th>':`<th class="${c.num?'r':'l'}${gs(c,k)}${k<stkN?' stk'+(k===stkN-1?' s2':''):''}" data-i="${c.i}" title="${conv('點擊排序',S.lang)}">${esc(L(c.l,p))}${mark||'<span class="sa">↕</span>'}</th>`});
+      h+=b.noHeader?'<th></th>':`<th class="${c.num?'r':'l'}${gs(c,k)}${ga(k)}${nmc(k)}${k<stkN?' stk'+(k===stkN-1?' s2':''):''}" data-i="${c.i}" title="${conv('點擊排序',S.lang)}">${esc(L(c.l,p))}${mark||'<span class="sa">↕</span>'}</th>`});
     h+='</tr></thead><tbody></tbody></table>';tw.innerHTML=h;
     if(!view.length)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv('沒有符合的項目',S.lang)+'<br><small>'+conv('請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目',S.lang)+'</small></div>');
-    {const hr=tw.querySelectorAll('thead tr:last-child th');stkL=[];for(let k=0;k<stkN;k++){const th=hr[k+1];if(th){stkL[k]=th.offsetLeft;th.style.left=stkL[k]+'px'}}}
-    if(hasGrp)tw.querySelectorAll('thead tr:nth-child(2) th').forEach(x=>x.style.top='30px');
+    {const hr=tw.querySelectorAll('thead tr:last-child th');stkL=[];let acc=hr[0]?hr[0].offsetWidth:0;for(let k=0;k<stkN;k++){const th=hr[k+1];if(th){stkL[k]=acc;acc+=th.offsetWidth;th.style.left=stkL[k]+'px'}}}
+    if(hasGrp){const fix=()=>{const h1=tw.querySelector('thead tr:first-child th');if(!h1)return;const hh=h1.offsetHeight;if(hh>0)tw.querySelectorAll('thead tr:nth-child(2) th').forEach(x=>x.style.top=(hh-1)+'px')};fix();requestAnimationFrame(fix);setTimeout(fix,120)}
     tw.querySelectorAll('th[data-i]').forEach(th=>th.onclick=()=>{const i=+th.dataset.i,st=sortState[key];
       if(!st||st.i!==i)sortState[key]={i,d:-1};else if(st.d===-1)sortState[key]={i,d:1};else delete sortState[key];draw()});
     more();
+    if(stkN){const re=()=>{const hr=tw.querySelectorAll('thead tr:last-child th');if(!hr.length)return;let acc=hr[0].offsetWidth;for(let k=0;k<stkN;k++){const th=hr[k+1];if(!th)break;stkL[k]=acc;th.style.left=acc+'px';tw.querySelectorAll('tbody tr').forEach(tr=>{const td=tr.children[k+1];if(td&&td.classList.contains('stk'))td.style.left=acc+'px'});acc+=th.offsetWidth}};requestAnimationFrame(re)}
   }
   function more(){
     const tb=tw.querySelector('tbody'),end=Math.min(view.length,shown+120),frag=document.createDocumentFragment();
@@ -422,20 +448,40 @@ function blockEl(p,b){
       if(pk){const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!pk.sel[r[1]];
         if(!r[2]){cb.disabled=true;cb.title=conv('附贈，無法單獨交易',S.lang)}
         cb.onchange=()=>{if(cb.checked)pk.sel[r[1]]=1;else delete pk.sel[r[1]];ctl()};x.appendChild(cb)}else x.appendChild(hb);tr.appendChild(x);
-      x.classList.add('stk');x.style.left='0px';
+      x.classList.add('stk');x.style.left='0px';if(gMulti){x.innerHTML='';x.classList.add('x0')}
       cols.forEach((c,k)=>{const v=r[c.i],td=document.createElement('td');
-        td.className=(c.num?'r':'t')+(gs0(c,k)?' gs':'')+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');
+        td.className=(c.num?'r':'t')+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');
         if(k<stkN&&stkL[k]!=null)td.style.left=stkL[k]+'px';
-        if(v==null){td.className='nul'+(gs0(c,k)?' gs':'')+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');td.textContent='—'}
-        else if(typeof v==='string')td.textContent=L(v,p);
+        if(v==null){td.className='nul'+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');td.textContent='—'}
+        else if(typeof v==='string'){
+          if(gMulti&&nameOf(grpDefs[gIdx[k]])===c.i){const gi=gIdx[k],nb=document.createElement('button');nb.className='hx';nb.textContent='×';nb.title=conv('隱藏此列',S.lang);
+            nb.onclick=()=>{S.hidden[gkey(gi,v)]={label:L(v,p),where:L(p.name+' › '+b.title,p)+(c.grp?' · '+L(c.grp,p):'')};save();draw();renderSide()};
+            td.appendChild(nb);td.appendChild(document.createTextNode(L(v,p)))}
+          else td.textContent=L(v,p)}
         else td.textContent=fmt(v,c);
         tr.appendChild(td)});
       frag.appendChild(tr);
     }
     tb.appendChild(frag);shown=end;
   }
+  const gMulti=p.layout==='row'&&cols.some(c=>c.grp)&&cols.filter(c=>b.rows.some(r=>typeof r[c.i]==='string')).length>=2,gIdx=[];{let g=0;cols.forEach((c,k)=>{if(k>0&&cols[k-1].grp!==c.grp)g++;gIdx[k]=g})}
+  const anyGrp=cols.some(c=>c.grp);
+  const ga=k=>(gMulti&&gIdx[k]%2===1?' ga':'')+(anyGrp&&(k===cols.length-1||cols[k+1].grp!==cols[k].grp)?' gl':'');
+  /* 概覽的多組並排表：每一組是各自獨立的清單，隱藏只影響該組的那一個商品，其餘往上補位 */
+  const grpDefs=[];if(gMulti)cols.forEach((c,k)=>{if(k===0||cols[k-1].grp!==c.grp)grpDefs.push([]);grpDefs[grpDefs.length-1].push(c.i)});
+  const nameOf=idxs=>idxs.find(i=>b.rows.some(r=>typeof r[i]==='string'));
+  const gkey=(gi,nm)=>p.id+'|'+b.id+'|g'+gi+'|'+nm;
+  function mnCols(){const n=grpDefs.length;let h='<colgroup><col style="width:6px">';
+    grpDefs.forEach((idxs,gi)=>{const w=100/n,m=idxs.length;idxs.forEach((ci,t)=>{const nm=ci===nameOf(idxs);const rest=m>1?(1-.6)/(m-1):0;h+=`<col style="width:${(nm?(m>1?.6:1):rest)*w}%">`})});return h+'</colgroup>'}
+  function regroup(){
+    const lists=grpDefs.map((idxs,gi)=>{const ni=nameOf(idxs),it=[];b.rows.forEach(r=>{const nm=r[ni];if(typeof nm!=='string'||S.hidden[gkey(gi,nm)])return;it.push(idxs.map(i=>r[i]))});return it});
+    const n=Math.max(0,...lists.map(l=>l.length)),out=[];
+    for(let q=0;q<n;q++){const row=new Array(b.cols.length).fill(null);grpDefs.forEach((idxs,gi)=>{const it=lists[gi][q];if(it)idxs.forEach((ci,t)=>row[ci]=it[t])});out.push(row)}
+    return out;
+  }
+  const nmc=k=>gMulti&&cols[k].i===nameOf(grpDefs[gIdx[k]])?' nmc':'';
   const gs0=(c,k)=>k>0&&cols[k-1].grp!==c.grp&&cols.some(z=>z.grp);
-  tw.onscroll=()=>{if(shown<view.length&&tw.scrollTop+tw.clientHeight>tw.scrollHeight-300)more()};
+  tw._more=()=>{if(shown<view.length)more()};let _snap=null;tw.onscroll=()=>{clearTimeout(_snap);_snap=setTimeout(()=>{const dp=window.devicePixelRatio||1,r=Math.round(tw.scrollTop*dp)/dp;if(Math.abs(tw.scrollTop-r)>.01)tw.scrollTop=r},120);if(shown<view.length&&tw.scrollTop+tw.clientHeight>tw.scrollHeight-300)more()};
   if(p.pick)ctl();else draw();return el;
 }
 
@@ -475,7 +521,7 @@ function mkCtl(top){
 function listPane(title,heads,rows){
   const el=document.createElement('div');el.className='blk bev';
   el.innerHTML=`<div class="bt"><span>${esc(zh(title))}</span><span class="n">${rows.length}</span></div><div class="tw"></div>`;
-  let h='<table><thead><tr><th>#</th>'+heads.map(x=>`<th class="${x[1]||'r'}">${esc(zh(x[0]))}</th>`).join('')+'</tr></thead><tbody>';
+  let h='<table class="tl"><thead><tr><th>#</th>'+heads.map(x=>`<th class="${x[1]||'r'}">${esc(zh(x[0]))}</th>`).join('')+'</tr></thead><tbody>';
   rows.slice(0,100).forEach((r,i)=>{h+=`<tr><td class="rk">${i+1}</td>`+r.map((c,k)=>`<td class="${heads[k][1]==='l'?'t':'r'}${c&&c.cls?' '+c.cls:''}">${c&&c.h!==undefined?c.h:c}</td>`).join('')+'</tr>'});
   el.querySelector('.tw').innerHTML=h+'</tbody></table>';return el;
 }
