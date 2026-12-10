@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>WFM 每週行情</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#05080c;overflow:hidden;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#d8e2ea}
@@ -140,7 +141,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 <div id="stage">
  <div id="nav"><div class="grip">›</div><div class="inner"><div class="hd">NAVIGATION</div><div id="navlist" style="display:flex;flex-direction:column;gap:6px"></div><div class="nrs" id="nrs"></div></div></div>
  <div id="bar" class="bev">
-  <span id="cur"></span>
+  <img id="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:30px;width:auto;flex:none;margin-right:6px"><span id="cur"></span>
   <span id="gbtns" style="display:flex;gap:8px"></span>
   <input id="q" placeholder="搜尋" data-tp="搜尋">
   <span class="lbl" id="l1" data-t="最少買單">最少買單</span><input id="minb" class="n" type="number" min="0" value="0">
@@ -166,7 +167,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-10 r25';
+const VER='2026-12-10 r26';
 let Z=1;
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit()}
