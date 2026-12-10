@@ -109,9 +109,9 @@ tr:hover td{background:rgba(82,214,234,.09)}
 .row .blk{font-size:16px}.row th{white-space:normal;padding:6px 5px;font-size:14px}.row td{padding:5px 6px;font-size:16px}.row td.t{white-space:normal}.row .bt{padding:8px 12px 6px;font-size:16px}.row .tw{padding:0 0 8px;margin:0 4px}
 /* 開場頁 */
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
-#intro .t1{font-size:34px;letter-spacing:.5em;color:var(--cyan)}
-#intro .t2{font-size:96px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-shadow:0 0 28px rgba(212,180,106,.35)}
-#intro .rng{font-size:72px;color:#f2ead2;letter-spacing:.08em;font-variant-numeric:tabular-nums;padding:18px 70px;min-width:900px;text-align:center}
+#intro .t1{font-size:34px;letter-spacing:.5em;color:var(--cyan);text-shadow:0 0 12px rgba(82,214,234,calc(.5*var(--gt,.75))),0 0 32px rgba(82,214,234,calc(.28*var(--gt,.75))),0 0 64px rgba(82,214,234,calc(.12*var(--gt,.75)))}
+#intro .t2{font-size:96px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-shadow:0 0 16px rgba(212,180,106,calc(.42*var(--gt,.75))),0 0 42px rgba(212,180,106,calc(.26*var(--gt,.75))),0 0 90px rgba(82,214,234,calc(.14*var(--gt,.75)))}
+#intro .rng{font-size:72px;color:#f2ead2;text-shadow:0 0 16px rgba(242,234,210,calc(.26*var(--gd,.75))),0 0 40px rgba(212,180,106,calc(.10*var(--gd,.75)));letter-spacing:.08em;font-variant-numeric:tabular-nums;padding:18px 70px;min-width:900px;text-align:center}
 #intro .ed{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--dim)}
 #intro input[type=date]{width:190px}
 .line{width:760px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -132,6 +132,12 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 #side .it{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #16232f;font-size:15px}
 #side .it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #side .it small{color:var(--dim);display:block;font-size:13px}
+#side .gl{padding:10px 14px;border-top:1px solid #16232f;font-size:14px}
+#side .gl .gh{color:var(--gold);margin-bottom:6px}
+#side .gl label{display:flex;align-items:center;gap:8px;margin:5px 0}
+#side .gl label span{width:64px;color:var(--dim)}
+#side .gl input[type=range]{flex:1;accent-color:#52d6ea}
+#side .gl output{width:42px;text-align:right;color:var(--dim)}
 #side .ft{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
 #side .ft button{height:32px;font-size:14px;padding:0 10px}
 .empty{padding:40px;color:var(--dim);text-align:center;font-size:18px;line-height:1.9}
@@ -157,6 +163,11 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
  <div id="side" class="bev">
   <div class="bt"><span data-t="已隱藏項目">已隱藏項目</span><button id="sideclose" class="hx" style="width:28px">×</button></div>
   <div class="list" id="hlist"></div>
+  <div class="gl"><div class="gh" data-t="封面背光">封面背光</div>
+   <label><span data-t="圖示">圖示</span><input type="range" min="0" max="200" step="5" data-g="gl"><output></output></label>
+   <label><span data-t="標題文字">標題文字</span><input type="range" min="0" max="200" step="5" data-g="gt"><output></output></label>
+   <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
+   <button id="glr" data-t="重設背光">重設背光</button></div>
   <div class="ft"><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
   <div class="vr"><span id="ver"></span></div>
  </div>
@@ -167,7 +178,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-10 r26';
+const VER='2026-12-10 r30';
 let Z=1;
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit()}
@@ -285,6 +296,13 @@ function zlabel(){$('#zv').textContent=Math.round(Z*100)+'%';$('#zm').title=conv
 $('#zm').onclick=()=>setZoom(-.1);$('#zp').onclick=()=>setZoom(.1);
 $('#sidebtn').onclick=()=>$('#side').classList.toggle('open');
 $('#sideclose').onclick=()=>$('#side').classList.remove('open');
+const GLD={gl:75,gt:75,gd:75};
+function applyGlow(){S.glow=Object.assign({},GLD,S.glow||{});const r=document.documentElement.style;
+  document.querySelectorAll('#side .gl input[data-g]').forEach(i=>{const k=i.dataset.g;i.value=S.glow[k];i.nextElementSibling.textContent=S.glow[k]+'%';r.setProperty('--'+k,S.glow[k]/100)})}
+document.querySelectorAll('#side .gl input[data-g]').forEach(i=>i.oninput=()=>{S.glow[i.dataset.g]=+i.value;applyGlow();save()});
+$('#glr').onclick=()=>{S.glow=Object.assign({},GLD);applyGlow();save()};
+applyGlow();
+
 
 /* ---------- 隱藏項目 ---------- */
 const hkey=(p,b,r)=>p.id+'|'+b.id+'|'+r.slice(0,4).join('~');
@@ -412,7 +430,7 @@ function render(){
 }
 function renderIntro(){
   const s=startDate(),e=new Date(s);e.setDate(e.getDate()+6);
-  content.innerHTML=`<div id="intro"><div class="t1">WARFRAME MARKET</div><div class="t2">${conv('每週白金行情',S.lang)}</div><div class="line"></div>
+  content.innerHTML=`<div id="intro"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:200px;width:auto;margin-bottom:-6px;filter:drop-shadow(0 0 14px rgba(82,214,234,calc(.55*var(--gl,.75)))) drop-shadow(0 0 40px rgba(82,214,234,calc(.3*var(--gl,.75)))) drop-shadow(0 0 70px rgba(212,180,106,calc(.14*var(--gl,.75))))"><div class="t1">WARFRAME MARKET</div><div class="t2">${conv('每週白金行情',S.lang)}</div><div class="line"></div>
   <div class="rng bev">${ymd(s)} ~ ${ymd(e)}</div>
   <div class="ed"><span>${conv('起始日(週一)',S.lang)}</span><input type="date" id="sd" value="${s.getFullYear()}-${pad(s.getMonth()+1)}-${pad(s.getDate())}"><button id="sdr">${conv('改回本週',S.lang)}</button></div></div>`;
   $('#sd').onchange=ev=>{if(ev.target.value){S.start=ev.target.value;save();renderIntro()}};
