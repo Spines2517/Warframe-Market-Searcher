@@ -269,6 +269,21 @@ def page_endo(cx, snap_rows):
                     special[nm_] = vals
                     special_rows.append([r[0].strip(), r[1].strip()] + vals)
                     hand.setdefault(nm_, (len(vals) - 1, 'rare'))
+    # 阿耶檀識塑像：鑲不同星星可兌換的核心 (不用投入)。0等=不鑲星，滿等=全部鑲滿(表中最大值)
+    ayatan, ayatan_rows, ayatan_head = {}, [], ['名稱']
+    fa = os.path.join(cx.M, 'ayatan_endo.csv')
+    if os.path.exists(fa):
+        ar = readcsv(fa)
+        ayatan_head = [h for h in readcsv(fa, header=False)[0]]
+        for r in ar:
+            if r and r[0].strip():
+                nm_ = cx.n(r[0].strip())
+                vals = [num(x) if x.strip() != '' else None for x in r[1:]]
+                got = [v for v in vals if isinstance(v, (int, float))]
+                if got:
+                    ayatan[nm_] = (vals[0], max(got))
+                    ayatan_rows.append([r[0].strip()] + vals)
+                    hand.setdefault(nm_, (0, 'rare'))
     def table(r0, r1):
         t = {}
         for r in conv_rows[r0:r1]:
@@ -291,13 +306,14 @@ def page_endo(cx, snap_rows):
             S = lk(CORE, rar, 0); T = lk(CORE, rar, (mx if isinstance(mx, (int, float)) else 0))
             if n in special:
                 sp_ = special[n]; S = sp_[0]; T = sp_[min(int(mx) if isinstance(mx, (int, float)) else 0, len(sp_) - 1)]
+            if n in ayatan: S, T = ayatan[n]
             U = lk(COST, rar, 0); V = lk(COST, rar, (mx if isinstance(mx, (int, float)) else 0))
-            if n in special: V = None      # 特殊 MOD 是消耗品、預設就是滿等，不用投入核心 → 不算投入量
+            if n in special or n in ayatan: V = None      # 特殊 MOD 是消耗品、預設就是滿等，不用投入核心 → 不算投入量
             mu = max(U if isinstance(U, (int, float)) else 0, 1)
             H, I, K, L = wk[3], wk[4], wk[2], wk[5]
             N, O, Q, R = d[1], d[2], d[4], d[5]
             vals = dict(W=div(mu, H), X=div(S, K), Y=div(V, L), Z=div(T, I), AA=div(mu, N), AB=div(S, Q), AC=div(V, O), AD=div(T, R))
-            if n in special: vals['W'] = vals['AA'] = None      # 沒有投入，投入相關的數字都不算
+            if n in special or n in ayatan: vals['W'] = vals['AA'] = None      # 沒有投入，投入相關的數字都不算
             items.append((n, mx, vals))
     def srt(key, only10=False):
         rows = [[n, v[key]] for n, mx, v in items if (not only10 or (mx == 10 and v[key] is not None))]
@@ -316,13 +332,14 @@ def page_endo(cx, snap_rows):
     crow = [[num(x) if x.strip() != '' else None for x in r[:12]] for r in conv_rows if r and r[0].strip()]
     conv = {'id': 'conv', 'title': '核心換算表(可兌換/需投入)', 'cols': [{'l': h} for h in head], 'rows': crow[1:], 'groupCol': None}
     conv2 = {'id': 'conv2', 'title': '特殊MOD換算表(安魂/防毒/效價)', 'cols': [{'l': h} for h in ['類型', '名稱', '0', '1', '2', '3']], 'rows': [r + [None] * (6 - len(r)) for r in special_rows], 'groupCol': None}
+    conv3 = {'id': 'conv3', 'title': '阿耶檀識塑像換算表', 'cols': [{'l': h} for h in ayatan_head], 'rows': ayatan_rows, 'groupCol': None}
     b = [two('db', '每日 平均核心/白金 · 買', 'AD', 'AB', '滿等最高價', '0等最高價'),
          two('ds', '每日 平均核心/白金 · 賣', 'AC', 'AA', '滿等最低價', '0等最低價'),
          two('wb', '每週 平均核心/白金 · 買', 'Z', 'X', '滿等最高價', '0等最高價'),
          two('ws', '每週 平均核心/白金 · 賣', 'Y', 'W', '滿等最低價', '0等最低價'),
          ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金投入豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
          ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
-         conv, conv2]
+         conv, conv2, conv3]
     return {'id': 'endo', 'name': '豆卡表', 'layout': 'tabs', 'blocks': b}
 
 # ---------------- 概覽 (由其他頁的結果組成) ----------------

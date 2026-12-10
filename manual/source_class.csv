@@ -3900,3 +3900,100 @@ Melica 的實驗室場景,scene,,,,,,中樞Melica兌換,,,,,,,,
 古紀 S20 遺物,lith,relic,,,,,入庫核桃,,,,,,,,
 後紀 N14 遺物,relic,axi,,,,,入庫核桃,,,,,,,,
 氣體衝擊,mod,warframe,banshee,augment,rare,,中樞蘇達,佩蘭數列,,,,,,,
+Kullervo Prime 一套,prime,warframe,set,,,,虛空遺物
+Kullervo Prime 藍圖,prime,warframe,blueprint,,,,虛空遺物
+Kullervo Prime 頭部神經光元 藍圖,component,prime,warframe,blueprint,,,虛空遺物
+Kullervo Prime 機體 藍圖,component,prime,warframe,blueprint,,,虛空遺物
+Kullervo Prime 系統 藍圖,component,prime,warframe,blueprint,,,虛空遺物
+碎璃之劍 Prime 一套,prime,weapon,melee,set,,,虛空遺物
+碎璃之劍 Prime 藍圖,prime,weapon,melee,blueprint,,,虛空遺物
+碎璃之劍 Prime 刀刃,prime,component,weapon,,,,虛空遺物
+碎璃之劍 Prime 握柄,prime,component,weapon,,,,虛空遺物
+牢銕 Prime 一套,prime,weapon,primary,set,,,虛空遺物
+牢銕 Prime 藍圖,prime,weapon,primary,blueprint,,,虛空遺物
+牢銕 Prime 槍機,prime,component,weapon,,,,虛空遺物
+牢銕 Prime 槍管,prime,component,weapon,,,,虛空遺物
+牢銕 Prime 槍托,prime,component,weapon,,,,虛空遺物
+後紀 A27 遺物,relic,axi,,,,,出庫核桃
+後紀 B13 遺物,relic,axi,,,,,出庫核桃
+後紀 F6 遺物,relic,axi,,,,,出庫核桃
+後紀 N26 遺物,relic,axi,,,,,出庫核桃
+後紀 S22 遺物,relic,axi,,,,,出庫核桃
+古紀 G16 遺物,relic,lith,,,,,出庫核桃
+古紀 M11 遺物,relic,lith,,,,,出庫核桃
+古紀 M12 遺物,relic,lith,,,,,出庫核桃
+古紀 N27 遺物,relic,lith,,,,,出庫核桃
+古紀 O8 遺物,relic,lith,,,,,出庫核桃
+古紀 V20 遺物,relic,lith,,,,,出庫核桃
+前紀 S24 遺物,relic,meso,,,,,出庫核桃
+前紀 B14 遺物,relic,meso,,,,,出庫核桃
+前紀 C16 遺物,relic,meso,,,,,出庫核桃
+前紀 E9 遺物,relic,meso,,,,,出庫核桃
+前紀 S23 遺物,relic,meso,,,,,出庫核桃
+前紀 V19 遺物,relic,meso,,,,,出庫核桃
+中紀 A26 遺物,relic,neo,,,,,出庫核桃
+中紀 D11 遺物,relic,neo,,,,,出庫核桃
+中紀 L9 遺物,relic,neo,,,,,出庫核桃
+中紀 R7 遺物,relic,neo,,,,,出庫核桃
+中紀 R8 遺物,relic,neo,,,,,出庫核桃
+後紀 K13 遺物,relic,axi,,,,,出庫核桃
+古紀 R6 遺物,relic,lith,,,,,出庫核桃
+前紀 V18 遺物,relic,meso,,,,,出庫核桃
+中紀 R6 遺物,relic,neo,,,,,出庫核桃
+後紀 A24 遺物,relic,axi,,,,,出庫核桃
+前紀 V20 遺物,relic,meso,,,,,出庫核桃
+中紀 C12 遺物,relic,neo,,,,,出庫核桃
+後紀 K14 遺物,relic,axi,,,,,出庫核桃
+後紀 A25 遺物,relic,axi,,,,,出庫核桃
+後紀 C14 遺物,relic,axi,,,,,出庫核桃
+中紀 A17 遺物,relic,neo,,,,,出庫核桃
+前紀 D10 遺物,relic,meso,,,,,出庫核桃
+前紀 S16 遺物,relic,meso,,,,,出庫核桃
+古紀 V12 遺物,relic,lith,,,,,出庫核桃
+古紀 G15 遺物,relic,lith,,,,,出庫核桃
+古紀 P10 遺物,relic,lith,,,,,出庫核桃
+古紀 A14 遺物,relic,lith,,,,,出庫核桃
+次要無畏,rare,arcane_enhancement,,,,,待確認(Tau新增)
+霰彈槍擲籌碼,rare,arcane_enhancement,,,,,待確認(Tau新增)
+近戰天譴,rare,arcane_enhancement,,,,,待確認(Tau新增)
+調換賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+切除賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+冰川賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+默契賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+主要暗射,rare,arcane_enhancement,,,,,待確認(Tau新增)
+障礙賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+投資賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+熱力學賦能,rare,arcane_enhancement,,,,,待確認(Tau新增)
+魔導相位,rare,arcane_enhancement,,,,,待確認(Tau新增)
+次要圓盾,rare,arcane_enhancement,,,,,待確認(Tau新增)
+感智彈頭,mod,uncommon,primary,rifle,,,待確認(Tau新增)
+感智彈丸,mod,uncommon,primary,shotgun,,,待確認(Tau新增)
+感智射擊,mod,uncommon,secondary,pistol,,,待確認(Tau新增)
+感智打擊,mod,uncommon,melee,,,,待確認(Tau新增)
+感智爪子,mod,rare,melee,claws,,,待確認(Tau新增)
+感智刀鋒,mod,uncommon,archwing,melee,archmelee,,待確認(Tau新增)
+感智槍管,mod,uncommon,archwing,primary,archgun,,待確認(Tau新增)
+再生生命力,mod,uncommon,warframe,,,,待確認(Tau新增)
+閃避恢復,mod,uncommon,warframe,,,,待確認(Tau新增)
+精華虹吸,mod,common,parazon,,,,待確認(Tau新增)
+引爆注射器,mod,common,parazon,,,,待確認(Tau新增)
+元素聚焦,mod,uncommon,aura,,,,待確認(Tau新增)
+Sentient 訓練,mod,uncommon,aura,,,,待確認(Tau新增)
+集中火力,mod,rare,primary,rifle,,,待確認(Tau新增)
+過度殺戮,mod,rare,primary,shotgun,,,待確認(Tau新增)
+神準射擊,mod,rare,secondary,pistol,,,待確認(Tau新增)
+趁虛而入,mod,rare,primary,rifle,,,待確認(Tau新增)
+定點吸引,mod,rare,primary,shotgun,,,待確認(Tau新增)
+死亡使者,mod,rare,primary,shotgun,,,待確認(Tau新增)
+最終慈悲,mod,rare,secondary,pistol,,,待確認(Tau新增)
+腐蝕扳機,mod,rare,primary,rifle,,,待確認(Tau新增)
+腐蝕肆虐,mod,rare,primary,shotgun,,,待確認(Tau新增)
+腐蝕瞄具,mod,rare,secondary,pistol,,,待確認(Tau新增)
+腐蝕劍風,mod,rare,melee,,,,待確認(Tau新增)
+腐蝕狂怒,mod,rare,melee,claws,,,待確認(Tau新增)
+腐蝕鋒刃,mod,rare,archwing,melee,archmelee,,待確認(Tau新增)
+腐蝕彈鏈,mod,rare,archwing,primary,archgun,,待確認(Tau新增)
+Rakhali 的衝鋒,mod,rare,warframe,augment,,,待確認(Tau新增)
+赤限彈幕,mod,rare,warframe,augment,,,待確認(Tau新增)
+不死狂暴,mod,rare,warframe,augment,,,待確認(Tau新增)
+熾烈榮光,mod,rare,warframe,augment,,,待確認(Tau新增)
