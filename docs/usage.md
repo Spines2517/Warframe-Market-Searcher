@@ -53,3 +53,9 @@ python scripts/build_site.py      # 需要先 git pull 取得最新快照
 ## 歷史資料
 - `legacy/` 是 2026-12-07 以前從試算表匯出的歷史價格 (每次抓取一欄)。之後的資料全部來自 `data/snapshots/`。
 - 兩者接在一起使用，不需要再動 `legacy/`。
+
+## 每週／大更新的固定流程
+1. **遊戲大更新後**：`python scripts/check_new_items.py [公告名單.txt]`，列出市場網站上有、但 `manual/source_class.csv` 還沒分類的商品，補上標籤與入手方式。新賦能另外補 `manual/arcane_list.csv` (最高等級、稀有度)；新來源名稱補 `manual/src_names.csv`。
+2. **商品入庫／出庫**：把 `source_class.csv` 裡該商品的入手方式 `出庫核桃` ⇄ `入庫核桃` 對調 (Prime 重生期間另加 `Prime重生`)。
+3. **產生網站後、錄影前**：`python scripts/check_site.py`，逐頁檢查 console 錯誤、NaN、空表、超出畫面，截圖在 `check_shots/` 供目視確認。
+4. 看 `site/待處理清單.txt` 是否為「沒有待處理項目」。
