@@ -255,6 +255,7 @@ function passCount(b,r){
   else for(const v of r){if(typeof v==='string'&&CNT[v]){e=CNT[v];break}}
   return !e||(e.b>=S.minB&&e.s>=S.minS);
 }
+function qMatch(r){const h=r.map(v=>v==null?'':String(v)).join(' ').toLowerCase()+' '+r.map(v=>typeof v==='string'?conv(v,'s')+' '+conv(v,'e'):'').join(' ').toLowerCase();return h.includes(query)}
 function fmt(v,c){
   if(v===null||v===undefined)return '—';
   if(typeof v==='number')return v.toLocaleString('en-US',{minimumFractionDigits:c?c.dec:0,maximumFractionDigits:c?c.dec:3});
@@ -518,9 +519,9 @@ function blockEl(p,b){
       if(pk&&pk.mode==='list')return !!pk.sel[r[1]];
       if(!gMulti&&S.hidden[hkey(p,b,r)])return false;
       if(gs&&String(r[b.groupCol])!==gs)return false;
-      if(!passCount(b,r))return false;
+      if(!gMulti&&!passCount(b,r))return false;
       if(b.key){const v=kv(r);if(v==null||v<(S.minV[key]||0))return false}
-      if(query){const h=r.map(v=>v==null?'':String(v)).join(' ').toLowerCase()+' '+r.map(v=>typeof v==='string'?conv(v,'s')+' '+conv(v,'e'):'').join(' ').toLowerCase();if(!h.includes(query))return false}
+      if(query&&!gMulti){const h=r.map(v=>v==null?'':String(v)).join(' ').toLowerCase()+' '+r.map(v=>typeof v==='string'?conv(v,'s')+' '+conv(v,'e'):'').join(' ').toLowerCase();if(!h.includes(query))return false}
       return true});
     const st=sortState[key];
     if(st)rows=rows.slice().sort((a,c)=>{const x=a[st.i],y=c[st.i];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
@@ -582,7 +583,7 @@ function blockEl(p,b){
   function mnCols(){const n=grpDefs.length;let h='<colgroup><col style="width:6px">';
     grpDefs.forEach((idxs,gi)=>{const w=100/n,m=idxs.length;idxs.forEach((ci,t)=>{const nm=ci===nameOf(idxs);const rest=m>1?(1-.6)/(m-1):0;h+=`<col style="width:${(nm?(m>1?.6:1):rest)*w}%">`})});return h+'</colgroup>'}
   function regroup(){
-    const lists=grpDefs.map((idxs,gi)=>{const ni=nameOf(idxs),it=[];b.rows.forEach(r=>{const nm=r[ni];if(typeof nm!=='string'||S.hidden[gkey(gi,nm)])return;it.push(idxs.map(i=>r[i]))});return it});
+    const lists=grpDefs.map((idxs,gi)=>{const ni=nameOf(idxs),it=[];b.rows.forEach(r=>{const nm=r[ni];if(typeof nm!=='string'||S.hidden[gkey(gi,nm)])return;const sub=idxs.map(i=>r[i]);if(!passCount(b,sub)||(query&&!qMatch(sub)))return;it.push(sub)});return it});
     const n=Math.max(0,...lists.map(l=>l.length)),out=[];
     for(let q=0;q<n;q++){const row=new Array(b.cols.length).fill(null);grpDefs.forEach((idxs,gi)=>{const it=lists[gi][q];if(it)idxs.forEach((ci,t)=>row[ci]=it[t])});out.push(row)}
     return out;
