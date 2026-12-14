@@ -52,24 +52,15 @@ for row in load_csv(os.path.join(MANUAL, 'lang_table.csv'))[1:]:
 for row in load_csv(os.path.join(MANUAL, 'src_names.csv'))[1:]:
     if row and row[0].strip() and row[0].strip() not in LT:
         LT[row[0].strip()] = ((row + ['', ''])[1].strip() or row[0].strip(), (row + ['', '', ''])[2].strip() or row[0].strip())
-# ---- 由快照自動補語言對照表：新商品不用再手動更新 (lang_table.csv 手動填的值優先) ----
-t2s_cc = OpenCC('t2s')
-n_new = n_fix = 0
-for sn in snaps[-3:]:
-    for r in sn['rows']:
-        zh, en = (r[1] or '').strip(), (r[2] or '').strip()
-        zhs = (r[10] if len(r) > 10 else '') or ''
-        zhs = zhs.strip()
-        if not zh: continue
-        if zh not in LT:
-            LT[zh] = (zhs or t2s_cc.convert(zh), en or zh); n_new += 1
-        else:
-            s0, e0 = LT[zh]
-            s1 = zhs if (zhs and s0 == zh and zhs != zh) else s0
-            e1 = en if (en and e0 == zh and en != zh) else e0
-            if (s1, e1) != (s0, e0): LT[zh] = (s1, e1); n_fix += 1
-n_zhs = sum(1 for r in snaps[-1]['rows'] if len(r) > 10 and r[10])
-print(f'語言對照表：手動 {len(LT) - n_new} 筆 + 快照自動補 {n_new} 筆 (補空欄 {n_fix})｜最新快照含 API 簡體名稱 {n_zhs}/{len(snaps[-1]["rows"])} 筆')
+# ---- 語言對照表：只認 lang_table.csv，不自動翻譯 (不用 OpenCC 轉商品名) ----
+# 快照裡有、但表上沒有的商品名：簡體與英文先沿用繁體原文，並列入待處理清單，由你補進 lang_table.csv
+t2s_cc = OpenCC('t2s')  # 只用於下面的介面文字逐字轉換，不用於商品名
+lang_missing = []
+for r in snaps[-1]['rows']:
+    zh = (r[1] or '').strip()
+    if zh and zh not in LT:
+        LT[zh] = (zh, zh); lang_missing.append(zh)
+print(f'語言對照表：{len(LT) - len(lang_missing)} 筆 (全部來自 lang_table.csv / src_names.csv)｜最新快照有、表上沒有 {len(lang_missing)} 筆')
 LS = {t: v[0] for t, v in LT.items()}; LE = {t: v[1] for t, v in LT.items()}
 SE = {}
 for t, (s_, e_) in LT.items(): SE.setdefault(s_, e_)
@@ -96,6 +87,7 @@ api_names = {r[1] for r in latest['rows']}
 todo = []
 unclass = sorted(n for n in api_names if n not in cx.sources or not any(cx.sources[n]))
 if unclass: todo.append('【尚未分類入手方式的新商品】 請加到 manual/source_class.csv\n' + '\n'.join('  ' + n for n in unclass))
+if lang_missing: todo.append('【語言對照表 lang_table.csv 沒有的商品 (簡體／英文暫用繁體原文)】\n' + '\n'.join('  ' + n for n in sorted(set(lang_missing))))
 missing = {}
 def chk(label, names):
     bad = sorted({n for n in names if n and n not in api_names and n not in alias.values() and n not in store.val['sell0']})

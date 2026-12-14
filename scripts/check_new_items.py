@@ -13,6 +13,8 @@ def get(lang):
 en, zh = get('en'), get('zh-hant')
 zmap = {x['slug']: (x['i18n'].get('zh-hant') or {}).get('name') for x in zh}
 have = {r[0] for r in csv.reader(open(os.path.join(ROOT, 'manual', 'source_class.csv'), encoding='utf-8-sig'))}
+al = {r[0]: r[1] for r in list(csv.reader(open(os.path.join(ROOT, 'manual', 'name_aliases.csv'), encoding='utf-8-sig')))[1:] if len(r) > 1}
+have |= {al[n] for n in al if n in have}  # 舊名稱已分類時，視為新名稱已分類
 miss = [(x['slug'], zmap.get(x['slug']), x['i18n']['en']['name'], '/'.join(x.get('tags', []))) for x in en if zmap.get(x['slug']) not in have]
 print(f'API 商品 {len(en)} 個，尚未分類 {len(miss)} 個')
 for m in miss: print('  ', *m, sep=' | ')
