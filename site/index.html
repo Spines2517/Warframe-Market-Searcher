@@ -51,7 +51,12 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 .lbl{font-size:15px;color:var(--dim);white-space:nowrap}
 #ver{font-size:11px;color:#4d6678;letter-spacing:.04em;user-select:none}
 #side .vr{text-align:right;padding:0 14px 8px;line-height:1}
-#content{position:absolute;left:40px;right:40px;top:84px;bottom:20px;transition:opacity .28s ease}
+#content{position:absolute;left:40px;right:40px;top:84px;bottom:50px;transition:opacity .28s ease}
+#nextbtn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:64px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;cursor:pointer;opacity:.6;transition:opacity .2s}
+#nextbtn:hover{opacity:1;background:transparent;border:0}
+#nextbtn svg{width:32px;height:20px;fill:none;stroke:var(--cyan);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#nextbtn:hover svg{animation:nxbob 1s ease-in-out infinite}
+@keyframes nxbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 #content.fo{opacity:0;transition:opacity .22s ease}
 .chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap}
 .chip{height:36px;font-size:16px;white-space:nowrap}
@@ -160,6 +165,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
  <div id="content"></div>
+ <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
  <div id="side" class="bev">
   <div class="bt"><span data-t="已隱藏項目">已隱藏項目</span><button id="sideclose" class="hx" style="width:28px">×</button></div>
   <div class="list" id="hlist"></div>
@@ -285,7 +291,12 @@ function buildNav(){
     box.appendChild(d)});
   const r=$('#nrs');r.style.display=hid.length?'':'none';r.textContent=conv('顯示全部頁面',S.lang)+' ('+hid.length+')';
   r.onclick=()=>{S.navHide=[];save();buildNav()};
+  updNext();
 }
+/* 每頁正下方的「下一頁」箭頭：跳到選單中沒被隱藏的下一頁；已是最後一頁就不顯示 */
+function nextPage(){const hid=S.navHide||[];const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>=0&&i<vis.length-1?vis[i+1]:null}
+function updNext(){const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none'}
+$('#nextbtn').onclick=()=>{const nx=nextPage();if(!nx)return;fadeTo(()=>{S.page=nx.id;query='';$('#q').value='';save();render()})};
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();render()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();renderBlocks()};
 $('#minb').value=S.minB;$('#mins').value=S.minS;
