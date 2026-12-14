@@ -210,7 +210,7 @@ def page_pick(cx, src, pid, name, unit):
         out.append(row)
     cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '花費(' + unit + ')', 'g': None, 'grp': None}]
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
-        for l in ('掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '白金/每' + unit + '(0等買)', '白金/每' + unit + '(滿等買)'):
+        for l in ('掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '白金/每' + unit + '(0等)', '白金/每' + unit + '(滿等)'):
             cols.append({'l': l, 'g': gk, 'grp': grp})
     return {'id': pid, 'name': name, 'pick': {'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
 
@@ -337,7 +337,7 @@ def page_endo(cx, snap_rows):
          two('ds', '每日 平均核心/白金 · 賣', 'AC', 'AA', '滿等最低價', '0等最低價'),
          two('wb', '每週 平均核心/白金 · 買', 'Z', 'X', '滿等最高價', '0等最高價'),
          two('ws', '每週 平均核心/白金 · 賣', 'Y', 'W', '滿等最低價', '0等最低價'),
-         ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金投入豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
+         ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
          ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
          conv, conv2, conv3]
     return {'id': 'endo', 'name': '豆卡表', 'layout': 'tabs', 'blocks': b}
