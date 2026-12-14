@@ -196,6 +196,7 @@ const LS='wfm_state_v2';
 let S={page:'intro',lang:'t',hidden:{},tab:{},groups:{'週':true,'日':false},start:null,minB:0,minS:0,minV:{},
   cat:{p:'',g:''},hist:{metric:'sell0',win:7,mode:'ago',minPrice:5,top:60},opp:{tab:'up',basis:'latest',upMode:'bid',grade:'0',metric:'sell0',win:30,minPrice:5}};
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(S,o);S.hist=Object.assign({metric:'sell0',win:7,mode:'ago',minPrice:5,top:60},o.hist||{});S.opp=Object.assign({tab:'up',basis:'latest',upMode:'bid',grade:'0',metric:'sell0',win:30,minPrice:5},o.opp||{})}catch(e){}
+Object.keys(S.hidden||{}).forEach(k=>{if(/^video\|[^|]+\|g\d+\|/.test(k))delete S.hidden[k]}); /* 舊版概覽的隱藏鑰匙已不通用，清掉 */
 if(S.zoom)Z=Math.min(1.4,Math.max(.8,+S.zoom||1));fit();
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 let query='',sortState={},groupSel={};
@@ -248,6 +249,9 @@ function prep(b){
     for(const k of [nm,conv(nm,'s')]){const e=CNT[k]||(CNT[k]={b:0,s:0});e.b=Math.max(e.b,r[b._bi]||0);e.s=Math.max(e.s,r[b._si]||0)}});
 }
 D.pages.forEach(p=>p.blocks.forEach(prep));
+/* 概覽的欄位沿用原頁窗格的小數位數，兩邊看到的數字位數一致 */
+(()=>{const pane=(pid,bid)=>{const p=D.pages.find(x=>x.id===pid);if(!p)return null;for(const b of p.blocks)for(const x of (b.panes||[b]))if(x.id===bid)return x;return null};
+D.pages.forEach(p=>p.blocks.forEach(b=>(b.cols||[]).forEach(c=>{if(!c.src)return;const s=pane(c.src[0],c.src[1]),sc=s&&s.cols[c.src[2]];if(sc&&sc.num&&c.num)c.dec=sc.dec})))})();
 function passCount(b,r){
   if(!S.minB&&!S.minS)return true;
   let e=null;
@@ -321,7 +325,7 @@ applyGlow();
 
 
 /* ---------- 隱藏項目 ---------- */
-const hkey=(p,b,r)=>p.id+'|'+b.id+'|'+r.slice(0,4).join('~');
+const hkey=(p,b,r)=>{const s=b.src||[p.id,b.id];return s[0]+'|'+s[1]+'|'+r.slice(0,4).join('~')};
 function rowLabel(r,p){const s=r.filter(v=>typeof v==='string').slice(0,2).map(v=>L(v,p));return (s.length?s.join(' · '):String(r[0]))}
 function renderSide(){
   $('#sidebtn').textContent=conv('隱藏項目',S.lang)+` (${Object.keys(S.hidden).length})`;
@@ -564,7 +568,7 @@ function blockEl(p,b){
         if(v==null){td.className='nul'+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');td.textContent='—'}
         else if(typeof v==='string'){
           if(gMulti&&nameOf(grpDefs[gIdx[k]])===c.i){const gi=gIdx[k],nb=document.createElement('button');nb.className='hx';nb.textContent='×';nb.title=conv('隱藏此列',S.lang);
-            nb.onclick=()=>{S.hidden[gkey(gi,v)]={label:L(v,p),where:L(p.name+' › '+b.title,p)+(c.grp?' · '+L(c.grp,p):'')};save();draw();renderSide()};
+            nb.onclick=()=>{S.hidden[gkey(gi,grpDefs[gi].map(ci=>r[ci]))]={label:L(v,p),where:L(p.name+' › '+b.title,p)+(c.grp?' · '+L(c.grp,p):'')};save();draw();renderSide()};
             td.appendChild(nb);td.appendChild(document.createTextNode(L(v,p)))}
           else td.textContent=L(v,p)}
         else td.textContent=fmt(v,c);
@@ -579,11 +583,11 @@ function blockEl(p,b){
   /* 概覽的多組並排表：每一組是各自獨立的清單，隱藏只影響該組的那一個商品，其餘往上補位 */
   const grpDefs=[];if(gMulti)cols.forEach((c,k)=>{if(k===0||cols[k-1].grp!==c.grp)grpDefs.push([]);grpDefs[grpDefs.length-1].push(c.i)});
   const nameOf=idxs=>idxs.find(i=>b.rows.some(r=>typeof r[i]==='string'));
-  const gkey=(gi,nm)=>p.id+'|'+b.id+'|g'+gi+'|'+nm;
+  const gkey=(gi,sub)=>{const c=b.cols[nameOf(grpDefs[gi])],s=c&&c.src?c.src:[p.id,b.id+'|g'+gi];return s[0]+'|'+s[1]+'|'+sub.slice(0,4).join('~')};
   function mnCols(){const n=grpDefs.length;let h='<colgroup><col style="width:6px">';
     grpDefs.forEach((idxs,gi)=>{const w=100/n,m=idxs.length;idxs.forEach((ci,t)=>{const nm=ci===nameOf(idxs);const rest=m>1?(1-.6)/(m-1):0;h+=`<col style="width:${(nm?(m>1?.6:1):rest)*w}%">`})});return h+'</colgroup>'}
   function regroup(){
-    const lists=grpDefs.map((idxs,gi)=>{const ni=nameOf(idxs),it=[];b.rows.forEach(r=>{const nm=r[ni];if(typeof nm!=='string'||S.hidden[gkey(gi,nm)])return;const sub=idxs.map(i=>r[i]);if(!passCount(b,sub)||(query&&!qMatch(sub)))return;it.push(sub)});return it});
+    const lists=grpDefs.map((idxs,gi)=>{const ni=nameOf(idxs),it=[];b.rows.forEach(r=>{const nm=r[ni];if(typeof nm!=='string')return;const sub=idxs.map(i=>r[i]);if(S.hidden[gkey(gi,sub)])return;if(!passCount(b,sub)||(query&&!qMatch(sub)))return;it.push(sub)});return it});
     const n=Math.max(0,...lists.map(l=>l.length)),out=[];
     for(let q=0;q<n;q++){const row=new Array(b.cols.length).fill(null);grpDefs.forEach((idxs,gi)=>{const it=lists[gi][q];if(it)idxs.forEach((ci,t)=>row[ci]=it[t])});out.push(row)}
     return out;

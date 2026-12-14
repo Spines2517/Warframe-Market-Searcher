@@ -333,10 +333,10 @@ def page_endo(cx, snap_rows):
     conv = {'id': 'conv', 'title': '核心換算表(可兌換/需投入)', 'cols': [{'l': h} for h in head], 'rows': crow[1:], 'groupCol': None}
     conv2 = {'id': 'conv2', 'title': '特殊MOD換算表(安魂/防毒/效價)', 'cols': [{'l': h} for h in ['類型', '名稱', '0', '1', '2', '3']], 'rows': [r + [None] * (6 - len(r)) for r in special_rows], 'groupCol': None}
     conv3 = {'id': 'conv3', 'title': '阿耶檀識塑像換算表', 'cols': [{'l': h} for h in ayatan_head], 'rows': ayatan_rows, 'groupCol': None}
-    b = [two('db', '每日 平均核心/白金 · 買', 'AD', 'AB', '滿等最高價', '0等最高價'),
-         two('ds', '每日 平均核心/白金 · 賣', 'AC', 'AA', '滿等最低價', '0等最低價'),
-         two('wb', '每週 平均核心/白金 · 買', 'Z', 'X', '滿等最高價', '0等最高價'),
-         two('ws', '每週 平均核心/白金 · 賣', 'Y', 'W', '滿等最低價', '0等最低價'),
+    b = [two('db', '每日 平均核心/白金 · 買', 'AB', 'AD', '0等最高價', '滿等最高價'),
+         two('ds', '每日 平均核心/白金 · 賣', 'AA', 'AC', '0等最低價', '滿等最低價'),
+         two('wb', '每週 平均核心/白金 · 買', 'X', 'Z', '0等最高價', '滿等最高價'),
+         two('ws', '每週 平均核心/白金 · 賣', 'W', 'Y', '0等最低價', '滿等最低價'),
          ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
          ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
          conv, conv2, conv3]
@@ -360,18 +360,26 @@ def page_overview(P):
                 row += (b['rows'][i] if i < len(b['rows']) else [None] * len(b['cols']))
             rows.append(row)
         return rows
-    def mk(id_, title, labels, grps, rows):
-        return {'id': id_, 'title': title, 'cols': [{'l': l, 'grp': g} for l, g in zip(labels, grps)], 'rows': rows, 'groupCol': None}
+    def mk(id_, title, labels, grps, rows, srcs=None):
+        """srcs = [(頁面id, 窗格id, 欄數), ...]：每一欄記下它來自哪個窗格的第幾欄，網站用來沿用原頁的小數位數與隱藏項目"""
+        cols = [{'l': l, 'grp': g} for l, g in zip(labels, grps)]
+        k = 0
+        for pid, bid, n in (srcs or []):
+            for j in range(n):
+                cols[k]['src'] = [pid, bid, j]; k += 1
+        d = {'id': id_, 'title': title, 'cols': cols, 'rows': rows, 'groupCol': None}
+        if srcs and len(srcs) == 1: d['src'] = [srcs[0][0], srcs[0][1]]
+        return d
     R, E, PL, EX, AR = (_blocks(P[k]) for k in ('rep', 'endo', 'plain', 'exch', 'arc'))
-    out = [mk('rep0', '聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows']),
-           mk('rep1', '聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'])]
-    out.append(mk('plain', '平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None)))
+    out = [mk('rep0', '聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows'], [('rep', 's0', 3)]),
+           mk('rep1', '聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'], [('rep', 's1', 3)])]
+    out.append(mk('plain', '平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None), [('plain', 'pr_0', 2), ('plain', 'pr_1', 2)]))
     ev = [E['vd_0'], E['vd_1'], E['vw_0'], E['vw_1']]
     out.append(mk('endo', '豆卡表', ['滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子', '滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子'],
-                  ['每日(僅十等) 最高買價'] * 2 + ['每日(僅十等) 最低賣價'] * 2 + ['每週(僅十等) 最高買價'] * 2 + ['每週(僅十等) 最低賣價'] * 2, zipcols(ev, None, None)))
-    out.append(mk('exch', '兌換', ['商品名', '價格/每小時', '商品名', '價格/每小時'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([EX['w2_0'], EX['w2_1']], None, None)))
+                  ['每日(僅十等) 最高買價'] * 2 + ['每日(僅十等) 最低賣價'] * 2 + ['每週(僅十等) 最高買價'] * 2 + ['每週(僅十等) 最低賣價'] * 2, zipcols(ev, None, None), [('endo', 'vd_0', 2), ('endo', 'vd_1', 2), ('endo', 'vw_0', 2), ('endo', 'vw_1', 2)]))
+    out.append(mk('exch', '兌換', ['商品名', '價格/每小時', '商品名', '價格/每小時'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([EX['w2_0'], EX['w2_1']], None, None), [('exch', 'w2_0', 2), ('exch', 'w2_1', 2)]))
     out.append(mk('arc', '賦能組合包', ['各自期望值', '最高買單價格(0等)', '最高買單價格(滿等)', '最高買單價格(0等)', '最高買單價格(滿等)'],
-                  [None, '期望值 週 價格/兌換數', '期望值 週 價格/兌換數', '期望值 日 價格/兌換數', '期望值 日 價格/兌換數'], AR['ev']['rows']))
+                  [None, '期望值 週 價格/兌換數', '期望值 週 價格/兌換數', '期望值 日 價格/兌換數', '期望值 日 價格/兌換數'], AR['ev']['rows'], [('arc', 'ev', 5)]))
     return {'id': 'video', 'name': '概覽', 'layout': 'row', 'blocks': out}
 
 # ---------------- 入手方式分類篩選 ----------------
