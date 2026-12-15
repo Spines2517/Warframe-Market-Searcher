@@ -215,6 +215,26 @@ def page_pick(cx, src, pid, name, unit):
     return {'id': pid, 'name': name, 'pick': {'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
 
 # ---------------- 賦能組合包 / 儲藏箱 ----------------
+# ---------------- 本週重點（全商品可挑選，做法同午夜電波） ----------------
+def page_highlight(cx, snap_rows):
+    """列出最新快照的全部商品，使用者自己勾選本週要講的商品；勾選結果存在瀏覽器，換頁、重新整理都還在。"""
+    names, seen = [], set()
+    for r in snap_rows:
+        n = cx.n((r[1] or '').strip())
+        if n and n not in seen:
+            seen.add(n); names.append(n)
+    rows = []
+    for n in sorted(names):
+        it = item_row(cx, '本週重點', n)
+        srcs = ' / '.join(x for x in cx.sources.get(n, []) if x) or None
+        rows.append(['本週重點', n, srcs] + it[2:8] + it[10:16])
+    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '入手方式', 'g': None, 'grp': None}]
+    for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
+        for l in BASE[:6]:
+            cols.append({'l': l, 'g': gk, 'grp': grp})
+    return {'id': 'hl', 'name': '本週重點', 'pick': {'keep': True, 'order': True, 'list': '本週清單', 'clear': '清空本週'},
+            'blocks': [{'id': 'main', 'title': '本週重點', 'cols': cols, 'rows': rows, 'groupCol': None}]}
+
 def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
     """exchange=False：沒有「需兌換數」(例如儲藏箱，只有抽取機率與期望值)，不放需兌換數、價格/兌換數、排行。"""
     rows, raw_p = [], []
