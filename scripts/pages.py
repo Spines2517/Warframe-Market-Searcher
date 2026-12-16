@@ -249,8 +249,8 @@ def page_newitems(cx, snap_rows, days=7):
     rows = []
     for n in new:
         it = item_row(cx, '新商品', n)
-        rows.append(['新商品', n, first[n].strftime('%m-%d')] + it[2:8] + it[10:16])
-    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '首次出現', 'g': None, 'grp': None}]
+        rows.append(['新商品', n] + it[2:8] + it[10:16])
+    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}]
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in BASE[:6]:
             cols.append({'l': l, 'g': gk, 'grp': grp})
