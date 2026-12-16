@@ -59,6 +59,10 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 #nextbtn:hover svg{animation:nxbob 1s ease-in-out infinite}
 @keyframes nxbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 #content.fo{opacity:0;transition:opacity .22s ease}
+.ni.dover{outline:1px dashed var(--cyan)}.ni.dragging{opacity:.4}
+.chip.dover,.blk.dover{outline:1px dashed var(--cyan)}
+.chip .cx{margin-left:8px;color:#6c8396;font-size:15px}.chip .cx:hover{color:#e6b450}
+.bt .bx{margin-left:auto;background:none;border:0;color:#6c8396;font-size:18px;cursor:pointer;padding:0 4px}.bt .bx:hover{color:#e6b450}
 .chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap}
 .chip{height:36px;font-size:16px;white-space:nowrap}
 .blocks{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;gap:14px}
@@ -152,7 +156,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 </head>
 <body>
 <div id="stage">
- <div id="nav"><div class="grip">›</div><div class="inner"><div class="hd">NAVIGATION</div><div id="navlist" style="display:flex;flex-direction:column;gap:6px"></div><div class="nrs" id="nrs"></div></div></div>
+ <div id="nav"><div class="grip">›</div><div class="inner"><div class="hd">NAVIGATION</div><div id="navlist" style="display:flex;flex-direction:column;gap:6px"></div><div class="nrs" id="nrs"></div><div class="nrs" id="nrb" style="margin-top:4px;padding-top:0"></div><div class="nrs" id="nro" style="margin-top:4px;padding-top:0"></div></div></div>
  <div id="bar" class="bev">
   <img id="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:30px;width:auto;flex:none;margin-right:6px"><span id="cur"></span>
   <span id="gbtns" style="display:flex;gap:8px"></span>
@@ -214,7 +218,7 @@ const UIEN={
 '每日 平均核心/白金 · 買':'Daily Avg Cores/Plat · Buy','每日 平均核心/白金 · 賣':'Daily Avg Cores/Plat · Sell','每週 平均核心/白金 · 買':'Weekly Avg Cores/Plat · Buy','每週 平均核心/白金 · 賣':'Weekly Avg Cores/Plat · Sell','滿等最高價':'Max Rank Highest','0等最高價':'Rank 0 Highest','滿等最低價':'Max Rank Lowest','0等最低價':'Rank 0 Lowest','核心/白金':'Cores/Plat','每日(僅十等)':'Daily (Rank 10 only)','每週(僅十等)':'Weekly (Rank 10 only)','最高買價(滿等)':'Highest Bid (Max)','最低賣價(滿等)':'Lowest Ask (Max)','每白金換豆子':'Endo per Plat','每白金投入豆子':'Endo Spent per Plat','核心換算表(可兌換/需投入)':'Core Conversion Table','可兌換核心':'Cores Gained',
 '商品明細':'Item Details','來源':'Source','週(上週中位數)':'Weekly (Last Week Median)','日(最新一天)':'Daily (Latest)','平原資源價格':'Plains Resource Prices','保育活動等(原樣)':'Conservation etc. (Raw)','需兌換數':'Cost to Exchange','週 價格/兌換數':'Weekly Price/Exchange','週 價格/每小時':'Weekly Price/Hour','日 價格/兌換數':'Daily Price/Exchange','日 價格/每小時':'Daily Price/Hour','兌換物資源效率':'Exchange Resource Efficiency','兌換物':'Currency','一輪平均可獲得':'Avg per Run','一小時可打幾輪':'Runs per Hour','一小時平均獲得':'Avg per Hour','備註':'Notes','價格/兌換':'Price/Exchange','價格/每小時':'Price per Hour','抽取機率':'Drop Chance','抽取':'Drop','週 期望值p':'Weekly Expected p','日 期望值p':'Daily Expected p','各來源期望值':'Expected Value by Source','週 期望值(0等)':'Weekly Expected (R0)','週 期望值(滿等)':'Weekly Expected (Max)','日 期望值(0等)':'Daily Expected (R0)','日 期望值(滿等)':'Daily Expected (Max)','價格/每兌換 排行':'Price/Exchange Ranking',
 '週 價格/兌換數 排行':'Weekly Price/Exchange Ranking','週 價格/每小時 排行':'Weekly Price/Hour Ranking','日 價格/每小時 排行':'Daily Price/Hour Ranking',
-'全部來源':'All Sources','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','首次出現':'First Seen','第一筆資料距今不超過一週的商品，剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within a week; prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','每週白金行情':'Weekly Platinum Market','起始日(週一)':'Start (Monday)','改回本週':'This Week',
+'全部來源':'All Sources','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','還原預設頁面順序':'Reset page order','顯示此頁全部小頁面':'Show all sub-pages','隱藏此小頁面':'Hide this sub-page','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','首次出現':'First Seen','第一筆資料距今不超過一週的商品，剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within a week; prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','每週白金行情':'Weekly Platinum Market','起始日(週一)':'Start (Monday)','改回本週':'This Week',
 '賣單 0等':'Sell · Rank 0','賣單 滿等':'Sell · Max Rank','買單 0等':'Buy · Rank 0','買單 滿等':'Buy · Max Rank','指標':'Metric','區間(天)':'Window (days)','基準':'Baseline','N天前':'N days ago','前N天中位數':'Median of prior N days','基準價 ≥':'Base price ≥','基準價':'Base','今日價':'Today','漲跌':'Change','漲跌幅':'Change %','走勢':'Trend','漲幅排行':'Top Gainers','跌幅排行':'Top Losers','尚未載入歷史資料':'History data not loaded','請先用 build_history.py 由歷史分頁的 CSV 產生 history.js，放在 index.html 同一資料夾後重新整理。':'Run build_history.py on the history CSVs to create history.js, put it next to index.html, then refresh.',
 '升級利潤榜':'Upgrade Profit','供需失衡榜':'Supply/Demand Imbalance','轉手利潤榜':'Flip Profit','價格區間位置':'Price Range Position','穩定度榜':'Stability','資料基準':'Data basis','最新一筆':'Latest','近7天中位數':'7-day median','賣出對象':'Sell to','最高買單(可立即成交)':'Highest bid (instant)','最低賣單(需掛單等)':'Lowest ask (must list)','等級':'Rank','價格 ≥':'Price ≥','未計入升級所需的內啡肽與信用點':'Endo and credits for upgrading not included','0等最低賣':'Rank 0 Low Ask','滿等最高買':'Max Top Bid','滿等最低賣':'Max Low Ask','利潤':'Profit','利潤率':'Profit %','利潤金額排行':'By Profit','利潤率排行':'By Profit %','買單數':'Buy Orders','賣單數':'Sell Orders','買/賣比':'Buy/Sell','最高買價':'Top Bid','最低賣價':'Low Ask','買單多賣單少 (好賣)':'More Buyers (Easy to Sell)','賣單多買單少 (難賣)':'More Sellers (Hard to Sell)','價差':'Spread','價差%':'Spread %','價差金額排行':'By Spread','價差百分比排行':'By Spread %','現價':'Price','區間低':'Low','區間高':'High','位置':'Position','接近區間低點 (買進時機)':'Near Low (Buy Timing)','接近區間高點 (賣出時機)':'Near High (Sell Timing)','平均價':'Avg','標準差':'Std Dev','波動率':'Volatility','最低':'Min','最高':'Max','最穩定 (波動率低)':'Most Stable','最劇烈 (波動率高)':'Most Volatile'
 };
@@ -285,12 +289,27 @@ Object.entries({'封面':'Cover','入手方式':'Sources','集團聲望':'Syndic
 const PAGES=[{id:'intro',name:NAMES.intro}].concat(D.pages.map(p=>({id:p.id,name:p.name,lang:p.lang}))).concat([{id:'hist',name:NAMES.hist},{id:'opp',name:NAMES.opp}]);
 if(S.page==='videosc')S.page='video';
 if(!S.minV||typeof S.minV!=='object')S.minV={};
+/* ---------- 頁面順序 / 小頁面(分頁、區塊)順序與隱藏 ---------- */
+function applyNavOrder(){const o=S.navOrder;if(!Array.isArray(o)||!o.length)return;const base=PAGES.map(x=>x.id);const ix=id=>{const k=o.indexOf(id);return k<0?1000+base.indexOf(id):k};PAGES.sort((a,b)=>ix(a.id)-ix(b.id))}
+function moveIn(arr,from,to){const a=arr.slice(),i=a.indexOf(from),j=a.indexOf(to);if(i<0||j<0||i===j)return a;a.splice(i,1);a.splice(j,0,from);return a}
+function vb(p,all){let bl=p.blocks.slice();const o=(S.blkOrder||{})[p.id];
+  if(Array.isArray(o)){const ix=b=>{const k=o.indexOf(b.id);return k<0?1000+p.blocks.indexOf(b):k};bl.sort((a,c)=>ix(a)-ix(c))}
+  if(all)return bl;const hd=(S.blkHide||{})[p.id]||[];const v=bl.filter(b=>!hd.includes(b.id));return v.length?v:bl.slice(0,1)}
+function blkMove(p,from,to){S.blkOrder=S.blkOrder||{};S.blkOrder[p.id]=moveIn(vb(p,true).map(b=>b.id),from,to);save()}
+function blkHide(p,id){S.blkHide=S.blkHide||{};const a=S.blkHide[p.id]=S.blkHide[p.id]||[];if(vb(p).length<=1||a.includes(id))return;a.push(id);save()}
+applyNavOrder();
 function buildNav(){
   const box=$('#navlist');box.innerHTML='';
   const hid=S.navHide||(S.navHide=[]);
   let vi=0;PAGES.forEach(p=>{if(hid.includes(p.id))return;const i=vi++;
     const d=document.createElement('div');d.className='ni'+(p.id===S.page?' on':'');
     d.innerHTML=`<i>${i}</i><span>${esc(conv(p.name,S.lang))}</span><b class="nx" title="${esc(conv('從選單移除',S.lang))}">×</b>`;
+    d.draggable=true;
+    d.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',p.id);ev.dataTransfer.effectAllowed='move';d.classList.add('dragging')};
+    d.ondragend=()=>d.classList.remove('dragging');
+    d.ondragover=ev=>{ev.preventDefault();d.classList.add('dover')};d.ondragleave=()=>d.classList.remove('dover');
+    d.ondrop=ev=>{ev.preventDefault();d.classList.remove('dover');const from=ev.dataTransfer.getData('text/plain');if(!from||from===p.id)return;
+      S.navOrder=moveIn(PAGES.map(x=>x.id),from,p.id);save();applyNavOrder();buildNav()};
     d.onclick=()=>{if(p.id===S.page)return;fadeTo(()=>{S.page=p.id;query='';$('#q').value='';save();render()})};
     d.querySelector('.nx').onclick=ev=>{ev.stopPropagation();
       if(PAGES.length-hid.length<=1)return;
@@ -300,6 +319,10 @@ function buildNav(){
     box.appendChild(d)});
   const r=$('#nrs');r.style.display=hid.length?'':'none';r.textContent=conv('顯示全部頁面',S.lang)+' ('+hid.length+')';
   r.onclick=()=>{S.navHide=[];save();buildNav()};
+  const ro=$('#nro');ro.style.display=Array.isArray(S.navOrder)&&S.navOrder.length?'':'none';ro.textContent=conv('還原預設頁面順序',S.lang);
+  ro.onclick=()=>{S.navOrder=null;save();location.reload()};
+  const rb=$('#nrb'),hb=((S.blkHide||{})[S.page]||[]).length;rb.style.display=hb?'':'none';rb.textContent=conv('顯示此頁全部小頁面',S.lang)+' ('+hb+')';
+  rb.onclick=()=>{S.blkHide[S.page]=[];save();render()};
   updNext();
 }
 /* 每頁正下方的「下一頁」箭頭：跳到選單中沒被隱藏的下一頁；已是最後一頁就不顯示 */
@@ -443,8 +466,13 @@ function render(){
   content.innerHTML='';
   if(p.layout==='tabs'){
     const chips=document.createElement('div');chips.className='chips';
-    const cur=S.tab[p.id]||p.blocks[0].id;
-    p.blocks.forEach(b=>{const c=document.createElement('button');c.className='chip'+(b.id===cur?' on':'');c.textContent=L(b.title,p);c.onclick=()=>{S.tab[p.id]=b.id;save();render()};chips.appendChild(c)});
+    const vbl=vb(p);const cur=vbl.some(b=>b.id===S.tab[p.id])?S.tab[p.id]:vbl[0].id;
+    vbl.forEach(b=>{const c=document.createElement('button');c.className='chip'+(b.id===cur?' on':'');c.appendChild(document.createTextNode(L(b.title,p)));c.onclick=()=>{S.tab[p.id]=b.id;save();render()};
+      c.draggable=true;c.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',b.id);ev.dataTransfer.effectAllowed='move'};
+      c.ondragover=ev=>{ev.preventDefault();c.classList.add('dover')};c.ondragleave=()=>c.classList.remove('dover');
+      c.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);render()}};
+      if(vbl.length>1){const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(p,b.id);if(S.tab[p.id]===b.id)S.tab[p.id]=null;render()};c.appendChild(x)}
+      chips.appendChild(c)});
     {const ch=hintT(p.id,cur);if(ch)chips.appendChild(ch)}
     content.appendChild(chips);
   }
@@ -462,11 +490,19 @@ function renderIntro(){
 function renderBlocks(){
   if(S.page==='intro'||S.page==='hist'||S.page==='opp')return;
   const p=D.pages.find(x=>x.id===S.page),wrap=$('#blocks');wrap.innerHTML='';
-  let bl=p.blocks;
-  if(p.layout==='tabs'){const cur=S.tab[p.id]||bl[0].id;bl=bl.filter(b=>b.id===cur)}
+  let bl=vb(p);
+  if(p.layout==='tabs'){const cur=bl.some(b=>b.id===S.tab[p.id])?S.tab[p.id]:bl[0].id;bl=bl.filter(b=>b.id===cur)}
+  const multiBlk=bl.length>1||p.layout==='row';
   bl.forEach(b=>{
-    if(b.panes){const m=document.createElement('div');m.className='multi';b.panes.forEach(x=>m.appendChild(blockEl(p,x)));wrap.appendChild(m)}
-    else wrap.appendChild(blockEl(p,b));
+    let el;
+    if(b.panes){el=document.createElement('div');el.className='multi';b.panes.forEach(x=>el.appendChild(blockEl(p,x)))}
+    else el=blockEl(p,b);
+    if(p.layout==='row'){const t=el.querySelector('.bt');if(t){t.draggable=true;t.style.cursor='grab';
+      t.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',b.id);ev.dataTransfer.effectAllowed='move'};
+      el.ondragover=ev=>{ev.preventDefault();el.classList.add('dover')};el.ondragleave=()=>el.classList.remove('dover');
+      el.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);renderBlocks()}};
+      if(vb(p).length>1){const x=document.createElement('button');x.className='bx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(p,b.id);buildNav();renderBlocks()};t.appendChild(x)}}}
+    wrap.appendChild(el);
   });
   if(p.layout==='row')fitRow(wrap);
   renderSide();
