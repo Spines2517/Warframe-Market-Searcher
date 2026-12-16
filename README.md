@@ -1,4 +1,4 @@
-# Warframe-Platinum-Order-Analysis
+# Warframe Platinum Order Analysis
 
 
 <p align="center"><b>Warframe 掛單白金分析 · Warframe Platinum Order Analysis</b></p>
