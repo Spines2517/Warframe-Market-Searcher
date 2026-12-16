@@ -818,6 +818,12 @@ function fixPlat(root){
     let x0=W,x1=-1,y0=H,y1=-1;const rw=new Array(H).fill(0);
     for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(ink(x,y)){rw[y]++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
     if(x1<0)return;const ox=size*.4,top=base-A;let layer=null;
+    if(el.dataset.k==='o'){
+      const my=Math.round((y0+y1)/2);let t=0;for(let x=x0;x<=x1&&ink(x,my);x++)t++;t=t||Math.round(size*.1);
+      const lw=Math.max(3,Math.round(t*.55)),ov=Math.round(size*.06),ln=document.createElement('i');
+      ln.style.cssText='position:absolute;pointer-events:none;background:'+BL+';border-radius:1px;left:'+Math.round((x0+x1)/2-ox-lw/2)+'px;top:'+(y0-top-ov)+'px;width:'+lw+'px;height:'+(y1-y0+1+2*ov)+'px';
+      el.style.position='relative';el.style.display='inline-block';el.querySelectorAll('i').forEach(n=>n.remove());el.appendChild(ln);
+      el.style.cssText+=';color:'+SV+';text-shadow:none;filter:drop-shadow(0 0 calc(10px*var(--gt,.75)) rgba(82,214,234,calc(.35*var(--gt,.75))))';return}
     if(el.dataset.k==='w'){
       const wid=x1-x0+1,runs=[];let s=-1;
       for(let y=y0;y<=y1+1;y++){const f=y<=y1&&rw[y]>=wid*.78;if(f&&s<0)s=y;if(!f&&s>=0){runs.push([s,y-1]);s=-1}}
@@ -835,7 +841,7 @@ function fixPlat(root){
      'filter:drop-shadow(0 0 calc(10px*var(--gt,.75)) rgba(82,214,234,calc(.35*var(--gt,.75))))';
   })
 }
-const platFx=s=>s.replace(/白/g,'<span class="pg" data-k="w">白</span>').replace(/Platinum/g,'Plat<span class="pg" data-k="i">i</span>num');
+const platFx=s=>s.replace(/白/g,'<span class="pg" data-k="w">白</span>').replace(/Order/g,'<span class="pg" data-k="o">O</span>rder');
 const zh=k=>conv(k,S.lang);
 const f1=v=>v==null?'—':fmt(v,{dec:Math.abs(v)>=1000?0:1});
 const sg=(v,d)=>(v>0?'+':'')+fmt(v,{dec:d});
