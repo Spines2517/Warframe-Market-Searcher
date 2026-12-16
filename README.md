@@ -11,7 +11,7 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 👉 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
+### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
 
 ![Cover](docs/img/cover-en.jpg)
 ![Syndicate Standing page](docs/img/page-en.jpg)
@@ -186,7 +186,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 👉 [打開線上網站](https://spines2517.github.io/Warframe-Market-Searcher/)
+### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Market-Searcher/)
 
 ![封面](docs/img/cover-tc.jpg)
 ![集團聲望頁面](docs/img/page-tc.jpg)
@@ -362,7 +362,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 👉 [打开线上网站](https://spines2517.github.io/Warframe-Market-Searcher/)
+### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Market-Searcher/)
 
 ![封面](docs/img/cover-sc.jpg)
 ![集团声望页面](docs/img/page-sc.jpg)
