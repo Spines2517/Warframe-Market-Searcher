@@ -69,6 +69,12 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 #nextbtn:hover{background:transparent;border:0;opacity:1}
 #nextbtn svg{width:32px;height:20px;fill:none;stroke:var(--cyan);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(6,9,13,.9))}
 #nextbtn:hover svg{animation:nxbob 1s ease-in-out infinite}
+#prevbtn{position:absolute;left:50%;top:4px;margin-left:-32px;width:64px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;cursor:pointer;opacity:0;transform:translateY(-26px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:70}
+#prevbtn.show{opacity:.9;transform:translateY(0);pointer-events:auto}
+#prevbtn:hover{background:transparent;border:0;opacity:1}
+#prevbtn svg{width:32px;height:20px;fill:none;stroke:var(--cyan);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(6,9,13,.9))}
+#prevbtn:hover svg{animation:pvbob 1s ease-in-out infinite}
+@keyframes pvbob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
 @keyframes nxbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 #content.fo{opacity:0;transition:opacity .22s ease}
 .ni.dover{outline:1px dashed var(--cyan)}.ni.dragging{opacity:.4}
@@ -187,6 +193,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
  <div id="content"></div>
+ <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
  <div id="rzone"><span>‹</span></div>
  <div id="side" class="bev">
@@ -357,10 +364,15 @@ function buildNav(){
 }
 /* 每頁正下方的「下一頁」箭頭：跳到選單中沒被隱藏的下一頁；已是最後一頁就不顯示 */
 function nextPage(){const hid=S.navHide||[];const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>=0&&i<vis.length-1?vis[i+1]:null}
-function updNext(){const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none'}
+function prevPage(){const hid=S.navHide||[];const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>0?vis[i-1]:null}
+function updNext(){const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none';const c=$('#prevbtn');if(c)c.style.display=prevPage()?'':'none'}
 /* 平常隱形；滑鼠移到畫面正中下方時，箭頭從下方滑上來淡入。感應區不攔截滑鼠，所以不會擋到表格操作 */
 document.addEventListener('mousemove',e=>{const b=$('#nextbtn');if(!b||b.style.display==='none')return;const r=$('#stage').getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.classList.toggle('show',x>.41&&x<.59&&y>.925)});
-document.addEventListener('mouseleave',()=>{const b=$('#nextbtn');if(b)b.classList.remove('show')});
+/* 往上箭頭：平常隱形。滑鼠碰到畫面最上緣(在工具列上方的細條)正中間才浮現，浮現後只要滑鼠還在箭頭附近就保持顯示，離開才收起；這樣不會擋到工具列上的搜尋框等控制項 */
+document.addEventListener('mousemove',e=>{const b=$('#prevbtn');if(!b||b.style.display==='none')return;const r=$('#stage').getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  const inX=x>.45&&x<.55;b.classList.toggle('show',inX&&(b.classList.contains('show')?y<.06:y<.012))});
+document.addEventListener('mouseleave',()=>{const b=$('#nextbtn');if(b)b.classList.remove('show');const c=$('#prevbtn');if(c)c.classList.remove('show')});
+$('#prevbtn').onclick=()=>{const pv=prevPage();if(!pv)return;fadeTo(()=>{S.page=pv.id;query='';$('#q').value='';save();render()})};
 $('#nextbtn').onclick=()=>{const nx=nextPage();if(!nx)return;fadeTo(()=>{S.page=nx.id;query='';$('#q').value='';save();render()})};
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();render()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();renderBlocks()};
