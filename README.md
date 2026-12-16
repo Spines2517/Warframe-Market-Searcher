@@ -9,9 +9,9 @@
 
 Every 12 hours it fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market) and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
 
-[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
+### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
 ![Cover](docs/img/cover-en.jpg)
 ![Syndicate Standing page](docs/img/page-en.jpg)
@@ -184,9 +184,9 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 每 12 小時自動抓取 [warframe.market](https://warframe.market) 所有可交易商品的買賣掛單，整理成可以直接在瀏覽器查看的網站，幫你判斷「這週什麼最值得刷、什麼最好賣」。
 
-[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Market-Searcher/)
+### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
 ![封面](docs/img/cover-tc.jpg)
 ![集團聲望頁面](docs/img/page-tc.jpg)
@@ -360,9 +360,9 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 每 12 小时自动抓取 [warframe.market](https://warframe.market) 所有可交易商品的买卖挂单，整理成可以直接在浏览器查看的网站，帮你判断「这周什么最值得刷、什么最好卖」。
 
-[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Market-Searcher/)
+### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
 ![封面](docs/img/cover-sc.jpg)
 ![集团声望页面](docs/img/page-sc.jpg)

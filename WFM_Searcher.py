@@ -13,7 +13,7 @@ from gspread.utils import rowcol_to_a1
 # ===================== 設定 =====================
 API_BASE = "https://api.warframe.market/v2"
 HEADERS = {
-    "User-Agent": "WFM-Searcher/1.0 (+https://github.com/Spines2517/Warframe-Market-Searcher)",
+    "User-Agent": "WFM-Searcher/1.0 (+https://github.com/Spines2517/Warframe-Platinum-Order-Analysis)",
     "Accept": "application/json",
     "Language": "zh-hant",
     "Platform": "pc",

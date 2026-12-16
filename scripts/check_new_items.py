@@ -7,7 +7,7 @@ import csv, json, os, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def get(lang):
-    req = urllib.request.Request('https://api.warframe.market/v2/items', headers={'Language': lang, 'User-Agent': 'WFM-Searcher-check/1.0 (+https://github.com/Spines2517/Warframe-Market-Searcher)'})
+    req = urllib.request.Request('https://api.warframe.market/v2/items', headers={'Language': lang, 'User-Agent': 'WFM-Searcher-check/1.0 (+https://github.com/Spines2517/Warframe-Platinum-Order-Analysis)'})
     return json.load(urllib.request.urlopen(req, timeout=60))['data']
 
 en, zh = get('en'), get('zh-hant')

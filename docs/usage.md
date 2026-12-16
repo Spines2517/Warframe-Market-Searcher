@@ -10,7 +10,7 @@ GitHub Actions 每 12 小時自動執行
 ```
 
 ## 每週看網站
-最簡單：直接打開線上網站 https://spines2517.github.io/Warframe-Market-Searcher/ （由 GitHub Pages 發布，每次 Actions 執行後自動更新；第一次使用需在倉庫 Settings → Pages 把來源設為 GitHub Actions）。
+最簡單：直接打開線上網站 https://spines2517.github.io/Warframe-Platinum-Order-Analysis/ （由 GitHub Pages 發布，每次 Actions 執行後自動更新；第一次使用需在倉庫 Settings → Pages 把來源設為 GitHub Actions）。
 
 也可以下載產物自己開：
 1. 到 GitHub 專案的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**。
