@@ -326,7 +326,7 @@ function applyNavOrder(){const o=S.navOrder;if(!Array.isArray(o)||!o.length)retu
 function moveIn(arr,from,to){const a=arr.slice(),i=a.indexOf(from),j=a.indexOf(to);if(i<0||j<0||i===j)return a;a.splice(i,1);a.splice(j,0,from);return a}
 function vb(p,all){let bl=p.blocks.slice();const o=(S.blkOrder||{})[p.id];
   if(Array.isArray(o)){const ix=b=>{const k=o.indexOf(b.id);return k<0?1000+p.blocks.indexOf(b):k};bl.sort((a,c)=>ix(a)-ix(c))}
-  if(all)return bl;const hd=(S.blkHide||{})[p.id]||[];const v=bl.filter(b=>!hd.includes(b.id));return v.length?v:bl.slice(0,1)}
+  if(all)return bl;const hd=(S.blkHide||{})[p.id]||[];const v=bl.filter(b=>!hd.includes(b.id)&&(!b.g||S.groups[b.g]));return v.length?v:bl.slice(0,1)}
 function blkMove(p,from,to){S.blkOrder=S.blkOrder||{};S.blkOrder[p.id]=moveIn(vb(p,true).map(b=>b.id),from,to);save()}
 function blkHide(p,id){S.blkHide=S.blkHide||{};const a=S.blkHide[p.id]=S.blkHide[p.id]||[];if(vb(p).length<=1||a.includes(id))return;a.push(id);save()}
 applyNavOrder();
@@ -473,6 +473,10 @@ const HINTS={
   'rep.r1':'由小到大排：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）',
   'rep.s0':'每種入手方式裡最划算的一項，挑自己聲望夠的來源',
   'rep.s1':'每種入手方式裡最划算的一項，挑自己聲望夠的來源',
+  'rep.r0d':'今日價格的排行：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）',
+  'rep.r1d':'今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）',
+  'rep.s0d':'今日價格下，每種入手方式裡最划算的一項',
+  'rep.s1d':'今日價格下，每種入手方式裡最划算的一項',
   'endo.db':'每日、以最高買單價計算',
   'endo.ds':'每日、以最低賣單價計算',
   'endo.wb':'每週、以最高買單價計算（較穩）',
@@ -518,7 +522,7 @@ function render(){
   if(S.page==='opp'){renderOpp();return}
   const p=D.pages.find(x=>x.id===S.page);
   const flat=p.blocks.flatMap(b=>b.panes||[b]);
-  if(flat.some(b=>b.cols.some(c=>c.g)))['週','日'].forEach(k=>{const b=document.createElement('button');b.textContent=conv(k==='週'?'週':'日',S.lang);b.className=S.groups[k]?'on':'';b.onclick=()=>{S.groups[k]=!S.groups[k];save();render()};gb.appendChild(b)});
+  if(flat.some(b=>b.cols.some(c=>c.g))||p.blocks.some(b=>b.g))['週','日'].forEach(k=>{const b=document.createElement('button');b.textContent=conv(k==='週'?'週':'日',S.lang);b.className=S.groups[k]?'on':'';b.onclick=()=>{S.groups[k]=!S.groups[k];save();render()};gb.appendChild(b)});
   content.innerHTML='';
   if(p.layout==='tabs'){
     const chips=document.createElement('div');chips.className='chips';

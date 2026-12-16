@@ -75,10 +75,14 @@ def page_rep(cx):
         # 欄: 商品名, 聲望, 倍數, 買單數, 賣單數, 最高買0, 最低賣0, 最高買滿, 最低賣滿, 價差0, 價差滿, L, M
         buy_n, sell_n, buy0, sell0, buymax, sellmax, sp0, spm = w
         L = div(b, buy0); M = div(b * c if isinstance(b, (int, float)) and isinstance(c, (int, float)) else None, buymax)
-        rows.append([grp, a, b, c, buy_n, sell_n, buy0, sell0, buymax, sellmax, sp0, spm, rn(L), rn(M)])
-        items.append((a, rn(L), rn(M)))
+        d = cx.daily(a)
+        Ld = div(b, d[2]); Md = div(b * c if isinstance(b, (int, float)) and isinstance(c, (int, float)) else None, d[4])
+        rows.append([grp, a, b, c, buy_n, sell_n, buy0, sell0, buymax, sellmax, sp0, spm, rn(L), rn(M)] + list(d) + [rn(Ld), rn(Md)])
+        items.append((a, rn(L), rn(M), rn(Ld), rn(Md)))
     hdr = ['商品名', '聲望', '額外倍數(滿等)', '掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '價差(0等)', '價差(滿等)', '每白金聲望(0等)', '每白金聲望(滿等)']
-    main = {'id': 'main', 'title': '商品明細(依聲望來源)', 'cols': [{'l': '聲望來源'}] + [{'l': h} for h in hdr], 'rows': rows, 'groupCol': 0, 'key': [12, 13]}
+    cols_ = [{'l': '聲望來源'}] + [({'l': h} if i < 3 else {'l': h, 'g': '週', 'grp': '週(上週中位數)'}) for i, h in enumerate(hdr)]
+    cols_ += [{'l': h, 'g': '日', 'grp': '日(最新一天)'} for h in hdr[3:]]
+    main = {'id': 'main', 'title': '商品明細(依聲望來源)', 'cols': cols_, 'rows': rows, 'groupCol': 0, 'key': [12, 13]}
     # 只保留 manual/rep_sources.csv 列出的入手方式 (檔案不存在或是空的就不過濾)
     allow = set()
     fp = os.path.join(cx.M, 'rep_sources.csv')
@@ -125,12 +129,17 @@ def page_rep(cx):
             out.append([src, m, name])
         return out
     r0, r1 = rank(1), rank(2)
-    def blkr(id_, title, labels, rows_): return {'id': id_, 'title': title, 'cols': [{'l': l} for l in labels], 'rows': rows_, 'groupCol': None, 'key': [1]}
+    r0d, r1d = rank(3), rank(4)
+    def blkr(id_, title, labels, rows_, g='週'): return {'id': id_, 'title': title, 'cols': [{'l': l} for l in labels], 'rows': rows_, 'groupCol': None, 'key': [1], 'g': g}
     b = [main,
          blkr('r0', '每白金聲望排行 (最高買單 0等)', ['名稱', '每白金/聲望', '入手方式'], r0),
          blkr('r1', '每白金聲望排行 (最高買單 滿等)', ['名稱', '每白金/聲望', '入手方式'], r1),
          blkr('s0', '各入手方式最佳 (0等)', ['入手方式', '每白金/聲望', '名稱'], best(r0)),
-         blkr('s1', '各入手方式最佳 (滿等)', ['入手方式', '每白金/聲望', '名稱'], best(r1))]
+         blkr('s1', '各入手方式最佳 (滿等)', ['入手方式', '每白金/聲望', '名稱'], best(r1)),
+         blkr('r0d', '日 每白金聲望排行 (最高買單 0等)', ['名稱', '每白金/聲望', '入手方式'], r0d, '日'),
+         blkr('r1d', '日 每白金聲望排行 (最高買單 滿等)', ['名稱', '每白金/聲望', '入手方式'], r1d, '日'),
+         blkr('s0d', '日 各入手方式最佳 (0等)', ['入手方式', '每白金/聲望', '名稱'], best(r0d), '日'),
+         blkr('s1d', '日 各入手方式最佳 (滿等)', ['入手方式', '每白金/聲望', '名稱'], best(r1d), '日')]
     return {'id': 'rep', 'name': '以聲望為基準的項目表', 'layout': 'tabs', 'blocks': b}
 
 # ---------------- 共用 ----------------

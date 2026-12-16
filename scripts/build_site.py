@@ -43,6 +43,10 @@ pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
 hl = P.page_highlight(cx, latest['rows'])
 newp = P.page_newitems(cx, latest['rows'])
 pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, exch, arc, nw, baro]
+# 以 週/日 為單位的分頁：標上 g，網站的「週／日」按鈕就能切換顯示
+for _p, _m in ((endo, {'db': '日', 'ds': '日', 'vd': '日', 'wb': '週', 'ws': '週', 'vw': '週'}), (exch, {'w1': '週', 'w2': '週', 'd2': '日'})):
+    for _b in _p['blocks']:
+        if _b['id'] in _m: _b['g'] = _m[_b['id']]
 
 # ---- 語言 (繁/簡/英) ----
 def load_csv(p): return list(csv.reader(open(p, encoding='utf-8-sig')))
