@@ -72,7 +72,7 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 #mcur{position:fixed;left:0;top:0;width:32px;height:32px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .15s;will-change:transform}
 #mcur.on{opacity:1}
 #mcur svg{display:block;width:32px;height:32px;transform-origin:var(--hx,3px) var(--hy,3px);transition:transform .12s ease;
- filter:drop-shadow(0 0 calc(var(--gc,.75)*7px) rgba(82,214,234,calc(var(--gc,.75)*.95))) drop-shadow(0 0 calc(var(--gc,.75)*16px) rgba(82,214,234,calc(var(--gc,.75)*.45)))}
+ filter:drop-shadow(0 0 calc(var(--gc,.75)*7px) rgba(212,180,106,calc(var(--gc,.75)*.9))) drop-shadow(0 0 calc(var(--gc,.75)*16px) rgba(212,180,106,calc(var(--gc,.75)*.4)))}
 #mcur.act svg{transform:scale(1.25)}#mcur.dn svg{transform:scale(.88)}
 html.mc,html.mc *{cursor:none!important}
 #hintbar{position:absolute;left:24px;right:24px;top:76px;height:24px;display:flex;align-items:center;gap:0;padding:0 6px;white-space:nowrap;overflow:hidden;font-size:15px;letter-spacing:.03em;z-index:5;pointer-events:none}
@@ -419,12 +419,12 @@ $('#glr').onclick=()=>{S.glow=Object.assign({},GLD);applyGlow();save()};
 applyGlow();
 /* ---------- 自訂滑鼠圖示 (只在網頁內，原生滑鼠隱藏；背光跟「滑鼠」滑桿綁定) ---------- */
 const MC={
- arrow:['箭頭',3,3,'<path d="M3 3 L3 25 L9 19.5 L13.5 29 L18 27 L13.5 17.8 L22 17.8 Z" fill="#0b1620" stroke="#52d6ea" stroke-width="2" stroke-linejoin="round"/><path d="M6.2 8.5 L6.2 18" stroke="#e3eaf0" stroke-width="1.6" stroke-linecap="round"/>'],
- cross:['準星',16,16,'<circle cx="16" cy="16" r="8" fill="none" stroke="#52d6ea" stroke-width="2"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#52d6ea" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="3.4" fill="#e3eaf0"/><rect x="15.2" y="14.1" width="1.6" height="3.8" fill="#52d6ea"/>'],
- gem:['菱晶',16,16,'<path d="M16 3 L28 16 L16 29 L4 16 Z" fill="rgba(11,22,32,.6)" stroke="#52d6ea" stroke-width="2" stroke-linejoin="round"/><path d="M16 10 L22 16 L16 22 L10 16 Z" fill="none" stroke="#e3eaf0" stroke-width="1.6" stroke-linejoin="round"/>'],
- halo:['光環',16,16,'<circle cx="16" cy="16" r="11" fill="none" stroke="#52d6ea" stroke-width="2" stroke-dasharray="14 5"/><circle cx="16" cy="16" r="4.6" fill="#e3eaf0"/><rect x="15.1" y="13.4" width="1.8" height="5.2" fill="#52d6ea"/>'],
- blade:['鋒刃',3,3,'<path d="M3 3 L27 12 L17 16 L13 27 Z" fill="#0b1620" stroke="#52d6ea" stroke-width="2" stroke-linejoin="round"/><path d="M9 9 L18 12.5" stroke="#e3eaf0" stroke-width="1.6" stroke-linecap="round"/>'],
- lens:['放大鏡',13,13,'<circle cx="13" cy="13" r="9" fill="rgba(11,22,32,.55)" stroke="#52d6ea" stroke-width="3"/><path d="M20 20 L28.5 28.5" stroke="#52d6ea" stroke-width="4.5" stroke-linecap="round"/><circle cx="10.5" cy="11.5" r="2.4" fill="none" stroke="#e3eaf0" stroke-width="1.8"/>']};
+ arrow:['箭頭',3,3,'<path d="M3 3 L3 25 L9 19.5 L13.5 29 L18 27 L13.5 17.8 L22 17.8 Z" fill="#0b1620" stroke="#d4b46a" stroke-width="2" stroke-linejoin="round"/><path d="M6.2 8.5 L6.2 18" stroke="#52d6ea" stroke-width="1.6" stroke-linecap="round"/>'],
+ cross:['準星',16,16,'<circle cx="16" cy="16" r="8" fill="none" stroke="#d4b46a" stroke-width="2"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#d4b46a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="3.4" fill="#e3eaf0"/><rect x="15.2" y="14.1" width="1.6" height="3.8" fill="#52d6ea"/>'],
+ gem:['菱晶',16,16,'<path d="M16 3 L28 16 L16 29 L4 16 Z" fill="rgba(11,22,32,.6)" stroke="#d4b46a" stroke-width="2" stroke-linejoin="round"/><path d="M16 10 L22 16 L16 22 L10 16 Z" fill="none" stroke="#e3eaf0" stroke-width="1.6" stroke-linejoin="round"/><rect x="15.2" y="12.6" width="1.6" height="6.8" fill="#52d6ea"/>'],
+ halo:['光環',16,16,'<circle cx="16" cy="16" r="11" fill="none" stroke="#d4b46a" stroke-width="2" stroke-dasharray="14 5"/><circle cx="16" cy="16" r="4.6" fill="#e3eaf0"/><rect x="15.1" y="13.4" width="1.8" height="5.2" fill="#52d6ea"/>'],
+ blade:['鋒刃',3,3,'<path d="M3 3 L27 12 L17 16 L13 27 Z" fill="#0b1620" stroke="#d4b46a" stroke-width="2" stroke-linejoin="round"/><path d="M9 9 L18 12.5" stroke="#e3eaf0" stroke-width="1.6" stroke-linecap="round"/>'],
+ lens:['放大鏡',13,13,'<circle cx="13" cy="13" r="9" fill="rgba(11,22,32,.55)" stroke="#d4b46a" stroke-width="3"/><path d="M20 20 L28.5 28.5" stroke="#d4b46a" stroke-width="4.5" stroke-linecap="round"/><circle cx="10.5" cy="11.5" r="2.4" fill="none" stroke="#e3eaf0" stroke-width="1.8"/>']};
 const mcSvg=k=>'<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">'+MC[k][3]+'</svg>';
 const mcEl=document.createElement('div');mcEl.id='mcur';document.body.appendChild(mcEl);
 function mcApply(){const k=S.cursor&&MC[S.cursor]?S.cursor:null;document.documentElement.classList.toggle('mc',!!k);
