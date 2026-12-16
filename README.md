@@ -98,7 +98,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
 | **Sources** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
 | **Syndicate Standing** | Standing items for each syndicate. "Standing per Plat" = standing spent to get 1 platinum, **smaller is better**. Has rank 0 / max rank rankings and the best item per source. |
-| **Arcane Vosfor** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
+| **Mods For Dissolution** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
 | **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
@@ -161,14 +161,11 @@ GitHub Actions (runs automatically every 12 hours)
 An early version presented the data in a Google Sheet; the sample sheet is still here (updated by hand by the author, irregularly):
 https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYwtzo/edit?usp=sharing
 
-### Feedback and contact
-
-If you find a wrong price or category, or want a new feature, please report it in this repository's **Issues** (ready-made templates are available). For security problems see [SECURITY.md](SECURITY.md) and report privately.
-
 ### Contributing
 
 - **Report a problem**: open an **Issue** and pick a template (wrong item data, bug, feature request).
 - **Fix the tables**: the CSVs in `manual/` can be edited right on GitHub; submit a Pull Request. Item and source names must follow `manual/lang_table.csv` and `manual/src_names.csv`; please don't translate them yourself.
+- **Security issues**: see [SECURITY.md](SECURITY.md) and report privately.
 
 ### Acknowledgements
 
@@ -337,14 +334,11 @@ GitHub Actions（每 12 小時自動執行）
 早期版本曾以 Google 試算表呈現資料，範例試算表仍保留在這裡（由作者手動更新，不定期）：
 https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYwtzo/edit?usp=sharing
 
-### 回饋與聯絡
-
-發現價格或分類有誤、想要新功能，歡迎到本倉庫的 **Issues** 回報（有現成的範本可以選）。安全性問題請見 [SECURITY.md](SECURITY.md)，請私下回報。
-
 ### 如何貢獻
 
 - **回報錯誤**：到 **Issues** 選範本（商品資料有誤、程式錯誤、功能建議）。
 - **補對照表**：`manual/` 裡的 CSV 可以直接在 GitHub 網頁編輯，改完送出 Pull Request。商品與入手方式名稱請依 `manual/lang_table.csv`、`manual/src_names.csv`，不要自行翻譯。
+- **安全性問題**：請見 [SECURITY.md](SECURITY.md)，請私下回報。
 
 ### 致謝
 
@@ -513,14 +507,11 @@ GitHub Actions（每 12 小时自动执行）
 早期版本曾以 Google 试算表呈现资料，范例试算表仍保留在这里（由作者手动更新，不定期）：
 https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYwtzo/edit?usp=sharing
 
-### 回馈与联络
-
-发现价格或分类有误、想要新功能，欢迎到本仓库的 **Issues** 回报（有现成的范本可以选）。安全性问题请见 [SECURITY.md](SECURITY.md)，请私下回报。
-
 ### 如何贡献
 
 - **回报错误**：到 **Issues** 选范本（商品资料有误、程式错误、功能建议）。
 - **补对照表**：`manual/` 里的 CSV 可以直接在 GitHub 网页编辑，改完送出 Pull Request。商品与入手方式名称请依 `manual/lang_table.csv`、`manual/src_names.csv`，不要自行翻译。
+- **安全性问题**：请见 [SECURITY.md](SECURITY.md)，请私下回报。
 
 ### 致谢
 
