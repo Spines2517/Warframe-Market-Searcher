@@ -461,24 +461,47 @@ $('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>
 let sc={on:false,spd:1,t:0,last:0,wait:0,raf:0};
 const SPD=[1,2,3],BASE=45;
 function scLabel(){$('#scrollbtn').textContent=(sc.on?'⏸ ':'▶ ')+conv('滾動',S.lang);$('#scrollbtn').className=sc.on?'on':'';$('#spdbtn').textContent='×'+sc.spd;$('#spdbtn').style.display=sc.on?'':'none'}
-function scRelease(reset){document.querySelectorAll('#content .tw').forEach(e=>{if(!e._auto)return;e._auto=false;e.classList.remove('auto');const tb=e.querySelector('tbody');if(tb)tb.style.transform='';e.scrollTop=reset?0:Math.min(sc.t,e.scrollHeight-e.clientHeight)})}
-function scStop(reset){sc.on=false;cancelAnimationFrame(sc.raf);scRelease(reset);if(reset)sc.t=0;scLabel()}
+function scRelease(reset){document.querySelectorAll('#content .tw').forEach(e=>{if(!e._auto)return;e._auto=false;e.classList.remove('auto');const tb=e.querySelector('tbody');if(tb)tb.style.transform='';e.scrollTop=reset?0:Math.min(e._y!=null?e._y:sc.t,e.scrollHeight-e.clientHeight)})}
+function scStop(reset){sc.on=false;cancelAnimationFrame(sc.raf);scRelease(reset);if(reset){sc.t=0;sc.scr=null;sc.slide=false}scLabel()}
+/* 概覽(橫向多屏)：用動畫平滑切到下一屏，不靠手動拖捲軸；自動滾動時垂直捲完一屏就自動換下一屏 */
+function scScreens(){const w=$('#blocks');if(!w||!w.classList.contains('row'))return null;const b=[...w.children].filter(e=>e.classList.contains('blk'));if(!b.length)return null;
+  const idx=[],xs=[];let n=-1;b.forEach(e=>{if(e.classList.contains('sn')||n<0)n++;idx.push(n);if(xs[n]===undefined)xs[n]=e.offsetLeft});
+  const mx=Math.max(0,w.scrollWidth-w.clientWidth);return{w,b,idx,xs:xs.map(x=>Math.min(x,mx)),n:n+1}}
+function scNear(s){let k=0,d=1e9;s.xs.forEach((x,i)=>{const q=Math.abs(x-s.w.scrollLeft);if(q<d){d=q;k=i}});return k}
+function hGo(w,to,dur,done){const from=w.scrollLeft,t0=performance.now();w.style.scrollSnapType='none';cancelAnimationFrame(w._ha);
+  const f=ts=>{const u=Math.min(1,Math.max(0,(ts-t0)/dur)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;w.scrollLeft=from+(to-from)*e;
+    if(u<1)w._ha=requestAnimationFrame(f);else{w.style.scrollSnapType='';w._ha=0;if(done)done()}};
+  w._ha=requestAnimationFrame(f)}
+function hStep(d){const s=scScreens();if(!s||s.n<2||sc.on)return false;const k=Math.max(0,Math.min(s.n-1,scNear(s)+d));hGo(s.w,s.xs[k],HDUR);return true}
+const HDUR=1000;
+document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(hStep(e.key==='ArrowRight'?1:-1))e.preventDefault()});
 function scTick(ts){
   if(!sc.on)return;
   const dt=Math.min(0.1,(ts-sc.last)/1000);sc.last=ts;
   const els=[...document.querySelectorAll('#content .tw')];
   /* 自動滾動不動 scrollTop：表頭固定在原位，只讓表身用 transform 位移，避免 sticky 表頭比內容慢一格而抖動 */
   els.forEach(e=>{if(!e._auto){e._auto=true;e.classList.add('auto');e.scrollTop=0}});
-  const max=Math.max(0,...els.map(e=>e.scrollHeight-e.clientHeight));
-  const dp=window.devicePixelRatio||1;
-  if(sc.wait>0){sc.wait-=dt;if(sc.wait<=0)sc.t=0}
-  else{sc.t+=BASE*sc.spd*dt;if(sc.t>=max-1){sc.t=Math.max(0,max);sc.wait=2.5}}
-  const y=Math.round(sc.t*dp)/dp;
-  els.forEach(e=>{const tb=e.querySelector('tbody');if(tb)tb.style.transform=`translate3d(0,${-y}px,0)`;
+  const S0=scScreens(),multi=!!S0&&S0.n>1;
+  if(multi&&(sc.scr==null||sc.scr>=S0.n))sc.scr=scNear(S0);
+  const scrOf=e=>{if(!multi)return 0;const i=S0.b.indexOf(e.closest('.blk'));return i<0?0:S0.idx[i]};
+  const cur=multi?els.filter(e=>scrOf(e)===sc.scr):els;
+  const max=Math.max(0,...cur.map(e=>e.scrollHeight-e.clientHeight));
+  const dp=window.devicePixelRatio||1,DW=multi?3.5:2.5;
+  if(!sc.slide){
+    if(sc.hold>0)sc.hold-=dt;
+    else if(sc.wait>0){sc.wait-=dt;if(sc.wait<=0){
+      if(multi){sc.yprev=sc.t;sc.prev=sc.scr;sc.scr=(sc.scr+1)%S0.n;sc.t=0;sc.slide=true;hGo(S0.w,S0.xs[sc.scr],HDUR,()=>{sc.slide=false;sc.hold=0.8})}
+      else sc.t=0}}
+    else{sc.t+=BASE*sc.spd*dt;if(sc.t>=max-1){sc.t=Math.max(0,max);sc.wait=DW}}
+  }
+  const ry=v=>Math.round(v*dp)/dp;
+  els.forEach(e=>{const s=scrOf(e);let v=0;if(!multi||s===sc.scr)v=sc.t;else if(sc.slide&&s===sc.prev)v=sc.yprev;
+    const y=ry(v);e._y=y;const tb=e.querySelector('tbody');if(tb)tb.style.transform=`translate3d(0,${-y}px,0)`;
     if(e._more&&y+e.clientHeight>e.scrollHeight-300)e._more()});
   sc.raf=requestAnimationFrame(scTick);
 }
-$('#scrollbtn').onclick=()=>{if(sc.on){scStop(false)}else{sc.on=true;sc.last=performance.now();sc.t=Math.max(0,...[...document.querySelectorAll('#content .tw')].map(e=>e.scrollTop));sc.wait=0;scLabel();sc.raf=requestAnimationFrame(scTick)}};
+$('#scrollbtn').onclick=()=>{if(sc.on){scStop(false)}else{sc.on=true;sc.last=performance.now();sc.t=Math.max(0,...[...document.querySelectorAll('#content .tw')].map(e=>e.scrollTop));sc.wait=0;sc.hold=0;sc.scr=null;sc.slide=false;scLabel();sc.raf=requestAnimationFrame(scTick)}};
 $('#spdbtn').onclick=()=>{sc.spd=SPD[(SPD.indexOf(sc.spd)+1)%SPD.length];scLabel()};
 $('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';query='';renderBlocks()}});
 /* ---------- 繪製 ---------- */
