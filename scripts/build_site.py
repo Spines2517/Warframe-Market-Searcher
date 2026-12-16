@@ -76,6 +76,7 @@ def walk(o):
     elif isinstance(o, list): [walk(x) for x in o]
     elif isinstance(o, dict): [walk(v) for v in o.values()]
 walk(pages)
+chars.update(open(os.path.join(OUTD, 'index.html'), encoding='utf-8').read())   # 介面文字 (index.html 內的字串) 也要有簡體對照
 t2s_chars = {}
 for ch in chars:
     if ord(ch) < 0x2E80: continue

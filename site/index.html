@@ -64,6 +64,17 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 .lbl{font-size:15px;color:var(--dim);white-space:nowrap}
 #ver{font-size:11px;color:#4d6678;letter-spacing:.04em;user-select:none}
 #side .vr{text-align:right;padding:0 14px 8px;line-height:1}
+
+#side .mcs{padding:8px 14px 2px;font-size:14px}#side .mcs .gh{color:var(--gold);margin-bottom:6px}
+#mcsel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#mcsel button{height:58px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;min-width:0}
+#mcsel button svg{width:26px;height:26px}
+#mcur{position:fixed;left:0;top:0;width:32px;height:32px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .15s;will-change:transform}
+#mcur.on{opacity:1}
+#mcur svg{display:block;width:32px;height:32px;transform-origin:var(--hx,3px) var(--hy,3px);transition:transform .12s ease;
+ filter:drop-shadow(0 0 calc(var(--gc,.75)*7px) rgba(82,214,234,calc(var(--gc,.75)*.95))) drop-shadow(0 0 calc(var(--gc,.75)*16px) rgba(82,214,234,calc(var(--gc,.75)*.45)))}
+#mcur.act svg{transform:scale(1.25)}#mcur.dn svg{transform:scale(.88)}
+html.mc,html.mc *{cursor:none!important}
 #hintbar{position:absolute;left:24px;right:24px;top:76px;height:24px;display:flex;align-items:center;gap:0;padding:0 6px;white-space:nowrap;overflow:hidden;font-size:15px;letter-spacing:.03em;z-index:5;pointer-events:none}
 #hintbar span{color:var(--gold);padding-left:10px;border-left:2px solid var(--gold2);margin-right:22px;overflow:hidden;text-overflow:ellipsis}
 #hintbar span.tt{color:#c9d6e0;border-left-color:var(--cyan)}
@@ -210,8 +221,10 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
   <div class="gl"><div class="gh" data-t="封面背光">封面背光</div>
    <label><span data-t="圖示">圖示</span><input type="range" min="0" max="200" step="5" data-g="gl"><output></output></label>
    <label><span data-t="標題文字">標題文字</span><input type="range" min="0" max="200" step="5" data-g="gt"><output></output></label>
+   <label><span data-t="滑鼠">滑鼠</span><input type="range" min="0" max="200" step="5" data-g="gc"><output></output></label>
    <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
    </div>
+  <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div></div>
   <div class="ft"><button id="glr" data-t="重設背光">重設背光</button><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
   <div class="disc2" id="disc2"></div>
   <div class="vr"><span id="ver"></span></div>
@@ -242,7 +255,7 @@ const PK={};
 const pkGet=p=>PK[p.id]||(PK[p.id]={sel:Object.assign({},(p.pick&&p.pick.keep&&S.pk&&S.pk[p.id])||{}),mode:'pick'});
 const pkSave=p=>{if(p.pick&&p.pick.keep){S.pk=S.pk||{};S.pk[p.id]=PK[p.id].sel;save()}};
 
-const UIEN={
+const UIEN={"每日 平均核心/白金":"Daily avg endo per plat","每週 平均核心/白金":"Weekly avg endo per plat","買":"Buy","賣":"Sell","滑鼠圖示":"Mouse cursor","滑鼠":"Cursor","原生":"Native","箭頭":"Arrow","準星":"Crosshair","菱晶":"Crystal","光環":"Halo","鋒刃":"Blade","放大鏡":"Lens","圖示":"Icon","封面背光":"Cover glow","從選單移除":"Remove from menu","日期":"Date","標題文字":"Title text","重設背光":"Reset glow","顯示全部頁面":"Show all pages","新商品（資料最久不超過一週）":"New Items (data no older than one week)","主要入手方式":"Main source","其他入手方式":"Other sources","商品數":"Items","標籤":"Tags","入手方式一覽 (商品數)":"Sources overview (item count)","全部商品的入手方式":"Sources of all items","0等":"Rank 0","全部商品":"All items","類別":"Category","日 各入手方式最佳 (0等)":"Daily: best per source (Rank 0)","日 各入手方式最佳 (滿等)":"Daily: best per source (Max rank)","日 每白金聲望排行 (最高買單 0等)":"Daily: standing per plat ranking (highest buy, Rank 0)","日 每白金聲望排行 (最高買單 滿等)":"Daily: standing per plat ranking (highest buy, Max rank)","本週重點一頁看完：聲望、豆卡、兌換、虛空塵":"The week at a glance: standing, arcanes, exchange, Vosfor","先挑入手方式，再看哪些貨有人買、價差夠大":"Pick a source first, then see which items have buyers and a wide spread","查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣":"Look up how to get an item; use buy/sell counts and spread to judge how easily it sells","每種入手方式有多少商品，商品多代表可挑選的貨多":"How many items each source has; more items means more to choose from","今日價格下，每種入手方式裡最划算的一項":"Today's prices: the best-value item in each source","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","價差大且買單多的商品轉手最有利；聲望要夠才換得到":"Items with a wide spread and many buy orders flip best; you need enough standing to buy them","每白金/聲望越小，同樣的聲望換到的白金越多":"The smaller the standing per plat, the more plat the same standing earns","每種入手方式裡最划算的一項，挑自己聲望夠的來源":"The best-value item in each source; pick sources your standing can afford","由小到大排：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","由小到大排：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","只算十等；每日反應短期行情":"Rank 10 only; daily reflects short-term prices","只算十等；每週較穩定":"Rank 10 only; weekly is more stable","塑像專用：不鑲星=0等，鑲滿星=滿等，照這張表算":"For statues: no stars = Rank 0, fully socketed = Max rank; use this table","核心換算對照表":"Endo conversion table","每日、以最低賣單價計算":"Daily, based on the lowest sell price","每日、以最高買單價計算":"Daily, based on the highest buy price","每週、以最低賣單價計算（較穩）":"Weekly, based on the lowest sell price (more stable)","每週、以最高買單價計算（較穩）":"Weekly, based on the highest buy price (more stable)","比較豆子與白金的兌換效率，先看前幾名的買賣單數":"Compare endo-to-plat efficiency; check buy/sell counts of the top few first","特殊MOD專用：照這張表算":"For special mods: use this table","特殊MOD換算表(安魂/防毒/效價)":"Special mod conversion table (Requiem/Antitoxin/Potency)","阿耶檀識塑像換算表":"Ayatan statue conversion table","類型":"Type","依價格由高到低排，看哪種資源最值錢":"Sorted by price, high to low; see which resource is worth the most","平原資源行情；價差小、買單多的最好脫手":"Plains resource prices; a small spread with many buy orders is easiest to sell","平原資源：價格高且買單多的，才賣得掉":"Plains resources: only items with a high price and many buy orders will sell","各儲藏箱開一次平均能賣多少白金，越高越值得開":"Average plat from opening each stash once; higher is worth opening","期望值＝抽一次平均能賣到的白金，越高越值得開":"Expected value = average plat per draw; higher is worth opening","每項的抽取機率、買賣價與期望值；買單太少的就算期望值高也不好賣":"Drop rate, prices and expected value per item; even a high value is hard to sell with few buy orders","價格/兌換、價格/每小時越高越賺，先看有買單的":"The higher the price per exchange / per hour, the more you earn; look at items with buy orders first","每 1 兌換數賣得的白金，由高到低；越高越值得換":"Plat earned per 1 exchange, high to low; higher is worth exchanging","每個兌換商品的買賣價與需兌換數；價差大、買單多的優先":"Prices and exchange cost per item; prefer a wide spread with many buy orders","每小時能賺的白金（今日），由高到低；反應短期行情":"Plat earned per hour (today), high to low; reflects short-term prices","每小時能賺的白金（週中位數），由高到低；看穩定的":"Plat earned per hour (weekly median), high to low; look for stable ones","每種兌換物一輪與一小時能拿多少，搭配價格換算時薪":"Yield per run and per hour for each exchange item; combine with prices for an hourly rate","各來源抽一次平均能賣多少白金，越高越值得拿來抽":"Average plat from one draw per source; higher is worth drawing","期望值越高，同樣的兌換數換到的白金越多":"The higher the expected value, the more plat the same exchange count earns","每 1 兌換數的白金價值，由高到低":"Plat value per 1 exchange, high to low","每項的買賣單數與價差；買單太少的就算期望值高也不好賣":"Buy/sell counts and spread per item; even a high value is hard to sell with few buy orders","白金/每電波幣越高越划算，買單多的才好賣":"The higher the plat per Nightwave credit, the better; items with many buy orders sell easier","白金/每杜卡德金幣越高越划算，優先考慮":"The higher the plat per ducat, the better; consider these first","比較今天與 N 天前的價格，找漲跌特別大的商品":"Compare today with N days ago to find items with big price moves","找現在值得買賣的商品，下單前再核對買賣單數":"Find items worth trading now; double-check buy/sell counts before ordering","掛單轉手：掛買單收、掛賣單賣，兩邊都成交才賺到，價差是上限不是保證":"Order flipping: buy with a buy order, sell with a sell order; you only profit if both fill. The spread is a ceiling, not a guarantee","波動越小價格越穩；波動大代表行情不穩、風險較高":"Lower volatility means a steadier price; high volatility means an unstable market and more risk","目前價格在區間內的位置：低位可留意買入，高位可留意賣出":"Where the current price sits in its range: watch for buys when low, sells when high","買 0 等、升到滿等再賣，利潤越高越好；未計入升級材料成本":"Buy at Rank 0, upgrade to max, then sell; the higher the profit the better. Upgrade material costs are not included","買單遠多於賣單＝好賣；賣單遠多於買單＝難賣":"Far more buy than sell orders = sells easily; far more sell than buy orders = hard to sell",
 '開場(本週日期)':'Intro (This Week)','概覽':'Overview','最低值':'Min Value','入手方式分類篩選':'Source Category Filter','以聲望為基準的項目表':'Standing-Based Items','豆卡表':'Endo Cards','平原資源相關':'Plains Resources','兌換':'Exchange','賦能組合包':'Arcane Bundles','儲藏箱':'Storage Containers','周/日價差比較':'Weekly/Daily Price Change','交易機會榜':'Trade Opportunities',
 '聲望 · 0等':'Standing · Rank 0','聲望 · 滿等':'Standing · Max Rank','入手方式':'Source','每白金/聲望':'Standing per Plat','名稱':'Name','滿等':'Max Rank','0等':'Rank 0','每日(僅十等) 最高買價':'Daily (Rank 10 only) Highest Bid','每白金換多少豆子':'Endo per Plat','每日(僅十等) 最低賣價':'Daily (Rank 10 only) Lowest Ask','每白金投入多少豆子':'Endo Spent per Plat','每週(僅十等) 最高買價':'Weekly (Rank 10 only) Highest Bid','每週(僅十等) 最低賣價':'Weekly (Rank 10 only) Lowest Ask',
 '商品名':'Item','最高買單價格(0等)':'Highest Bid (Rank 0)','價格':'Price','最高買單價格(滿等)':'Highest Bid (Max Rank)','價格/每兌換':'Price per Exchange','各自期望值':'Expected Value by Source','期望值 週 價格/兌換數':'Expected · Weekly · Price/Exchange','期望值 日 價格/兌換數':'Expected · Daily · Price/Exchange',
@@ -264,6 +277,7 @@ function conv(s,to){
   }
   const e=UIEN[s]||D.e_terms[s];if(e)return e;
   if(s.includes(' · ')){const p=s.split(' · ').map(x=>conv(x,'e'));return p.join(' · ')}
+  if(s.includes(' / ')){const ps=s.split(' / ');if(ps.every(x=>UIEN[x]||D.e_terms[x]))return ps.map(x=>UIEN[x]||D.e_terms[x]).join(' / ')}
   return s;
 }
 const toT=s=>(D.se_terms&&0)||s;
@@ -384,7 +398,7 @@ document.addEventListener('mousemove',e=>{const b=$('#prevbtn');if(!b||b.style.d
 document.addEventListener('mouseleave',()=>{const b=$('#nextbtn');if(b)b.classList.remove('show');const c=$('#prevbtn');if(c)c.classList.remove('show')});
 $('#prevbtn').onclick=()=>{const pv=prevPage();if(!pv)return;fadeTo(()=>{S.page=pv.id;query='';$('#q').value='';save();render()})};
 $('#nextbtn').onclick=()=>{const nx=nextPage();if(!nx)return;fadeTo(()=>{S.page=nx.id;query='';$('#q').value='';save();render()})};
-document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();render()});
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();render();if(typeof mcApply==='function')mcApply()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();renderBlocks()};
 $('#minb').value=S.minB;$('#mins').value=S.minS;
 $('#minb').oninput=e=>{S.minB=Math.max(0,+e.target.value||0);save();rerun()};
@@ -397,12 +411,33 @@ $('#sidebtn').onclick=()=>$('#side').classList.toggle('open');
  const openS=()=>{clearTimeout(rt);sd.classList.add('open')},closeS=()=>{clearTimeout(rt);rt=setTimeout(()=>sd.classList.remove('open'),250)};
  rz.onmouseenter=openS;rz.onmouseleave=closeS;sd.onmouseenter=()=>clearTimeout(rt);sd.onmouseleave=closeS}
 $('#sideclose').onclick=()=>$('#side').classList.remove('open');
-const GLD={gl:75,gt:75,gd:75};
+const GLD={gl:75,gt:75,gd:75,gc:75};
 function applyGlow(){S.glow=Object.assign({},GLD,S.glow||{});const r=document.documentElement.style;
   document.querySelectorAll('#side .gl input[data-g]').forEach(i=>{const k=i.dataset.g;i.value=S.glow[k];i.nextElementSibling.textContent=S.glow[k]+'%';r.setProperty('--'+k,S.glow[k]/100)})}
 document.querySelectorAll('#side .gl input[data-g]').forEach(i=>i.oninput=()=>{S.glow[i.dataset.g]=+i.value;applyGlow();save()});
 $('#glr').onclick=()=>{S.glow=Object.assign({},GLD);applyGlow();save()};
 applyGlow();
+/* ---------- 自訂滑鼠圖示 (只在網頁內，原生滑鼠隱藏；背光跟「滑鼠」滑桿綁定) ---------- */
+const MC={
+ arrow:['箭頭',3,3,'<path d="M3 3 L3 25 L9 19.5 L13.5 29 L18 27 L13.5 17.8 L22 17.8 Z" fill="#0b1620" stroke="#52d6ea" stroke-width="2" stroke-linejoin="round"/><path d="M6.2 8.5 L6.2 18" stroke="#d4b46a" stroke-width="1.6" stroke-linecap="round"/>'],
+ cross:['準星',16,16,'<circle cx="16" cy="16" r="8" fill="none" stroke="#52d6ea" stroke-width="2"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#52d6ea" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#d4b46a"/>'],
+ gem:['菱晶',16,16,'<path d="M16 3 L28 16 L16 29 L4 16 Z" fill="rgba(11,22,32,.6)" stroke="#52d6ea" stroke-width="2" stroke-linejoin="round"/><path d="M16 10 L22 16 L16 22 L10 16 Z" fill="none" stroke="#d4b46a" stroke-width="1.6" stroke-linejoin="round"/>'],
+ halo:['光環',16,16,'<circle cx="16" cy="16" r="11" fill="none" stroke="#52d6ea" stroke-width="2" stroke-dasharray="14 5"/><circle cx="16" cy="16" r="3.4" fill="#d4b46a"/>'],
+ blade:['鋒刃',3,3,'<path d="M3 3 L27 12 L17 16 L13 27 Z" fill="#0b1620" stroke="#52d6ea" stroke-width="2" stroke-linejoin="round"/><path d="M9 9 L18 12.5" stroke="#d4b46a" stroke-width="1.6" stroke-linecap="round"/>'],
+ lens:['放大鏡',13,13,'<circle cx="13" cy="13" r="9" fill="rgba(11,22,32,.55)" stroke="#52d6ea" stroke-width="3"/><path d="M20 20 L28.5 28.5" stroke="#52d6ea" stroke-width="4.5" stroke-linecap="round"/><circle cx="10.5" cy="11.5" r="2.4" fill="none" stroke="#d4b46a" stroke-width="1.8"/>']};
+const mcSvg=k=>'<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">'+MC[k][3]+'</svg>';
+const mcEl=document.createElement('div');mcEl.id='mcur';document.body.appendChild(mcEl);
+function mcApply(){const k=S.cursor&&MC[S.cursor]?S.cursor:null;document.documentElement.classList.toggle('mc',!!k);
+  if(k){mcEl.innerHTML=mcSvg(k);mcEl.style.setProperty('--hx',MC[k][1]+'px');mcEl.style.setProperty('--hy',MC[k][2]+'px');mcEl.dataset.k=k}else{mcEl.innerHTML='';mcEl.classList.remove('on')}
+  const box=document.getElementById('mcsel');if(!box)return;box.innerHTML='';
+  const mk=(id,label,svg)=>{const b=document.createElement('button');b.className=(id===(k||'native'))?'on':'';b.innerHTML=(svg||'<svg viewBox="0 0 32 32"><path d="M5 4 L5 24 L10.5 19 L14.5 28 L18 26.5 L14 17.8 L21.5 17.8 Z" fill="#d8e2ea" stroke="#0b1620" stroke-width="1.5" stroke-linejoin="round"/></svg>')+'<span>'+esc(conv(label,S.lang))+'</span>';
+    b.onclick=()=>{S.cursor=id==='native'?null:id;save();mcApply()};box.appendChild(b)};
+  mk('native','原生');Object.keys(MC).forEach(id=>mk(id,MC[id][0],mcSvg(id)))}
+document.addEventListener('mousemove',e=>{if(!mcEl.dataset.k)return;mcEl.style.transform='translate('+(e.clientX-MC[mcEl.dataset.k][1])+'px,'+(e.clientY-MC[mcEl.dataset.k][2])+'px)';mcEl.classList.add('on');
+  mcEl.classList.toggle('act',!!(e.target.closest&&e.target.closest('button,a,input,select,.ni,.chip,th,[draggable=true],.x,label')))});
+document.addEventListener('mousedown',()=>mcEl.classList.add('dn'));document.addEventListener('mouseup',()=>mcEl.classList.remove('dn'));
+document.documentElement.addEventListener('mouseleave',()=>mcEl.classList.remove('on'));
+mcApply();
 
 
 /* ---------- 隱藏項目 ---------- */
@@ -859,7 +894,7 @@ function renderOpp(){
   c.cat(R);
   if(o.tab!=='pos'&&o.tab!=='vol'){c.lab('資料基準');c.btn(zh('最新一筆'),bs==='latest',()=>{o.basis='latest';R()});c.btn(zh('近7天中位數'),bs==='med',()=>{o.basis='med';R()});c.sep()}
   if(o.tab==='up'){c.lab('賣出對象');c.btn(zh('最高買單(可立即成交)'),o.upMode==='bid',()=>{o.upMode='bid';R()});c.btn(zh('最低賣單(需掛單等)'),o.upMode==='ask',()=>{o.upMode='ask';R()});c.sep()}
-  if(o.tab==='fl'){c.lab('等級');c.btn('0等',o.grade==='0',()=>{o.grade='0';R()});c.btn(zh('滿等'),o.grade==='max',()=>{o.grade='max';R()});c.sep()}
+  if(o.tab==='fl'){c.lab('等級');c.btn(zh('0等'),o.grade==='0',()=>{o.grade='0';R()});c.btn(zh('滿等'),o.grade==='max',()=>{o.grade='max';R()});c.sep()}
   if(o.tab==='pos'||o.tab==='vol'){c.lab('指標');METRICS.forEach(m=>c.btn(zh(m[1]),o.metric===m[0],()=>{o.metric=m[0];R()}));c.sep();c.lab('區間(天)');[7,14,30].forEach(d=>c.btn(String(d),o.win===d,()=>{o.win=d;R()}));c.num(o.win,v=>{o.win=Math.max(2,v||30);R()});c.sep()}
   c.lab('價格 ≥');c.num(o.minPrice,v=>{o.minPrice=v;R()});
   c.fill();c.note(o.tab==='up'?zh('未計入升級所需的內啡肽與信用點'):'');
