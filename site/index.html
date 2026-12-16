@@ -820,8 +820,9 @@ function fixPlat(root){
     if(x1<0)return;const ox=size*.4,top=base-A;let layer=null;
     if(el.dataset.k==='o'){
       const my=Math.round((y0+y1)/2);let t=0;for(let x=x0;x<=x1&&ink(x,my);x++)t++;t=t||Math.round(size*.1);
-      const lw=Math.max(3,Math.round(t*.55)),ov=Math.round(size*.06),ln=document.createElement('i');
-      ln.style.cssText='position:absolute;pointer-events:none;background:'+BL+';border-radius:1px;left:'+Math.round((x0+x1)/2-ox-lw/2)+'px;top:'+(y0-top-ov)+'px;width:'+lw+'px;height:'+(y1-y0+1+2*ov)+'px';
+      const cx=Math.round((x0+x1)/2);let th=0;for(let y=y0;y<=y1&&ink(cx,y);y++)th++;th=th||t;
+      const lw=Math.max(3,Math.round(t*.55)),gp=Math.max(3,Math.round(th*.7)),ya=y0+th+gp,yb=y1-th-gp,ln=document.createElement('i');
+      ln.style.cssText='position:absolute;pointer-events:none;background:'+BL+';border-radius:1px;left:'+Math.round(cx-ox-lw/2+.5)+'px;top:'+(ya-top)+'px;width:'+lw+'px;height:'+Math.max(4,yb-ya+1)+'px';
       el.style.position='relative';el.style.display='inline-block';el.querySelectorAll('i').forEach(n=>n.remove());el.appendChild(ln);
       el.style.cssText+=';color:'+SV+';text-shadow:none;filter:drop-shadow(0 0 calc(10px*var(--gt,.75)) rgba(82,214,234,calc(.35*var(--gt,.75))))';return}
     if(el.dataset.k==='w'){
