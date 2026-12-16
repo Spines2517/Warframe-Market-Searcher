@@ -1,4 +1,5 @@
-# Warframe-Market-Searcher
+# Warframe-Platinum-Order-Analysis
+
 
 <p align="center"><b>Warframe 白金掛單分析 · Warframe Platinum Order Analysis</b></p>
 
