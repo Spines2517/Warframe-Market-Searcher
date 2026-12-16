@@ -136,6 +136,9 @@ tr:hover td{background:rgba(82,214,234,.09)}
 #intro .t1{font-size:34px;letter-spacing:.5em;color:var(--cyan);text-shadow:0 0 12px rgba(82,214,234,calc(.5*var(--gt,.75))),0 0 32px rgba(82,214,234,calc(.28*var(--gt,.75))),0 0 64px rgba(82,214,234,calc(.12*var(--gt,.75)))}
 #intro .t2{font-size:96px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-shadow:0 0 16px rgba(212,180,106,calc(.42*var(--gt,.75))),0 0 42px rgba(212,180,106,calc(.26*var(--gt,.75))),0 0 90px rgba(82,214,234,calc(.14*var(--gt,.75)))}
 #intro .rng{font-size:72px;color:#f2ead2;text-shadow:0 0 16px rgba(242,234,210,calc(.26*var(--gd,.75))),0 0 40px rgba(212,180,106,calc(.10*var(--gd,.75)));letter-spacing:.08em;font-variant-numeric:tabular-nums;padding:18px 70px;min-width:900px;text-align:center}
+#intro .disc{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);width:1180px;text-align:center;font-size:13px;line-height:1.7;color:#6c8396;letter-spacing:.03em}
+#intro .disc b{font-weight:400;color:#8fa3b3}
+#side .disc2{padding:0 14px 6px;font-size:11px;line-height:1.5;color:#52687a;text-align:left}
 #intro .ed{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--dim)}
 #intro input[type=date]{width:190px}
 .line{width:760px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -195,6 +198,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
    <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
    </div>
   <div class="ft"><button id="glr" data-t="重設背光">重設背光</button><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
+  <div class="disc2" id="disc2"></div>
   <div class="vr"><span id="ver"></span></div>
  </div>
 </div>
@@ -383,7 +387,7 @@ applyGlow();
 const hkey=(p,b,r)=>{const s=b.src||[p.id,b.id];return s[0]+'|'+s[1]+'|'+r.slice(0,4).join('~')};
 function rowLabel(r,p){const s=r.filter(v=>typeof v==='string').slice(0,2).map(v=>L(v,p));return (s.length?s.join(' · '):String(r[0]))}
 function renderSide(){
-  $('#sidebtn').textContent=conv('隱藏項目',S.lang)+` (${Object.keys(S.hidden).length})`;$('#hcnt').textContent='('+Object.keys(S.hidden).length+')';
+  $('#sidebtn').textContent=conv('隱藏項目',S.lang)+` (${Object.keys(S.hidden).length})`;$('#disc2').textContent=S.lang==='e'?DISC.short_e:conv(DISC.short_t,S.lang);$('#hcnt').textContent='('+Object.keys(S.hidden).length+')';
   const box=$('#hlist');box.innerHTML='';const ks=Object.keys(S.hidden);
   if(!ks.length){box.innerHTML='<div class="empty">'+conv('目前沒有隱藏的項目',S.lang)+'</div>';return}
   ks.forEach(k=>{const it=S.hidden[k],d=document.createElement('div');d.className='it';
@@ -508,10 +512,19 @@ function render(){
   const wrap=document.createElement('div');wrap.className='blocks'+(p.layout==='row'?' row':'');wrap.id='blocks';content.appendChild(wrap);
   renderBlocks();
 }
+const DISC={
+ t:'本站為玩家自製的非官方工具，與 Digital Extremes Ltd.（DE）及 warframe.market 無任何隸屬、授權或背書關係。Warframe 及相關名稱、圖像為 Digital Extremes Ltd. 的商標或財產。價格資料取自 warframe.market 公開 API，為掛單快照，僅供參考，不保證即時與正確，也不構成任何交易建議；實際行情請以遊戲與 warframe.market 為準。',
+ e:'Unofficial fan-made tool. Not affiliated with, endorsed by, or sponsored by Digital Extremes Ltd. (DE) or warframe.market. Warframe and related names and assets are trademarks or property of Digital Extremes Ltd. Price data comes from the public warframe.market API as a snapshot of listings. It is for reference only, with no guarantee of accuracy or timeliness, and is not trading advice. Check the game and warframe.market for actual prices.',
+ s:'本站为玩家自制的非官方工具，与 Digital Extremes Ltd.（DE）及 warframe.market 无任何隶属、授权或背书关系。Warframe 及相关名称、图像为 Digital Extremes Ltd. 的商标或财产。价格数据取自 warframe.market 公开 API，为挂单快照，仅供参考，不保证实时与正确，也不构成任何交易建议；实际行情请以游戏与 warframe.market 为准。',
+ short_t:'非官方工具，與 DE、warframe.market 無隸屬關係。價格僅供參考。作者：Howard Lin／小刺 Spines',
+ short_e:'Unofficial tool, not affiliated with DE or warframe.market. Prices for reference only. By Howard Lin / Spines'};
+const discText=()=>S.lang==='e'?DISC.e:S.lang==='s'?DISC.s:DISC.t;
+const authorText=()=>(S.lang==='e'?'Author':conv('作者',S.lang))+'：Howard Lin ／ '+(S.lang==='e'?'Spines':conv('小刺',S.lang)+' Spines');
 function renderIntro(){
   const s=startDate(),e=new Date(s);e.setDate(e.getDate()+6);
   content.innerHTML=`<div id="intro"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:200px;width:auto;margin-bottom:-6px;filter:drop-shadow(0 0 14px rgba(82,214,234,calc(.55*var(--gl,.75)))) drop-shadow(0 0 40px rgba(82,214,234,calc(.3*var(--gl,.75)))) drop-shadow(0 0 70px rgba(212,180,106,calc(.14*var(--gl,.75))))"><div class="t1">WARFRAME MARKET</div><div class="t2">${conv('每週白金行情',S.lang)}</div><div class="line"></div>
   <div class="rng bev">${ymd(s)} ~ ${ymd(e)}</div>
+  <div class="disc">${esc(discText())}<br><b>${esc(authorText())}</b></div>
   <div class="ed"><span>${conv('起始日(週一)',S.lang)}</span><input type="date" id="sd" value="${s.getFullYear()}-${pad(s.getMonth()+1)}-${pad(s.getDate())}"><button id="sdr">${conv('改回本週',S.lang)}</button></div></div>`;
   $('#sd').onchange=ev=>{if(ev.target.value){S.start=ev.target.value;save();renderIntro()}};
   $('#sdr').onclick=()=>{S.start=null;save();renderIntro()};

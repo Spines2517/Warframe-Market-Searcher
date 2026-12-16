@@ -6,10 +6,13 @@
 GitHub Actions 每 12 小時自動執行
    └─ WFM_Searcher.py   抓 warframe.market → 存快照 data/snapshots/*.json.gz
    └─ scripts/build_site.py   快照 + manual/ 的手動表 → site/data.js、site/history.js
-   └─ 打包成 artifact「wfm-site」(保留 14 天) 供下載
+   └─ 打包成 artifact「wfm-site」(保留 14 天) 供下載，並發布到 GitHub Pages
 ```
 
 ## 每週看網站
+最簡單：直接打開線上網站 https://spines2517.github.io/Warframe-Market-Searcher/ （由 GitHub Pages 發布，每次 Actions 執行後自動更新；第一次使用需在倉庫 Settings → Pages 把來源設為 GitHub Actions）。
+
+也可以下載產物自己開：
 1. 到 GitHub 專案的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**。
 2. 拉到最下面的 **Artifacts**，下載 **wfm-site**，解壓縮。
 3. 用瀏覽器開啟 `index.html` (資料檔 `data.js`、`history.js` 要和它放在同一個資料夾)。
