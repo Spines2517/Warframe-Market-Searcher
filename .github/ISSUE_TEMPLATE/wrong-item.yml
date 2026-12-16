@@ -1,0 +1,47 @@
+name: 商品資料有誤（名稱／入手方式／數值）
+description: 商品名稱、入手方式、聲望、兌換數、抽取機率、花費等資料有錯，或有新商品還沒分類
+title: "[資料] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝回報！請盡量提供可以讓我核對的資訊。商品名稱請照網站上顯示的寫。
+  - type: input
+    id: item
+    attributes:
+      label: 商品名稱
+      placeholder: 例如：電擊爪子
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 哪一類有問題
+      options:
+        - 入手方式
+        - 聲望／兌換數／花費
+        - 抽取機率／期望值
+        - 豆卡等級或稀有度
+        - 名稱翻譯（繁／簡／英）
+        - 新商品尚未分類
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 出現在哪一頁
+      placeholder: 例如：集團聲望、午夜電波
+  - type: textarea
+    id: now
+    attributes:
+      label: 網站現在顯示什麼
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 應該是什麼（附上遊戲內截圖或來源更好）
+    validations:
+      required: true

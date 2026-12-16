@@ -123,7 +123,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ## 回饋與聯絡
 
-發現價格或分類有誤、想要新功能，歡迎到本倉庫的 **Issues** 回報。
+發現價格或分類有誤、想要新功能，歡迎到本倉庫的 **Issues** 回報（有現成的範本可以選）。安全性問題請見 [SECURITY.md](SECURITY.md)，請私下回報。
 
 ## 授權
 

@@ -1,0 +1,16 @@
+name: 功能建議
+description: 想要新的頁面、欄位、排行或操作方式
+title: "[建議] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: 想要什麼功能
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 用在什麼情境
+      description: 你想解決什麼問題？目前你是怎麼處理的？

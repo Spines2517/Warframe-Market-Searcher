@@ -1,0 +1,29 @@
+name: 網站操作問題（畫面、按鈕、計算）
+description: 網站顯示錯誤、按鈕沒反應、畫面跑版，或數字計算看起來不對
+title: "[問題] "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 哪一頁
+      placeholder: 例如：豆卡、本週重點
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生了什麼
+      description: 你做了什麼操作、看到什麼、原本預期什麼。可以貼截圖。
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 瀏覽器與版本
+      placeholder: 例如：Edge 131、Windows 11
+  - type: input
+    id: ver
+    attributes:
+      label: 網站資料日期
+      description: 封面或上方顯示的「最新資料」時間
