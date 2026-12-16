@@ -368,9 +368,9 @@ function prevPage(){const hid=S.navHide||[];const vis=PAGES.filter(p=>!hid.inclu
 function updNext(){const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none';const c=$('#prevbtn');if(c)c.style.display=prevPage()?'':'none'}
 /* 平常隱形；滑鼠移到畫面正中下方時，箭頭從下方滑上來淡入。感應區不攔截滑鼠，所以不會擋到表格操作 */
 document.addEventListener('mousemove',e=>{const b=$('#nextbtn');if(!b||b.style.display==='none')return;const r=$('#stage').getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.classList.toggle('show',x>.41&&x<.59&&y>.925)});
-/* 往上箭頭：平常隱形。滑鼠碰到畫面最上緣(在工具列上方的細條)正中間才浮現，浮現後只要滑鼠還在箭頭附近就保持顯示，離開才收起；這樣不會擋到工具列上的搜尋框等控制項 */
+/* 往上箭頭：平常隱形；感應範圍與下方箭頭對稱(正中間、離上緣 7.5% 內) */
 document.addEventListener('mousemove',e=>{const b=$('#prevbtn');if(!b||b.style.display==='none')return;const r=$('#stage').getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  const inX=x>.45&&x<.55;b.classList.toggle('show',inX&&(b.classList.contains('show')?y<.06:y<.012))});
+  b.classList.toggle('show',x>.41&&x<.59&&y<.075)});
 document.addEventListener('mouseleave',()=>{const b=$('#nextbtn');if(b)b.classList.remove('show');const c=$('#prevbtn');if(c)c.classList.remove('show')});
 $('#prevbtn').onclick=()=>{const pv=prevPage();if(!pv)return;fadeTo(()=>{S.page=pv.id;query='';$('#q').value='';save();render()})};
 $('#nextbtn').onclick=()=>{const nx=nextPage();if(!nx)return;fadeTo(()=>{S.page=nx.id;query='';$('#q').value='';save();render()})};
