@@ -7,10 +7,23 @@
 
 ## 繁體中文
 
-給繁體中文玩家使用的 Warframe 交易行情分析工具。程式會定期抓取 [warframe.market](https://warframe.market) 上所有可交易商品的買賣掛單，存成快照，再整理成一個可以直接在瀏覽器查看的網站，幫你判斷「這週什麼最值得刷、什麼最好賣」。
+每 12 小時自動抓取 [warframe.market](https://warframe.market) 所有可交易商品的買賣掛單，整理成可以直接在瀏覽器查看的網站，幫你判斷「這週什麼最值得刷、什麼最好賣」。
 
-**線上網站：https://spines2517.github.io/Warframe-Market-Searcher/**
-（每 12 小時自動更新一次：台灣時間早上 8 點、晚上 8 點）
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+
+### 👉 [打開線上網站](https://spines2517.github.io/Warframe-Market-Searcher/)
+
+![封面](docs/img/cover-tc.png)
+![集團聲望頁面](docs/img/page-tc.png)
+
+**特色**
+
+- 每 12 小時自動更新（台灣時間早上 8 點、晚上 8 點），不用下載或安裝。
+- 買單、賣單、價差一次看，並提供 0 等／滿等兩種價格。
+- 針對刷取玩法的換算：每白金聲望、豆卡（endo）換算、儲藏箱期望值、兌換每小時收益。
+- 繁體／簡體／英文切換，商品可用任一語言搜尋。
+- 可自訂頁面與小頁面順序、挑選「本週重點」，另有影片模式，適合錄影。
+- 資料只來自 warframe.market 公開 API，抓取頻率遠低於官方上限。
 
 > 作者：Howard Lin ／ 小刺 Spines
 
@@ -40,6 +53,8 @@
 
 #### 基本操作
 
+<details><summary>基本操作表（點開）</summary>
+
 | 功能 | 怎麼用 |
 |---|---|
 | **換頁** | 滑鼠移到畫面**最左邊**，選單會浮出來，點頁名切換。平時選單是隱形的。 |
@@ -54,6 +69,9 @@
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。 |
 | **隱藏項目面板** | 滑鼠移到畫面**最右邊**，面板滑出，列出所有隱藏的項目，可逐筆還原，下方有封面背光調整、滑鼠圖示選擇與備份匯出／匯入。 |
 | **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
+
+</details>
+
 
 #### 頁面順序、小頁面與模式
 
@@ -102,6 +120,20 @@
 
 ---
 
+### 常見問題
+
+**價格為什麼和遊戲內不一樣？**
+網站顯示的是每 12 小時抓一次的**掛單快照**，週價是上週的中位數，不是即時成交價。實際交易請以遊戲內與 warframe.market 為準。
+
+**某個商品為什麼沒有入手方式或名稱怪怪的？**
+入手方式與多語言名稱是人工維護的對照表（`manual/`），新商品可能還沒補上。歡迎用 Issue 範本回報，或直接在 GitHub 上編輯對照表送出修改。
+
+**為什麼有些商品沒有價格？**
+沒有買單或賣單、或剛上架資料太少的商品，會顯示空白或 0。可以用「最少買單／最少賣單」把這類商品濾掉。
+
+**設定會跟著我走嗎？**
+頁面順序、隱藏項目、勾選清單、語言和滑鼠圖示都存在你自己的瀏覽器，換電腦或清除資料就會回到預設。可以用右側面板的備份匯出／匯入搬移。
+
 ### 專案如何運作
 
 ```
@@ -134,6 +166,15 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 發現價格或分類有誤、想要新功能，歡迎到本倉庫的 **Issues** 回報（有現成的範本可以選）。安全性問題請見 [SECURITY.md](SECURITY.md)，請私下回報。
 
+### 如何貢獻
+
+- **回報錯誤**：到 **Issues** 選範本（商品資料有誤、程式錯誤、功能建議）。
+- **補對照表**：`manual/` 裡的 CSV 可以直接在 GitHub 網頁編輯，改完送出 Pull Request。商品與入手方式名稱請依 `manual/lang_table.csv`、`manual/src_names.csv`，不要自行翻譯。
+
+### 致謝
+
+資料來自 [warframe.market](https://warframe.market) 的公開 API。Warframe 為 Digital Extremes Ltd. 的商標，本專案與其無隸屬關係。
+
 ### 授權
 
 [MIT License](LICENSE) © 2026 小刺 Spines（Howard Lin）
@@ -142,10 +183,23 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ## English
 
-A Warframe trading-price analysis tool, built for Traditional Chinese players (the site also switches to Simplified Chinese and English). It regularly fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market), stores them as snapshots, and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
+Every 12 hours it fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market) and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
 
-**Live site: https://spines2517.github.io/Warframe-Market-Searcher/**
-(Updated automatically every 12 hours: 8 AM and 8 PM Taiwan time)
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+
+### 👉 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
+
+![Cover](docs/img/cover-en.png)
+![Syndicate Standing page](docs/img/page-en.png)
+
+**Features**
+
+- Auto-updated every 12 hours (8 AM and 8 PM Taiwan time); nothing to download or install.
+- Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices.
+- Calculations built for farming: standing per plat, mod / endo conversion, storage container expected value, exchange profit per hour.
+- Traditional / Simplified Chinese and English, and items can be searched in any of them.
+- Reorderable pages and sub-pages, a pickable "This Week" list, and a video mode for recording.
+- Data comes only from warframe.market's public API, fetched well below the official rate limit.
 
 > Author: Howard Lin / 小刺 Spines
 
@@ -175,6 +229,8 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 
 #### Basic controls
 
+<details><summary>Controls table (click to open)</summary>
+
 | Feature | How to use |
 |---|---|
 | **Change page** | Move the mouse to the **far left** of the screen and the menu slides out; click a page name. The menu is invisible otherwise. |
@@ -189,6 +245,9 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
 | **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the cover glow sliders, the mouse-cursor picker, and backup export / import. |
 | **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
+
+</details>
+
 
 #### Page order, sub-pages and modes
 
@@ -236,6 +295,20 @@ On This Week, Nightwave or Void Trader, click "Paste List" and paste item names:
 
 ---
 
+### FAQ
+
+**Why do prices differ from the game?**
+The site shows an **order snapshot** fetched every 12 hours; weekly prices are last week's median, not live trade prices. For actual trading, check the game and warframe.market.
+
+**Why does an item have no source, or an odd name?**
+Sources and multilingual names live in hand-maintained tables (`manual/`), and new items may not be filled in yet. Please report it with an Issue template, or edit the table on GitHub and submit the change.
+
+**Why do some items have no price?**
+Items with no buy or sell orders, or too little data after just being listed, show blank or 0. Use "min buy / min sell orders" to filter them out.
+
+**Do my settings follow me?**
+Page order, hidden items, ticked lists, language and cursor are stored in your own browser, so they reset on another computer or after clearing data. Use backup export / import in the right panel to move them.
+
 ### How the project works
 
 ```
@@ -268,6 +341,15 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 If you find a wrong price or category, or want a new feature, please report it in this repository's **Issues** (ready-made templates are available). For security problems see [SECURITY.md](SECURITY.md) and report privately.
 
+### Contributing
+
+- **Report a problem**: open an **Issue** and pick a template (wrong item data, bug, feature request).
+- **Fix the tables**: the CSVs in `manual/` can be edited right on GitHub; submit a Pull Request. Item and source names must follow `manual/lang_table.csv` and `manual/src_names.csv`; please don't translate them yourself.
+
+### Acknowledgements
+
+Data comes from the public API of [warframe.market](https://warframe.market). Warframe is a trademark of Digital Extremes Ltd.; this project is not affiliated with it.
+
 ### License
 
 [MIT License](LICENSE) © 2026 小刺 Spines (Howard Lin)
@@ -276,10 +358,23 @@ If you find a wrong price or category, or want a new feature, please report it i
 
 ## 简体中文
 
-给中文玩家使用的 Warframe 交易行情分析工具。程序会定期抓取 [warframe.market](https://warframe.market) 上所有可交易商品的买卖挂单，存成快照，再整理成一个可以直接在浏览器查看的网站，帮你判断「这周什么最值得刷、什么最好卖」。
+每 12 小时自动抓取 [warframe.market](https://warframe.market) 所有可交易商品的买卖挂单，整理成可以直接在浏览器查看的网站，帮你判断「这周什么最值得刷、什么最好卖」。
 
-**线上网站：https://spines2517.github.io/Warframe-Market-Searcher/**
-（每 12 小时自动更新一次：台湾时间早上 8 点、晚上 8 点）
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+
+### 👉 [打开线上网站](https://spines2517.github.io/Warframe-Market-Searcher/)
+
+![封面](docs/img/cover-sc.png)
+![集团声望页面](docs/img/page-sc.png)
+
+**特色**
+
+- 每 12 小时自动更新（台湾时间早上 8 点、晚上 8 点），不用下载或安装。
+- 买单、卖单、价差一次看，并提供 0 等／满等两种价格。
+- 针对刷取玩法的换算：每白金声望、豆卡（endo）换算、储藏箱期望值、兑换每小时收益。
+- 繁体／简体／英文切换，商品可用任一语言搜寻。
+- 可自订页面与小页面顺序、挑选「本周重点」，另有影片模式，适合录影。
+- 资料只来自 warframe.market 公开 API，抓取频率远低于官方上限。
 
 > 作者：Howard Lin ／ 小刺 Spines
 
@@ -309,6 +404,8 @@ If you find a wrong price or category, or want a new feature, please report it i
 
 #### 基本操作
 
+<details><summary>基本操作表（点开）</summary>
+
 | 功能 | 怎么用 |
 |---|---|
 | **换页** | 滑鼠移到画面**最左边**，选单会浮出来，点页名切换。平时选单是隐形的。 |
@@ -323,6 +420,9 @@ If you find a wrong price or category, or want a new feature, please report it i
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。 |
 | **隐藏项目面板** | 滑鼠移到画面**最右边**，面板滑出，列出所有隐藏的项目，可逐笔还原，下方有封面背光调整、滑鼠图示选择与备份汇出／汇入。 |
 | **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
+
+</details>
+
 
 #### 页面顺序、小页面与模式
 
@@ -371,6 +471,20 @@ If you find a wrong price or category, or want a new feature, please report it i
 
 ---
 
+### 常见问题
+
+**价格为什么和游戏内不一样？**
+网站显示的是每 12 小时抓一次的**挂单快照**，周价是上周的中位数，不是即时成交价。实际交易请以游戏内与 warframe.market 为准。
+
+**某个商品为什么没有入手方式或名称怪怪的？**
+入手方式与多语言名称是人工维护的对照表（`manual/`），新商品可能还没补上。欢迎用 Issue 范本回报，或直接在 GitHub 上编辑对照表送出修改。
+
+**为什么有些商品没有价格？**
+没有买单或卖单、或刚上架资料太少的商品，会显示空白或 0。可以用「最少买单／最少卖单」把这类商品滤掉。
+
+**设定会跟著我走吗？**
+页面顺序、隐藏项目、勾选清单、语言和滑鼠图示都存在你自己的浏览器，换电脑或清除资料就会回到预设。可以用右侧面板的备份汇出／汇入搬移。
+
 ### 专案如何运作
 
 ```
@@ -402,6 +516,15 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 ### 回馈与联络
 
 发现价格或分类有误、想要新功能，欢迎到本仓库的 **Issues** 回报（有现成的范本可以选）。安全性问题请见 [SECURITY.md](SECURITY.md)，请私下回报。
+
+### 如何贡献
+
+- **回报错误**：到 **Issues** 选范本（商品资料有误、程式错误、功能建议）。
+- **补对照表**：`manual/` 里的 CSV 可以直接在 GitHub 网页编辑，改完送出 Pull Request。商品与入手方式名称请依 `manual/lang_table.csv`、`manual/src_names.csv`，不要自行翻译。
+
+### 致谢
+
+资料来自 [warframe.market](https://warframe.market) 的公开 API。Warframe 为 Digital Extremes Ltd. 的商标，本专案与其无隶属关系。
 
 ### 授权
 
