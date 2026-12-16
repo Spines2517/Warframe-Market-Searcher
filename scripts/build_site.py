@@ -41,7 +41,8 @@ arc = P.page_arcane_like(cx, 'augment', 'arc', '賦能組合包', ev_bug=EV_BUG)
 box = P.page_arcane_like(cx, 'vault', 'box', '儲藏箱', ev_bug=EV_BUG, exchange=False)
 pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
 hl = P.page_highlight(cx, latest['rows'])
-pages = [hl, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, exch, arc, nw, baro]
+newp = P.page_newitems(cx, latest['rows'])
+pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, exch, arc, nw, baro]
 
 # ---- 語言 (繁/簡/英) ----
 def load_csv(p): return list(csv.reader(open(p, encoding='utf-8-sig')))

@@ -234,6 +234,28 @@ def page_highlight(cx, snap_rows):
     return {'id': 'hl', 'name': '本週重點', 'pick': {'keep': True, 'order': True, 'list': '本週清單', 'clear': '清空本週'},
             'blocks': [{'id': 'main', 'title': '本週重點', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
+# ---------------- 新商品（資料最久不超過 N 天） ----------------
+def page_newitems(cx, snap_rows, days=7):
+    """第一筆資料距今不超過 days 天的商品 (含舊歷史資料；剛上架/剛出現掛單的新商品)。"""
+    st = cx.S; today = cx.today
+    first = {}
+    for n in st.names():
+        a, b = st.val['sell0'][n], st.val['buy0'][n]
+        for i in range(len(st.dates)):
+            if (i < len(a) and a[i] is not None) or (i < len(b) and b[i] is not None):
+                first[n] = st.dates[i]; break
+    live = {cx.n((r[1] or '').strip()) for r in snap_rows}
+    new = sorted((n for n, d in first.items() if (today - d).days <= days and n in live), key=lambda n: (-first[n].toordinal(), n))
+    rows = []
+    for n in new:
+        it = item_row(cx, '新商品', n)
+        rows.append(['新商品', n, first[n].strftime('%m-%d')] + it[2:8] + it[10:16])
+    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '首次出現', 'g': None, 'grp': None}]
+    for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
+        for l in BASE[:6]:
+            cols.append({'l': l, 'g': gk, 'grp': grp})
+    return {'id': 'new', 'name': '新商品', 'blocks': [{'id': 'main', 'title': '新商品（資料最久不超過一週）', 'cols': cols, 'rows': rows, 'groupCol': None}]}
+
 def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
     """exchange=False：沒有「需兌換數」(例如儲藏箱，只有抽取機率與期望值)，不放需兌換數、價格/兌換數、排行。"""
     rows, raw_p = [], []
