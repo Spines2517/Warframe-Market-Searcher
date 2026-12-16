@@ -11,10 +11,15 @@ concurrency:                # 避免兩次執行同時提交快照而互相衝�
 
 permissions:
   contents: write           # 允許把快照提交回倉庫
+  pages: write              # 發布到 GitHub Pages
+  id-token: write
 
 jobs:
   run-script:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -55,6 +60,21 @@ jobs:
             site/待處理清單.txt
           retention-days: 14
 
+      - name: Prepare Pages files
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p _pages
+          cp site/index.html site/data.js _pages/
+          cp site/history.js _pages/ 2>/dev/null || true
+
+      - name: Upload Pages artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pages
+
       - name: Commit snapshots
         if: always()            # 即使上一步在寫試算表時失敗，只要快照已存好也會提交
         run: |
@@ -64,3 +84,9 @@ jobs:
           git diff --cached --quiet || git commit -m "snapshot $(date -u +%F_%H%M)"
           git pull --rebase
           git push
+
+      - name: Deploy to GitHub Pages     # 沒在倉庫設定開啟 Pages 時這步會失敗，但不影響上面的快照提交
+        id: deploy
+        if: always()
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
