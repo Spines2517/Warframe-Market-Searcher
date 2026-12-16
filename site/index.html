@@ -158,6 +158,9 @@ tr:hover td{background:rgba(82,214,234,.09)}
 #intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #intro .ib{display:flex;flex-direction:column;align-items:center;gap:34px;transform-origin:center center}
 #intro .t1{font-size:34px;letter-spacing:.5em;color:var(--cyan);text-shadow:0 0 12px rgba(82,214,234,calc(.5*var(--gt,.75))),0 0 32px rgba(82,214,234,calc(.28*var(--gt,.75))),0 0 64px rgba(82,214,234,calc(.12*var(--gt,.75)))}
+#intro .t2 svg{display:inline-block;overflow:visible;filter:drop-shadow(0 0 calc(10px*var(--gt,.75)) rgba(82,214,234,calc(.45*var(--gt,.75)))) drop-shadow(0 0 calc(26px*var(--gt,.75)) rgba(227,234,240,calc(.18*var(--gt,.75))))}
+#intro .t2 .pw1{width:1.04em;height:1.04em;vertical-align:-.1em}
+#intro .t2 .pi1{width:.3em;height:.8em;vertical-align:-.08em;margin:0 .03em}
 #intro .t2{font-size:96px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-shadow:0 0 16px rgba(212,180,106,calc(.42*var(--gt,.75))),0 0 42px rgba(212,180,106,calc(.26*var(--gt,.75))),0 0 90px rgba(82,214,234,calc(.14*var(--gt,.75)))}
 #intro .rng{font-size:72px;color:#f2ead2;text-shadow:0 0 16px rgba(242,234,210,calc(.26*var(--gd,.75))),0 0 40px rgba(212,180,106,calc(.10*var(--gd,.75)));letter-spacing:.08em;font-variant-numeric:tabular-nums;padding:18px 70px;min-width:900px;text-align:center}
 #intro .disc{margin-top:-6px;width:1180px;text-align:center;font-size:13px;line-height:1.7;color:#6c8396;letter-spacing:.03em}
@@ -586,7 +589,7 @@ const authorText=()=>(S.lang==='e'?'Author':conv('作者',S.lang))+'：Howard Li
 function fitIntro(){const ib=document.querySelector('#intro .ib'),it=document.getElementById('intro');if(!ib||!it)return;ib.style.transform='';const k=Math.min(1,(it.clientHeight-24)/ib.offsetHeight,(it.clientWidth-24)/ib.offsetWidth);if(k<1)ib.style.transform='scale('+k+')'}
 function renderIntro(){
   const s=startDate(),e=new Date(s);e.setDate(e.getDate()+6);
-  content.innerHTML=`<div id="intro"><div class="ib"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:200px;width:auto;margin-bottom:-6px;filter:drop-shadow(0 0 14px rgba(82,214,234,calc(.55*var(--gl,.75)))) drop-shadow(0 0 40px rgba(82,214,234,calc(.3*var(--gl,.75)))) drop-shadow(0 0 70px rgba(212,180,106,calc(.14*var(--gl,.75))))"><div class="t1">WARFRAME MARKET</div><div class="t2">${conv('每週白金行情',S.lang)}</div><div class="line"></div>
+  content.innerHTML=`<div id="intro"><div class="ib"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%2352d6ea%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%2352d6ea%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2240%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2256%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2240%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:200px;width:auto;margin-bottom:-6px;filter:drop-shadow(0 0 14px rgba(82,214,234,calc(.55*var(--gl,.75)))) drop-shadow(0 0 40px rgba(82,214,234,calc(.3*var(--gl,.75)))) drop-shadow(0 0 70px rgba(212,180,106,calc(.14*var(--gl,.75))))"><div class="t1">WARFRAME MARKET</div><div class="t2">${platFx(conv('每週白金行情',S.lang))}</div><div class="line"></div>
   <div class="rng bev">${ymd(s)} ~ ${ymd(e)}</div>
     <div class="ed"><span>${conv('起始日(週一)',S.lang)}</span><input type="date" id="sd" value="${s.getFullYear()}-${pad(s.getMonth()+1)}-${pad(s.getDate())}"><button id="sdr">${conv('改回本週',S.lang)}</button></div><div class="disc">${esc(discText())}<br><b>${esc(authorText())}</b></div></div></div>`;
   $('#sd').onchange=ev=>{if(ev.target.value){S.start=ev.target.value;save();renderIntro()}};
@@ -804,6 +807,10 @@ function spark(v,up){
   const pts=v.map((z,i)=>z==null?null:`${(i/(n-1)*(w-4)+2).toFixed(1)},${(mx===mn?hh/2:hh-3-(z-mn)/(mx-mn)*(hh-6)).toFixed(1)}`).filter(Boolean).join(' ');
   return `<svg class="spark" width="${w}" height="${hh}"><polyline fill="none" stroke="${up?'#ff6b6b':'#4fd18b'}" stroke-width="2" points="${pts}"/></svg>`;
 }
+/* 標題「白金」配色：白字外圍銀白＋中間一橫藍；英文 Platinum 的 i：點藍、豎銀白 */
+const PSV='#e3eaf0',PBL='#52d6ea';
+const platFx=s=>s.replace(/白/g,'<svg class="pw1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"><path d="M56 2 L46 18" stroke="'+PSV+'"/><path d="M11 22.5H89V94H11Z" stroke="'+PSV+'"/><path d="M15 58.5H85" stroke="'+PBL+'" class="pb"/></g></svg>')
+  .replace(/Platinum/g,'Plat<svg class="pi1" viewBox="0 0 30 80" xmlns="http://www.w3.org/2000/svg"><rect x="8.5" y="22" width="13" height="50" fill="'+PSV+'"/><circle cx="15" cy="8.2" r="7.8" fill="'+PBL+'" class="pb"/></svg>num');
 const zh=k=>conv(k,S.lang);
 const f1=v=>v==null?'—':fmt(v,{dec:Math.abs(v)>=1000?0:1});
 const sg=(v,d)=>(v>0?'+':'')+fmt(v,{dec:d});
