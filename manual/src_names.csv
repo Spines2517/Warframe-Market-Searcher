@@ -60,7 +60,7 @@ Teasonai-保育活動,Teasonai-保育活动,Teasonai-Conservation
 Ordis兌換,Ordis兑换,Ordis Exchange
 反應爐破壞儲藏箱,反应炉破坏储藏箱,Reactor Sabotage Resource Caches
 Teshin兌換,Teshin兑换,Teshin Exchange
-札里曼儲藏箱,札里曼储藏箱,Zariman Resource Caches
+札里曼儲藏箱,扎里曼储藏箱,Zariman Resource Caches
 渡域捕魚,渡域捕鱼,Duviri Fishing
 共生使掉落,共生使掉落,Symbilyst Drop
 虛空破壞儲藏箱,虚空破坏储藏箱,Void Sabotage Resource Caches
@@ -195,7 +195,7 @@ C系玄骸,C系玄骸,Sisters of Parvos
 小小黑掉落,小小黑掉落,Acolytes Drop
 九重天生存,九重天生存,Railjack Survival
 納爾邁賞金,纳尔迈赏金,Narmer Bounties
-札里曼敵人掉落,札里曼敌人掉落,Zariman Enemies Drop
+札里曼敵人掉落,扎里曼敌人掉落,Zariman Enemies Drop
 虛空洪潮 C輪,虚空洪潮 C轮,Void Flood
 虛空連崩 C輪,虚空覆涌 C轮,Void Cascade
 虛空決戰 C輪,虚空决战 C轮,Void Armageddon
@@ -215,7 +215,7 @@ C系玄骸,C系玄骸,Sisters of Parvos
 清剿隊敵人掉落,清剿队敌人掉落,Scaldra Enemies Drop
 I系玄骸掉落,I系玄骸掉落,Technocyte Coda Drop
 時光科研,时光科研,Temporal Archimedea
-佩麗塔叛亂,佩丽塔叛乱,Perita Rebellion
+佩麗塔叛亂,佩里塔叛乱,Perita Rebellion
 Prime重生,Prime重生,Prime Resurgence
 赤毒警報,赤毒警报,Kuva Siphon
 行動代號：獸之腹,行动代号：兽之腹,Operation: Belly of the Beast
@@ -235,7 +235,7 @@ Prime重生,Prime重生,Prime Resurgence
 防禦2階 C輪,防御2阶 C轮,Defense Tier 2 Round C
 納貝流士之夜,纳贝流士之夜,Naberus
 九重天G系任務獎勵,九重天G系任务奖励,Railjack Grineer Mission Reward
-札里曼任務,札里曼任务,Zariman mission
+札里曼任務,扎里曼任务,Zariman mission
 深度科研,深度科研,Deep Archimedea
 1999賞金,1999赏金,1999 Bounties
 舞台防禦,舞台防御,Stage Defense
@@ -323,8 +323,8 @@ Maroo,Maroo,Maroo
 Ostron,Ostron,Ostron
 Stalker,Stalker,Stalker
 Zenuka,Zenuka,Zenuka
-佩麗塔叛亂 A輪,佩丽塔叛乱 A轮,Perita Rebellion Round A
-佩麗塔叛亂 C輪,佩丽塔叛乱 C轮,Perita Rebellion Round C
+佩麗塔叛亂 A輪,佩里塔叛乱 A轮,Perita Rebellion Round A
+佩麗塔叛亂 C輪,佩里塔叛乱 C轮,Perita Rebellion Round C
 冥王星前哨戰 A輪｜冥王星/Peregrine Axis,冥王星前哨战 A轮｜冥王星/Peregrine Axis,Pluto Skirmish Round A｜Pluto/Peregrine Axis
 冥王星前哨戰 C輪｜冥王星/Fenton's Field,冥王星前哨战 C轮｜冥王星/Fenton's Field,Pluto Skirmish Round C｜Pluto/Fenton's Field
 冥王星前哨戰 C輪｜冥王星/Khufu Envoy,冥王星前哨战 C轮｜冥王星/Khufu Envoy,Pluto Skirmish Round C｜Pluto/Khufu Envoy
@@ -336,17 +336,17 @@ Zenuka,Zenuka,Zenuka
 天王星破壞儲藏箱 B輪,天王星破坏储藏箱 B轮,Uranus Sabotage Resource Caches Round B
 天王星破壞儲藏箱 C輪,天王星破坏储藏箱 C轮,Uranus Sabotage Resource Caches Round C
 奧秘隔離庫賞金,奥秘隔离库赏金,Arcana Isolation Vault Bounties
-挖掘 B輪｜地球/Everest等5節點,挖掘 B轮｜地球/Everest等5节点,Excavation Round B｜Earth/Everest etc. (5 nodes)
-挖掘 B輪｜木衛二/Cholistan等4節點,挖掘 B轮｜木卫二/Cholistan等4节点,Excavation Round B｜Europa/Cholistan etc. (4 nodes)
-挖掘 C輪｜地球/Everest等5節點,挖掘 C轮｜地球/Everest等5节点,Excavation Round C｜Earth/Everest etc. (5 nodes)
-挖掘 C輪｜木衛二/Cholistan等4節點,挖掘 C轮｜木卫二/Cholistan等4节点,Excavation Round C｜Europa/Cholistan etc. (4 nodes)
-攔截 A輪｜木衛二/Ose等4節點,拦截 A轮｜木卫二/Ose等4节点,Interception Round A｜Europa/Ose etc. (4 nodes)
-攔截 A輪｜穀神星/Cinxia等5節點,拦截 A轮｜谷神星/Cinxia等5节点,Interception Round A｜Ceres/Cinxia etc. (5 nodes)
-攔截 A輪｜鬩神星/Xini等5節點,拦截 A轮｜阋神星/Xini等5节点,Interception Round A｜Eris/Xini etc. (5 nodes)
-攔截 B輪｜木衛二/Ose等4節點,拦截 B轮｜木卫二/Ose等4节点,Interception Round B｜Europa/Ose etc. (4 nodes)
-攔截 B輪｜穀神星/Cinxia等5節點,拦截 B轮｜谷神星/Cinxia等5节点,Interception Round B｜Ceres/Cinxia etc. (5 nodes)
-攔截 C輪｜穀神星/Cinxia等5節點,拦截 C轮｜谷神星/Cinxia等5节点,Interception Round C｜Ceres/Cinxia etc. (5 nodes)
-普通墮落淵獄,普通堕落渊狱,Normal Descendia
+挖掘 B輪｜地球/Everest等5節點,挖掘 B轮｜地球/Everest等5节点,"Excavation Round B｜Venus/Kiliken, Earth/Everest, Earth/Tikal, Mars/Augustus, Event: Phobos/Wendell"
+挖掘 B輪｜木衛二/Cholistan等4節點,挖掘 B轮｜木卫二/Cholistan等4节点,"Excavation Round B｜Neptune/Despina, Pluto/Hieracon, Event: Europa/Cryotic Front, Europa/Cholistan"
+挖掘 C輪｜地球/Everest等5節點,挖掘 C轮｜地球/Everest等5节点,"Excavation Round C｜Venus/Kiliken, Earth/Everest, Earth/Tikal, Mars/Augustus, Event: Phobos/Wendell"
+挖掘 C輪｜木衛二/Cholistan等4節點,挖掘 C轮｜木卫二/Cholistan等4节点,"Excavation Round C｜Neptune/Despina, Pluto/Hieracon, Event: Europa/Cryotic Front, Europa/Cholistan"
+攔截 A輪｜木衛二/Ose等4節點,拦截 A轮｜木卫二/Ose等4节点,"Interception Round A｜Jupiter/Callisto, Saturn/Rhea, Uranus/Umbriel, Europa/Ose"
+攔截 A輪｜穀神星/Cinxia等5節點,拦截 A轮｜谷神星/Cinxia等5节点,"Interception Round A｜Mercury/Odin, Venus/Cytherean, Earth/Gaia, Mars/Alator, Ceres/Cinxia"
+攔截 A輪｜鬩神星/Xini等5節點,拦截 A轮｜阋神星/Xini等5节点,"Interception Round A｜Pluto/Cerberus, Event: Eris Mortem/Sporid, Event: Eris Mortem/Phalan, Eris Mortem/Xini, Sedna/Berehynia"
+攔截 B輪｜木衛二/Ose等4節點,拦截 B轮｜木卫二/Ose等4节点,"Interception Round B｜Jupiter/Callisto, Saturn/Rhea, Uranus/Umbriel, Europa/Ose"
+攔截 B輪｜穀神星/Cinxia等5節點,拦截 B轮｜谷神星/Cinxia等5节点,"Interception Round B｜Mercury/Odin, Venus/Cytherean, Earth/Gaia, Mars/Alator, Ceres/Cinxia"
+攔截 C輪｜穀神星/Cinxia等5節點,拦截 C轮｜谷神星/Cinxia等5节点,"Interception Round C｜Mercury/Odin, Venus/Cytherean, Earth/Gaia, Mars/Alator, Ceres/Cinxia"
+普通墮落淵獄,普通沉沦之地,Normal Descendia
 普通聖殿突襲 A輪,普通圣殿突袭 A轮,Normal Sanctuary Onslaught Round A
 普通聖殿突襲 B輪,普通圣殿突袭 B轮,Normal Sanctuary Onslaught Round B
 月球中斷 C輪,月球中断 C轮,Lua Disruption Round C
@@ -357,20 +357,20 @@ Zenuka,Zenuka,Zenuka
 木星中斷 B輪,木星中断 B轮,Jupiter Disruption Round B
 木星中斷 C輪,木星中断 C轮,Jupiter Disruption Round C
 木星破壞,木星破坏,Jupiter Sabotage
-木衛二挖掘 B輪｜木衛二/Valefor等2節點,木卫二挖掘 B轮｜木卫二/Valefor等2节点,Europa Excavation Round B｜Europa/Valefor etc. (2 nodes)
-木衛二挖掘 C輪｜木衛二/Valefor等2節點,木卫二挖掘 C轮｜木卫二/Valefor等2节点,Europa Excavation Round C｜Europa/Valefor etc. (2 nodes)
-札里曼殲滅,札里曼歼灭,Zariman Exterminate
-札里曼移動防禦,札里曼移动防御,Zariman Mobile Defense
-札里曼虛空決戰 A輪,札里曼虚空决战 A轮,Zariman Void Armageddon Round A
-札里曼虛空決戰 B輪,札里曼虚空决战 B轮,Zariman Void Armageddon Round B
-札里曼虛空決戰 C輪,札里曼虚空决战 C轮,Zariman Void Armageddon Round C
-札里曼虛空洪潮 A輪,札里曼虚空洪潮 A轮,Zariman Void Flood Round A
-札里曼虛空洪潮 B輪,札里曼虚空洪潮 B轮,Zariman Void Flood Round B
-札里曼虛空洪潮 C輪,札里曼虚空洪潮 C轮,Zariman Void Flood Round C
-札里曼虛空連崩 A輪,札里曼虚空覆涌 A轮,Zariman Void Cascade Round A
-札里曼虛空連崩 B輪,札里曼虚空覆涌 B轮,Zariman Void Cascade Round B
-札里曼虛空連崩 C輪,札里曼虚空覆涌 C轮,Zariman Void Cascade Round C
-札里曼賞金,札里曼赏金,Zariman Bounties
+木衛二挖掘 B輪｜木衛二/Valefor等2節點,木卫二挖掘 B轮｜木卫二/Valefor等2节点,"Europa Excavation Round B｜Event: Europa/Lillith, Europa/Valefor"
+木衛二挖掘 C輪｜木衛二/Valefor等2節點,木卫二挖掘 C轮｜木卫二/Valefor等2节点,"Europa Excavation Round C｜Event: Europa/Lillith, Europa/Valefor"
+札里曼殲滅,扎里曼歼灭,Zariman Exterminate
+札里曼移動防禦,扎里曼移动防御,Zariman Mobile Defense
+札里曼虛空決戰 A輪,扎里曼虚空决战 A轮,Zariman Void Armageddon Round A
+札里曼虛空決戰 B輪,扎里曼虚空决战 B轮,Zariman Void Armageddon Round B
+札里曼虛空決戰 C輪,扎里曼虚空决战 C轮,Zariman Void Armageddon Round C
+札里曼虛空洪潮 A輪,扎里曼虚空洪潮 A轮,Zariman Void Flood Round A
+札里曼虛空洪潮 B輪,扎里曼虚空洪潮 B轮,Zariman Void Flood Round B
+札里曼虛空洪潮 C輪,扎里曼虚空洪潮 C轮,Zariman Void Flood Round C
+札里曼虛空連崩 A輪,扎里曼虚空覆涌 A轮,Zariman Void Cascade Round A
+札里曼虛空連崩 B輪,扎里曼虚空覆涌 B轮,Zariman Void Cascade Round B
+札里曼虛空連崩 C輪,扎里曼虚空覆涌 C轮,Zariman Void Cascade Round C
+札里曼賞金,扎里曼赏金,Zariman Bounties
 殲奪 B輪,歼夺 B轮,Annihilation Round B
 海王星前哨戰 A輪｜海王星/Brom Cluster,海王星前哨战 A轮｜海王星/Brom Cluster,Neptune Skirmish Round A｜Neptune/Brom Cluster
 海王星前哨戰 C輪｜海王星/Enkidu Ice Drifts,海王星前哨战 C轮｜海王星/Enkidu Ice Drifts,Neptune Skirmish Round C｜Neptune/Enkidu Ice Drifts
@@ -397,18 +397,18 @@ Zenuka,Zenuka,Zenuka
 火衛二轉換 C輪,火卫二转换 C轮,Deimos Alchemy Round C
 火衛二鏡像防禦 B輪,火卫二镜像防御 B轮,Deimos Mirror Defense Round B
 火衛二鏡像防禦 C輪,火卫二镜像防御 C轮,Deimos Mirror Defense Round C
-生存 B輪｜Event: 火星/Arcadia等5節點,生存 B轮｜Event: 火星/Arcadia等5节点,Survival Round B｜Event: Mars/Arcadia etc. (5 nodes)
-生存 B輪｜木星/Cameria等4節點,生存 B轮｜木星/Cameria等4节点,Survival Round B｜Jupiter/Cameria etc. (4 nodes)
-生存 B輪｜海王星/Kelashin等3節點,生存 B轮｜海王星/Kelashin等3节点,Survival Round B｜Neptune/Kelashin etc. (3 nodes)
-生存 B輪｜穀神星/Draco等4節點,生存 B轮｜谷神星/Draco等4节点,Survival Round B｜Ceres/Draco etc. (4 nodes)
-生存 B輪｜穀神星/Gabii等2節點,生存 B轮｜谷神星/Gabii等2节点,Survival Round B｜Ceres/Gabii etc. (2 nodes)
-生存 B輪｜鬩神星/Nimus等9節點,生存 B轮｜阋神星/Nimus等9节点,Survival Round B｜Eris/Nimus etc. (9 nodes)
-生存 C輪｜Event: 火星/Arcadia等5節點,生存 C轮｜Event: 火星/Arcadia等5节点,Survival Round C｜Event: Mars/Arcadia etc. (5 nodes)
-生存 C輪｜木星/Cameria等4節點,生存 C轮｜木星/Cameria等4节点,Survival Round C｜Jupiter/Cameria etc. (4 nodes)
-生存 C輪｜海王星/Kelashin等3節點,生存 C轮｜海王星/Kelashin等3节点,Survival Round C｜Neptune/Kelashin etc. (3 nodes)
-生存 C輪｜穀神星/Draco等4節點,生存 C轮｜谷神星/Draco等4节点,Survival Round C｜Ceres/Draco etc. (4 nodes)
-生存 C輪｜穀神星/Gabii等2節點,生存 C轮｜谷神星/Gabii等2节点,Survival Round C｜Ceres/Gabii etc. (2 nodes)
-生存 C輪｜鬩神星/Nimus等9節點,生存 C轮｜阋神星/Nimus等9节点,Survival Round C｜Eris/Nimus etc. (9 nodes)
+生存 B輪｜Event: 火星/Arcadia等5節點,生存 B轮｜Event: 火星/Arcadia等5节点,"Survival Round B｜Mercury/Apollodorus, Venus/V Prime, Event: Mars/Arcadia, Phobos/Stickney, Event: Phobos/Flimnap"
+生存 B輪｜木星/Cameria等4節點,生存 B轮｜木星/Cameria等4节点,"Survival Round B｜Mars/Wahiba, Jupiter/Cameria, Saturn/Piscinas, Phobos/Zeugma"
+生存 B輪｜海王星/Kelashin等3節點,生存 B轮｜海王星/Kelashin等3节点,"Survival Round B｜Uranus/Assur, Neptune/Kelashin, Sedna/Amarna"
+生存 B輪｜穀神星/Draco等4節點,生存 B轮｜谷神星/Draco等4节点,"Survival Round B｜Jupiter/Elara, Saturn/Titan, Ceres/Draco, Event: Europa/Zagan"
+生存 B輪｜穀神星/Gabii等2節點,生存 B轮｜谷神星/Gabii等2节点,"Survival Round B｜Venus/Malva, Ceres/Gabii"
+生存 B輪｜鬩神星/Nimus等9節點,生存 B轮｜阋神星/Nimus等9节点,"Survival Round B｜Uranus/Ophelia, Event: Uranus/Cupid, Pluto/Palus, Event: Eris Mortem/Hymeno, Eris Mortem/Nimus, Sedna/Selkie, Event: Sedna/Scylla, Event: Sedna/Yemaja, Lua/Tycho"
+生存 C輪｜Event: 火星/Arcadia等5節點,生存 C轮｜Event: 火星/Arcadia等5节点,"Survival Round C｜Mercury/Apollodorus, Venus/V Prime, Event: Mars/Arcadia, Phobos/Stickney, Event: Phobos/Flimnap"
+生存 C輪｜木星/Cameria等4節點,生存 C轮｜木星/Cameria等4节点,"Survival Round C｜Mars/Wahiba, Jupiter/Cameria, Saturn/Piscinas, Phobos/Zeugma"
+生存 C輪｜海王星/Kelashin等3節點,生存 C轮｜海王星/Kelashin等3节点,"Survival Round C｜Uranus/Assur, Neptune/Kelashin, Sedna/Amarna"
+生存 C輪｜穀神星/Draco等4節點,生存 C轮｜谷神星/Draco等4节点,"Survival Round C｜Jupiter/Elara, Saturn/Titan, Ceres/Draco, Event: Europa/Zagan"
+生存 C輪｜穀神星/Gabii等2節點,生存 C轮｜谷神星/Gabii等2节点,"Survival Round C｜Venus/Malva, Ceres/Gabii"
+生存 C輪｜鬩神星/Nimus等9節點,生存 C轮｜阋神星/Nimus等9节点,"Survival Round C｜Uranus/Ophelia, Event: Uranus/Cupid, Pluto/Palus, Event: Eris Mortem/Hymeno, Eris Mortem/Nimus, Sedna/Selkie, Event: Sedna/Scylla, Event: Sedna/Yemaja, Lua/Tycho"
 精英聖殿突襲 A輪,精英圣殿突袭 A轮,Elite Sanctuary Onslaught Round A
 精英聖殿突襲 B輪,精英圣殿突袭 B轮,Elite Sanctuary Onslaught Round B
 精英聖殿突襲 C輪,精英圣殿突袭 C轮,Elite Sanctuary Onslaught Round C
@@ -427,3 +427,5 @@ Zenuka,Zenuka,Zenuka
 面紗比鄰星前哨戰 C輪｜面紗比鄰星/Erato,面纱比邻星前哨战 C轮｜面纱比邻星/Erato,Veil Proxima Skirmish Round C｜Veil Proxima/Erato
 面紗比鄰星前哨戰 C輪｜面紗比鄰星/Lu-Yan,面纱比邻星前哨战 C轮｜面纱比邻星/Lu-Yan,Veil Proxima Skirmish Round C｜Veil Proxima/Lu-Yan
 鬩神星生存 C輪,阋神星生存 C轮,Eris Survival Round C
+威脅攔截,威胁壁垒,Threat Blocker
+極限保護,急速防护,Turbo Protect
