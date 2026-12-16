@@ -190,6 +190,10 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 #side .gl label span{width:64px;color:var(--dim)}
 #side .gl input[type=range]{flex:1;accent-color:#52d6ea}
 #side .gl output{width:42px;text-align:right;color:var(--dim)}
+#side .cv input[type=text]{width:100%;box-sizing:border-box;margin:2px 0 8px;font-size:14px}
+#side .cv .cvb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#side .cv .cvb button{height:34px;font-size:14px;width:100%;white-space:nowrap}
+#side .cv .cvn{margin-top:6px;font-size:12px;color:var(--dim)}
 #side .ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 12px;border-top:1px solid #16232f}
 #side .ft button{height:34px;font-size:14px;padding:0 10px;width:100%;white-space:nowrap}
 .empty{padding:40px;color:var(--dim);text-align:center;font-size:18px;line-height:1.9}
@@ -226,6 +230,10 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
    <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
    </div>
   <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div></div>
+  <div class="gl cv"><div class="gh" data-t="影片封面">影片封面</div>
+   <input type="text" id="cvhook" maxlength="24" data-tp="關鍵字（選填，會放在日期上方）" placeholder="關鍵字（選填，會放在日期上方）">
+   <div class="cvb"><button id="cv169" data-t="下載 16:9">下載 16:9</button><button id="cv43" data-t="下載 4:3">下載 4:3</button></div>
+   <div class="cvn" data-t="依目前語言與起始日產生 PNG">依目前語言與起始日產生 PNG</div></div>
   <div class="ft"><button id="glr" data-t="重設背光">重設背光</button><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
   <div class="disc2" id="disc2"></div>
   <div class="vr"><span id="ver"></span></div>
@@ -332,7 +340,7 @@ function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textCo
 /* ---------- 左側選單 ---------- */
 const NAMES={intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'入手方式',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',box:'儲藏箱',hist:'週/日價差比較',opp:'交易機會榜'};
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
-Object.entries({'封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
+Object.entries({'影片封面':'Video cover','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','交易機會榜':'Opportunities'}[k]});
 const PAGES=[{id:'intro',name:NAMES.intro}].concat(D.pages.map(p=>({id:p.id,name:p.name,lang:p.lang}))).concat([{id:'hist',name:NAMES.hist},{id:'opp',name:NAMES.opp}]);
 if(S.page==='videosc')S.page='video';
@@ -417,6 +425,90 @@ function applyGlow(){S.glow=Object.assign({},GLD,S.glow||{});const r=document.do
   document.querySelectorAll('#side .gl input[data-g]').forEach(i=>{const k=i.dataset.g;i.value=S.glow[k];i.nextElementSibling.textContent=S.glow[k]+'%';r.setProperty('--'+k,S.glow[k]/100)})}
 document.querySelectorAll('#side .gl input[data-g]').forEach(i=>i.oninput=()=>{S.glow[i.dataset.g]=+i.value;applyGlow();save()});
 $('#glr').onclick=()=>{S.glow=Object.assign({},GLD);applyGlow();save()};
+/* 影片封面：以 canvas 畫出與 Social preview 相同的標題與圖示（依目前語言），下方是本週日期；筆畫效果沿用 fixPlat 的量測法 */
+function coverFx(ch,size,weight,FF,kind){
+  const cv=document.createElement('canvas');cv.width=Math.ceil(size*2);cv.height=Math.ceil(size*2);
+  const g=cv.getContext('2d',{willReadFrequently:true});g.font=weight+' '+size+'px '+FF;g.textBaseline='alphabetic';g.fillStyle='#000';
+  const base=Math.round(size*1.4),ox=size*.4;g.fillText(ch,ox,base);
+  const W=cv.width,H=cv.height,d=g.getImageData(0,0,W,H).data,ink=(x,y)=>d[(y*W+x)*4+3]>110;
+  let x0=W,x1=-1,y0=H,y1=-1;const rw=new Array(H).fill(0);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(ink(x,y)){rw[y]++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;
+  if(kind==='o'){
+    const my=Math.round((y0+y1)/2);let t=0;for(let x=x0;x<=x1&&ink(x,my);x++)t++;t=t||Math.round(size*.1);
+    let xa=x0;while(xa<=x1&&ink(xa,my))xa++;let xb=x1;while(xb>=x0&&ink(xb,my))xb--;
+    const cx=(xa+xb)/2,hx=Math.round(cx);let ya=y0;while(ya<=y1&&ink(hx,ya))ya++;let yb=y1;while(yb>=y0&&ink(hx,yb))yb--;
+    const hole=yb-ya+1,cy=(ya+yb)/2,gp=Math.max(4,Math.round(hole*.17)),len=Math.max(4,Math.round(hole-2*gp)),lw=Math.max(3,Math.round(t*.55));
+    return {ox,base,rect:[cx-lw/2,cy-len/2,lw,len],w:W,h:H}
+  }
+  const wid=x1-x0+1,runs=[];let st=-1;
+  for(let y=y0;y<=y1+1;y++){const f=y<=y1&&rw[y]>=wid*.78;if(f&&st<0)st=y;if(!f&&st>=0){runs.push([st,y-1]);st=-1}}
+  if(!runs.length)return null;
+  const mid=y0+(y1-y0)*.55,r=runs.length>=3?runs[1]:runs.reduce((a,b)=>Math.abs((a[0]+a[1])/2-mid)<Math.abs((b[0]+b[1])/2-mid)?a:b);
+  const yy=Math.min(H-1,runs.length>=3?runs[0][1]+8:Math.round(y0+(y1-y0)*.4));
+  let t=0;for(let x=x0;x<=x1&&ink(x,yy);x++)t++;t=t||Math.round(size*.09);
+  return {ox,base,rect:[x0+t,r[0],wid-2*t,r[1]-r[0]+1],w:W,h:H}
+}
+async function makeCover(W,H,hook){
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const lang=S.lang,s0=startDate(),e0=new Date(s0);e0.setDate(e0.getDate()+6);
+  const rng=ymd(s0)+' ~ '+ymd(e0);
+  const FF=(lang==='s'?"'Noto Sans SC','Microsoft YaHei',":"'Noto Sans TC','Microsoft JhengHei',")+"'Segoe UI',sans-serif";
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const gd=g.createRadialGradient(W*.3,0,0,W*.3,0,Math.hypot(W*.7,H));gd.addColorStop(0,'#17283a');gd.addColorStop(.6,'#0a1118');gd.addColorStop(1,'#06090d');
+  g.fillStyle=gd;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(138,116,64,.55)';g.lineWidth=2;g.strokeRect(18,18,W-36,H-36);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="290" height="307" viewBox="0 0 700 740"><circle cx="255" cy="268" r="214" fill="none" stroke="#d4b46a" stroke-width="66"/><line x1="420" y1="432" x2="620" y2="632" stroke="#d4b46a" stroke-width="92" stroke-linecap="round"/><g fill="#52d6ea"><rect x="190" y="189.5" width="20" height="63" rx="2"/><rect x="317.5" y="314" width="14" height="42" rx="1.5"/></g><g fill="none" stroke="#e3eaf0" stroke-width="28"><circle cx="200" cy="221" r="62"/><circle cx="324" cy="335" r="46"/></g></svg>';
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+  const LW=290,LH=307,GAP=44,MAXW=W-LW-GAP-2*90;
+  const wm=(t,size,ls,w)=>{g.font=w+' '+size+'px '+FF;g.letterSpacing=(ls*size)+'px';return g.measureText(t).width-ls*size};
+  // 標題行：[文字, 特殊字索引(-1無), 特殊種類]
+  let tl;if(lang==='e')tl=[['Platinum',-1,''],['Order Analysis',0,'o']];else tl=[[lang==='s'?'挂单白金分析':'掛單白金分析',2,'w']];
+  const LS=lang==='e'?.04:.08;let fs=lang==='e'?100:120;
+  while(fs>40&&Math.max(...tl.map(r=>wm(r[0],fs,LS,700)))>MAXW)fs-=2;
+  const lines=[];
+  lines.push({t:'WARFRAME',size:30,ls:.42,w:400,col:'#52d6ea',gl:'rgba(82,214,234,.5)',gb:14,mt:0,h:36});
+  tl.forEach((r,i)=>lines.push({t:r[0],size:fs,ls:LS,w:700,col:'#d4b46a',gl:'rgba(212,180,106,.4)',gb:24,mt:i?2:10,h:Math.round(fs*1.2),sp:r[1],kind:r[2]}));
+  lines.forEach(l=>l.wd=wm(l.t,l.size,l.ls,l.w));
+  const tw=Math.max(...lines.map(l=>l.wd)),dvH=2;
+  let y=0;lines.forEach(l=>{y+=l.mt;l.y=y;y+=l.h});
+  const dvY=y+24;y=dvY+dvH+22;
+  const extra=[];
+  if(hook){extra.push({t:hook,size:46,ls:.04,w:700,col:'#52d6ea',gl:'rgba(82,214,234,.45)',gb:14,y:y,h:56});y+=62}
+  extra.push({t:rng,size:34,ls:.04,w:400,col:'#d8e2ea',gl:null,gb:0,y:y,h:42});y+=42;
+  const bh=y,total=LW+GAP+tw,x0=(W-total)/2,tx=x0+LW+GAP,ty=(H-bh)/2;
+  g.save();g.shadowColor='rgba(212,180,106,.5)';g.shadowBlur=22;g.drawImage(img,x0,(H-LH)/2,LW,LH);g.restore();
+  const put=(l,top)=>{
+    g.font=l.w+' '+l.size+'px '+FF;g.letterSpacing=(l.ls*l.size)+'px';g.textBaseline='alphabetic';g.textAlign='left';
+    const by=top+l.y+l.size*.92;
+    if(l.sp!=null&&l.sp>=0){
+      const pre=l.t.slice(0,l.sp),ch=l.t[l.sp],post=l.t.slice(l.sp+1);
+      const wpre=pre?g.measureText(pre).width:0,wch=g.measureText(ch).width;
+      g.save();g.fillStyle=l.col;g.shadowColor=l.gl;g.shadowBlur=l.gb;
+      if(pre)g.fillText(pre,tx,by);if(post)g.fillText(post,tx+wpre+wch,by);g.restore();
+      const fx=coverFx(ch,l.size,l.w,FF,l.kind);
+      if(fx){const t=document.createElement('canvas');t.width=fx.w;t.height=fx.h;const k=t.getContext('2d');
+        k.font=l.w+' '+l.size+'px '+FF;k.letterSpacing='0px';k.textBaseline='alphabetic';k.fillStyle='#e3eaf0';k.fillText(ch,fx.ox,fx.base);
+        k.fillStyle='#52d6ea';
+        if(l.kind==='w'){k.globalCompositeOperation='source-atop';k.fillRect(...fx.rect)}else{k.fillRect(...fx.rect)}
+        g.save();g.shadowColor='rgba(82,214,234,.3)';g.shadowBlur=10;g.drawImage(t,tx+wpre-fx.ox,by-fx.base);g.restore()}
+      else{g.save();g.fillStyle='#e3eaf0';g.fillText(ch,tx+wpre,by);g.restore()}
+    }else{g.save();g.fillStyle=l.col;if(l.gl){g.shadowColor=l.gl;g.shadowBlur=l.gb}g.fillText(l.t,tx,by);g.restore()}
+  };
+  lines.forEach(l=>put(l,ty));
+  const dg=g.createLinearGradient(tx,0,tx+tw,0);dg.addColorStop(0,'#d4b46a');dg.addColorStop(1,'rgba(212,180,106,0)');
+  g.fillStyle=dg;g.fillRect(tx,ty+dvY,tw,dvH);
+  extra.forEach(l=>put(l,ty));
+  return cv;
+}
+async function saveCover(W,H){
+  const hook=($('#cvhook').value||'').trim();
+  const cv=await makeCover(W,H,hook);
+  const s0=startDate(),nm='WFM_cover_'+S.lang+'_'+s0.getFullYear()+pad(s0.getMonth()+1)+pad(s0.getDate())+'_'+W+'x'+H+'.png';
+  cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
+}
+$('#cv169').onclick=()=>saveCover(1280,720);$('#cv43').onclick=()=>saveCover(1280,960);
+
 applyGlow();
 /* ---------- 自訂滑鼠圖示 (只在網頁內，原生滑鼠隱藏；背光跟「滑鼠」滑桿綁定) ---------- */
 const MC={
