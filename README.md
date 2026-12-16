@@ -1,7 +1,7 @@
 # Warframe-Platinum-Order-Analysis
 
 
-<p align="center"><b>Warframe 白金掛單分析 · Warframe Platinum Order Analysis</b></p>
+<p align="center"><b>Warframe 掛單白金分析 · Warframe Platinum Order Analysis</b></p>
 
 <p align="center"><a href="#english">English</a> · <a href="#繁體中文">繁體中文</a> · <a href="#简体中文">简体中文</a></p>
 
