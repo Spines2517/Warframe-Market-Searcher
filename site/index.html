@@ -82,7 +82,9 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 .chip.dover,.blk.dover,.lp.dover{outline:1px dashed var(--cyan)}
 .chip .cx{margin-left:8px;color:var(--dim);font-size:15px;opacity:0;transition:opacity .15s}.chip:hover .cx{opacity:.35}.chip .cx:hover{opacity:.95;color:#fff}
 .bt .bx{margin-left:auto;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer;padding:0 4px;opacity:0;transition:opacity .15s}.bt:hover .bx{opacity:.35}.bt .bx:hover{opacity:.95;color:#fff}
-.chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap}
+.chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.chips::-webkit-scrollbar{display:none}
+.chips>*{flex:none}
 .chip{height:36px;font-size:16px;white-space:nowrap}
 .blocks{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;gap:14px}
 .blocks.row{overflow-x:auto;overflow-y:hidden;padding-bottom:12px;scroll-snap-type:x proximity}.blocks.row>.blk.sn{scroll-snap-align:start}
@@ -365,6 +367,8 @@ function buildNav(){
 }
 /* 每頁正下方的「下一頁」箭頭：跳到選單中沒被隱藏的下一頁；已是最後一頁就不顯示 */
 function nextPage(){const hid=S.navHide||[];const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>=0&&i<vis.length-1?vis[i+1]:null}
+/* 分頁列太長溢出時：不顯示捲軸，按住 Shift 再滾滑鼠滾輪左右移動 */
+document.addEventListener('wheel',e=>{if(!e.shiftKey)return;const c=e.target.closest&&e.target.closest('.chips');if(!c||c.scrollWidth<=c.clientWidth)return;e.preventDefault();c.scrollLeft+=(e.deltaX||e.deltaY)},{passive:false});
 function prevPage(){const hid=S.navHide||[];const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>0?vis[i-1]:null}
 function updNext(){const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none';const c=$('#prevbtn');if(c)c.style.display=prevPage()?'':'none'}
 /* 平常隱形；滑鼠移到畫面正中下方時，箭頭從下方滑上來淡入。感應區不攔截滑鼠，所以不會擋到表格操作 */
