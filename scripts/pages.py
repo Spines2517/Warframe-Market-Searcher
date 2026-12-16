@@ -226,9 +226,8 @@ def page_highlight(cx, snap_rows):
     rows = []
     for n in sorted(names):
         it = item_row(cx, '本週重點', n)
-        srcs = ' / '.join(x for x in cx.sources.get(n, []) if x) or None
-        rows.append(['本週重點', n, srcs] + it[2:8] + it[10:16])
-    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '入手方式', 'g': None, 'grp': None}]
+        rows.append(['本週重點', n] + it[2:8] + it[10:16])
+    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}]
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in BASE[:6]:
             cols.append({'l': l, 'g': gk, 'grp': grp})
