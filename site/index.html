@@ -63,7 +63,10 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 .lbl{font-size:15px;color:var(--dim);white-space:nowrap}
 #ver{font-size:11px;color:#4d6678;letter-spacing:.04em;user-select:none}
 #side .vr{text-align:right;padding:0 14px 8px;line-height:1}
-#content{position:absolute;left:24px;right:24px;top:84px;bottom:20px;transition:opacity .28s ease}
+#hintbar{position:absolute;left:24px;right:24px;top:76px;height:24px;display:flex;align-items:center;gap:0;padding:0 6px;white-space:nowrap;overflow:hidden;font-size:15px;letter-spacing:.03em;z-index:5;pointer-events:none}
+#hintbar span{color:var(--gold);padding-left:10px;border-left:2px solid var(--gold2);margin-right:22px;overflow:hidden;text-overflow:ellipsis}
+#hintbar span.tt{color:#c9d6e0;border-left-color:var(--cyan)}
+#content{position:absolute;left:24px;right:24px;top:106px;bottom:20px;transition:opacity .28s ease}
 #nextbtn{position:absolute;left:50%;bottom:14px;margin-left:-32px;width:64px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;cursor:pointer;opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:5}
 #nextbtn.show{opacity:.9;transform:translateY(0);pointer-events:auto}
 #nextbtn:hover{background:transparent;border:0;opacity:1}
@@ -161,7 +164,7 @@ tr:hover td{background:rgba(82,214,234,.09)}
 td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 .spark{display:block;margin:auto}
 /* 側欄 */
-#side{position:absolute;right:0;top:84px;bottom:20px;width:440px;transform:translateX(100%);transition:transform .25s;z-index:30;display:flex;flex-direction:column}
+#side{position:absolute;right:0;top:106px;bottom:20px;width:440px;transform:translateX(100%);transition:transform .25s;z-index:30;display:flex;flex-direction:column}
 #side.open{transform:translateX(-40px)}
 #side .bt{justify-content:space-between}
 #side .list{flex:1;overflow:auto;padding:8px 14px}
@@ -195,6 +198,7 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
   <span id="zoom"><button id="zm" title="字體縮小">A−</button><span id="zv">100%</span><button id="zp" title="字體放大">A+</button></span>
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
+ <div id="hintbar"></div>
  <div id="content"></div>
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
@@ -496,11 +500,13 @@ const HINTS={
   'opp.pos':'目前價格在區間內的位置：低位可留意買入，高位可留意賣出',
   'opp.vol':'波動越小價格越穩；波動大代表行情不穩、風險較高'}};
 const hintP=id=>HINTS.p[id]?conv(HINTS.p[id],S.lang):'';
-const hintT=(pid,bid)=>{const t=HINTS.t[pid+'.'+bid];if(!t)return null;const e=document.createElement('span');e.className='chint';e.textContent=conv(t,S.lang);return e};
+const hintT=(pid,bid)=>{const t=HINTS.t[pid+'.'+bid];if(!t)return null;const e=document.createElement('span');e.className='tt';e.textContent=conv(t,S.lang);return e};
+function setHints(pageText){const b=document.getElementById('hintbar');if(!b)return;b.innerHTML='';if(pageText){const s=document.createElement('span');s.textContent=pageText;b.appendChild(s)}}
+function addTabHint(pid,bid){const b=document.getElementById('hintbar'),e=hintT(pid,bid);if(b&&e)b.appendChild(e)}
 function render(){
   scStop(true);buildNav();renderSide();$('#scrollbtn').style.display=S.page==='intro'?'none':'';
   const pm=PAGES.find(x=>x.id===S.page)||PAGES[0];
-  $('#cur').textContent=conv(pm.name,S.lang);$('#hint').textContent=S.page==='intro'?'':hintP(S.page);requestAnimationFrame(hintFit);
+  $('#cur').textContent=conv(pm.name,S.lang);$('#hint').textContent='';setHints(S.page==='intro'?'':hintP(S.page));requestAnimationFrame(hintFit);
   document.querySelectorAll('#lang button').forEach(b=>b.className=b.dataset.l===S.lang?'on':'');applyStatic();
   
   const gb=$('#gbtns');gb.innerHTML='';
@@ -523,7 +529,7 @@ function render(){
       c.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);render()}};
       if(vbl.length>1){const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(p,b.id);if(S.tab[p.id]===b.id)S.tab[p.id]=null;render()};c.appendChild(x)}
       chips.appendChild(c)});
-    {const ch=hintT(p.id,cur);if(ch)chips.appendChild(ch)}
+    addTabHint(p.id,cur);
     content.appendChild(chips);
   }
   const wrap=document.createElement('div');wrap.className='blocks'+(p.layout==='row'?' row':'');wrap.id='blocks';content.appendChild(wrap);
@@ -841,7 +847,7 @@ function renderOpp(){
     dragWire(b,b,'opp',id,{order:vb(pO,true).map(x=>x.id),redraw:renderOpp});
     if(vO.length>1)b.appendChild((()=>{const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(pO,id);buildNav();renderOpp()};return x})());
     chips.appendChild(b)});
-  {const ch=hintT('opp',o.tab);if(ch)chips.appendChild(ch)}
+  setHints(hintP('opp'));addTabHint('opp',o.tab);
   content.appendChild(chips);
   const c=mkCtl();
   const R=()=>{save();renderOpp()};
