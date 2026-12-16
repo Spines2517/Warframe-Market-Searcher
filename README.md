@@ -13,8 +13,8 @@
 
 ### 👉 [打開線上網站](https://spines2517.github.io/Warframe-Market-Searcher/)
 
-![封面](docs/img/cover-tc.png)
-![集團聲望頁面](docs/img/page-tc.png)
+![封面](docs/img/cover-tc.jpg)
+![集團聲望頁面](docs/img/page-tc.jpg)
 
 **特色**
 
@@ -189,8 +189,8 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 
 ### 👉 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
 
-![Cover](docs/img/cover-en.png)
-![Syndicate Standing page](docs/img/page-en.png)
+![Cover](docs/img/cover-en.jpg)
+![Syndicate Standing page](docs/img/page-en.jpg)
 
 **Features**
 
@@ -364,8 +364,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 ### 👉 [打开线上网站](https://spines2517.github.io/Warframe-Market-Searcher/)
 
-![封面](docs/img/cover-sc.png)
-![集团声望页面](docs/img/page-sc.png)
+![封面](docs/img/cover-sc.jpg)
+![集团声望页面](docs/img/page-sc.jpg)
 
 **特色**
 
