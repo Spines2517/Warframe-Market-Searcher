@@ -18,6 +18,11 @@ html,body{width:100%;height:100%;background:#05080c;overflow:hidden;font-family:
  background:linear-gradient(90deg,#0d1822,#0a121a);border-right:2px solid var(--gold2);box-shadow:4px 0 18px rgba(0,0,0,.5)}
 #nav:hover{width:340px;opacity:1}
 #nav.drag{opacity:1}
+#rzone{position:absolute;right:0;top:0;bottom:0;width:24px;z-index:29}
+#rzone span{position:absolute;right:0;top:14px;width:22px;text-align:center;font-size:30px;line-height:1;color:var(--gold);opacity:0;transition:opacity .2s}
+#rzone:hover span{opacity:.85}
+.vm #rzone,.vm #side{display:none!important}
+#sidebtn{display:none}
 #nav .inner{overflow-y:auto;overflow-x:hidden;max-height:100%;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#2f4556 transparent}
 #nav .inner::-webkit-scrollbar{width:8px}#nav .inner::-webkit-scrollbar-thumb{background:#2f4556}
 #nav .grip{width:22px;flex:none;font-size:30px;line-height:1;color:var(--gold);padding-top:14px;text-align:center;opacity:.85}
@@ -37,7 +42,7 @@ html,body{width:100%;height:100%;background:#05080c;overflow:hidden;font-family:
 #vmode button{height:32px;font-size:14px;min-width:0;padding:0 14px;white-space:nowrap}
 #vmode button.on{background:rgba(82,214,234,.18);color:#fff}
 .nrs{margin:auto 14px 0;padding-top:14px;font-size:13px;color:#6c8396;cursor:pointer;letter-spacing:.05em}.nrs:hover{color:var(--cyan)}
-#bar{position:absolute;left:40px;right:40px;top:14px;height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:20}
+#bar{position:absolute;left:24px;right:24px;top:14px;height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:20}
 #cur{font-size:20px;color:var(--gold);letter-spacing:.06em;min-width:120px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 select,button,input{font:inherit;color:#e8dcb8;background:#0b131b;border:1px solid var(--gold2);height:36px;padding:0 14px;outline:none;cursor:pointer;
  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
@@ -58,7 +63,7 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 .lbl{font-size:15px;color:var(--dim);white-space:nowrap}
 #ver{font-size:11px;color:#4d6678;letter-spacing:.04em;user-select:none}
 #side .vr{text-align:right;padding:0 14px 8px;line-height:1}
-#content{position:absolute;left:40px;right:40px;top:84px;bottom:20px;transition:opacity .28s ease}
+#content{position:absolute;left:24px;right:24px;top:84px;bottom:20px;transition:opacity .28s ease}
 #nextbtn{position:absolute;left:50%;bottom:14px;margin-left:-32px;width:64px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;cursor:pointer;opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:5}
 #nextbtn.show{opacity:.9;transform:translateY(0);pointer-events:auto}
 #nextbtn:hover{background:transparent;border:0;opacity:1}
@@ -157,8 +162,8 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 #side .gl label span{width:64px;color:var(--dim)}
 #side .gl input[type=range]{flex:1;accent-color:#52d6ea}
 #side .gl output{width:42px;text-align:right;color:var(--dim)}
-#side .ft{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
-#side .ft button{height:32px;font-size:14px;padding:0 10px}
+#side .ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 12px;border-top:1px solid #16232f}
+#side .ft button{height:34px;font-size:14px;padding:0 10px;width:100%;white-space:nowrap}
 .empty{padding:40px;color:var(--dim);text-align:center;font-size:18px;line-height:1.9}
 </style>
 </head>
@@ -180,15 +185,16 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
  </div>
  <div id="content"></div>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
+ <div id="rzone"><span>‹</span></div>
  <div id="side" class="bev">
-  <div class="bt"><span data-t="已隱藏項目">已隱藏項目</span><button id="sideclose" class="hx" style="width:28px">×</button></div>
+  <div class="bt"><span><span data-t="已隱藏項目">已隱藏項目</span> <span id="hcnt"></span></span><button id="sideclose" class="hx" style="width:28px">×</button></div>
   <div class="list" id="hlist"></div>
   <div class="gl"><div class="gh" data-t="封面背光">封面背光</div>
    <label><span data-t="圖示">圖示</span><input type="range" min="0" max="200" step="5" data-g="gl"><output></output></label>
    <label><span data-t="標題文字">標題文字</span><input type="range" min="0" max="200" step="5" data-g="gt"><output></output></label>
    <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
-   <button id="glr" data-t="重設背光">重設背光</button></div>
-  <div class="ft"><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
+   </div>
+  <div class="ft"><button id="glr" data-t="重設背光">重設背光</button><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
   <div class="vr"><span id="ver"></span></div>
  </div>
 </div>
@@ -358,6 +364,9 @@ function setZoom(d){Z=Math.round(Math.min(1.4,Math.max(.8,Z+d))*10)/10;S.zoom=Z;
 function zlabel(){$('#zv').textContent=Math.round(Z*100)+'%';$('#zm').title=conv('字體縮小',S.lang);$('#zp').title=conv('字體放大',S.lang);$('#zm').disabled=Z<=.8;$('#zp').disabled=Z>=1.4}
 $('#zm').onclick=()=>setZoom(-.1);$('#zp').onclick=()=>setZoom(.1);
 $('#sidebtn').onclick=()=>$('#side').classList.toggle('open');
+{const rz=$('#rzone'),sd=$('#side');let rt;
+ const openS=()=>{clearTimeout(rt);sd.classList.add('open')},closeS=()=>{clearTimeout(rt);rt=setTimeout(()=>sd.classList.remove('open'),250)};
+ rz.onmouseenter=openS;rz.onmouseleave=closeS;sd.onmouseenter=()=>clearTimeout(rt);sd.onmouseleave=closeS}
 $('#sideclose').onclick=()=>$('#side').classList.remove('open');
 const GLD={gl:75,gt:75,gd:75};
 function applyGlow(){S.glow=Object.assign({},GLD,S.glow||{});const r=document.documentElement.style;
@@ -371,7 +380,7 @@ applyGlow();
 const hkey=(p,b,r)=>{const s=b.src||[p.id,b.id];return s[0]+'|'+s[1]+'|'+r.slice(0,4).join('~')};
 function rowLabel(r,p){const s=r.filter(v=>typeof v==='string').slice(0,2).map(v=>L(v,p));return (s.length?s.join(' · '):String(r[0]))}
 function renderSide(){
-  $('#sidebtn').textContent=conv('隱藏項目',S.lang)+` (${Object.keys(S.hidden).length})`;
+  $('#sidebtn').textContent=conv('隱藏項目',S.lang)+` (${Object.keys(S.hidden).length})`;$('#hcnt').textContent='('+Object.keys(S.hidden).length+')';
   const box=$('#hlist');box.innerHTML='';const ks=Object.keys(S.hidden);
   if(!ks.length){box.innerHTML='<div class="empty">'+conv('目前沒有隱藏的項目',S.lang)+'</div>';return}
   ks.forEach(k=>{const it=S.hidden[k],d=document.createElement('div');d.className='it';
