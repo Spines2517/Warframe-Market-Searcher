@@ -13,8 +13,8 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 
 ### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
-![Cover](docs/img/cover-en.jpg)
-![Syndicate Standing page](docs/img/page-en.jpg)
+![Cover](docs/img/cover-en-v2.jpg)
+![Syndicate Standing page](docs/img/page-en-v2.jpg)
 
 **Features**
 
@@ -188,8 +188,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 ### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
-![封面](docs/img/cover-tc.jpg)
-![集團聲望頁面](docs/img/page-tc.jpg)
+![封面](docs/img/cover-tc-v2.jpg)
+![集團聲望頁面](docs/img/page-tc-v2.jpg)
 
 **特色**
 
@@ -364,8 +364,8 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
-![封面](docs/img/cover-sc.jpg)
-![集团声望页面](docs/img/page-sc.jpg)
+![封面](docs/img/cover-sc-v2.jpg)
+![集团声望页面](docs/img/page-sc-v2.jpg)
 
 **特色**
 
