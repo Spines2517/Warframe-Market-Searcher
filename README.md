@@ -3,7 +3,182 @@
 
 <p align="center"><b>Warframe 白金掛單分析 · Warframe Platinum Order Analysis</b></p>
 
-<p align="center"><a href="#繁體中文">繁體中文</a> · <a href="#english">English</a> · <a href="#简体中文">简体中文</a></p>
+<p align="center"><a href="#english">English</a> · <a href="#繁體中文">繁體中文</a> · <a href="#简体中文">简体中文</a></p>
+
+## English
+
+Every 12 hours it fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market) and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
+
+[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
+
+### 👉 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
+
+![Cover](docs/img/cover-en.jpg)
+![Syndicate Standing page](docs/img/page-en.jpg)
+
+**Features**
+
+- Auto-updated every 12 hours (8 AM and 8 PM Taiwan time); nothing to download or install.
+- Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices.
+- Calculations built for farming: standing per plat, mod / endo conversion, storage container expected value, exchange profit per hour.
+- Traditional / Simplified Chinese and English, and items can be searched in any of them.
+- Reorderable pages and sub-pages, a pickable "This Week" list, and a video mode for recording.
+- Data comes only from warframe.market's public API, fetched well below the official rate limit.
+
+> Author: Howard Lin / 小刺 Spines
+
+---
+
+### Disclaimer
+
+- This is an **unofficial**, fan-made tool. It has **no affiliation, license or endorsement** from Digital Extremes Ltd. (DE) or warframe.market.
+- Warframe and related names and images are trademarks or property of Digital Extremes Ltd. This project does not use DE or Warframe logos, images or game music.
+- Price data comes from warframe.market's public API and is an **order snapshot**, for reference only: it is not guaranteed to be real-time, complete or correct, and is **not trading or investment advice**. Always check the game and warframe.market for actual prices.
+- This project follows warframe.market's API rules: it fetches well below the official limit (about 3 requests per second or less) and uses an identifiable User-Agent. The site only shows pre-fetched snapshots; visitors' browsers never send requests to warframe.market.
+- Released under the [MIT License](LICENSE). Use at your own risk.
+
+---
+
+### How to use the site
+
+#### Ways to open it
+
+| Method | Description |
+|---|---|
+| **Click the URL (recommended)** | Open the live site above. It updates twice a day and needs no download or install. |
+| Download the Actions artifact | In the GitHub **Actions** tab, open the latest successful **Run WFM_Script**, download `wfm-site` from **Artifacts** at the bottom, unzip it and open `index.html` (keep `data.js` and `history.js` in the same folder). Kept for 14 days. |
+| Build on your own computer | `git pull` for the latest snapshots, run `python scripts/build_site.py`, then open `site/index.html`. See [docs/usage.md](docs/usage.md). |
+
+A desktop browser (Edge / Chrome) is recommended. The layout is designed for 1920×1080 and scales proportionally to the window.
+
+#### Basic controls
+
+<details><summary>Controls table (click to open)</summary>
+
+| Feature | How to use |
+|---|---|
+| **Change page** | Move the mouse to the **far left** of the screen and the menu slides out; click a page name. The menu is invisible otherwise. |
+| **Next / previous page** | Move the mouse to the **bottom centre** for a down arrow (next page, skipping hidden pages), or the **top centre** for an up arrow (previous page). |
+| **Search** | The search box at the top accepts Traditional, Simplified or English item names. |
+| **Min buy / min sell orders** | Show only items with at least this many buy / sell orders, to filter out things nobody buys or sells. |
+| **Week / Day** | Switch between the "last week's median" and "latest day" prices. Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
+| **Sort** | Click a column header to sort; click again to reverse. |
+| **Language** | **繁 / 简 / EN** at the top right. |
+| **Font size** | **A− / A+** at the top right, 80% to 140%. |
+| **Scroll** | **▶ Auto-scroll** scrolls the table by itself; pick the speed next to it. Handy for recording. |
+| **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
+| **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the cover glow sliders, the mouse-cursor picker, and backup export / import. |
+| **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
+
+</details>
+
+
+#### Page order, sub-pages and modes
+
+- **Reorder pages**: **drag** page names in the left menu. The order is saved in your browser.
+- **Hide a page**: the "×" on the right of a menu entry. "Show all pages" at the bottom restores them at once.
+- **Sub-pages**: the tabs at the top of a page (e.g. each Standing ranking), the blocks on Overview, the tabs on Trade Opportunities, and the gainers / losers on the price-change page can all be **dragged to reorder**, and show an "×" on hover to hide them. The buttons at the top of pick pages (This Week, Nightwave, Baro) can be hidden too. Once something is hidden, "Show all sub-pages of this page" appears at the bottom of the menu.
+- **Reset everything**: "↺ Reset all pages and sub-pages" at the bottom of the menu restores page order and all hidden pages and sub-pages (your hidden rows, checklists and language are untouched).
+- **View mode / Video mode**: toggle at the bottom of the menu. Video mode hides search, min orders, language, font, hidden items, every "×" and the right panel, for a cleaner picture when recording.
+- **Mouse cursor**: pick one of six site-styled cursors in the right panel. It replaces your native cursor on the page only, and its glow follows the "Cursor" slider. If your recording software captures the cursor, turn that off to avoid two cursors.
+
+> All of these settings live in **your own browser**; they return to default on another computer or after clearing browser data.
+
+---
+
+### Page guide
+
+Each page has a short "how to read this table" hint at the top. What each page is for:
+
+| Page | Purpose and how to read it |
+|---|---|
+| **Cover** | Shows this week's date range (the start date is editable), the disclaimer and credit. |
+| **This Week** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. |
+| **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
+| **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
+| **Source** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
+| **Syndicate Standing** | Standing items for each syndicate. "Standing per Plat" = standing spent to get 1 platinum, **smaller is better**. Has rank 0 / max rank rankings and the best item per source. |
+| **Mod / Endo** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
+| **Plains resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
+| **Storage** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
+| **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
+| **Void dust** | Expected value of Vosfor packs and platinum value per exchange. |
+| **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". |
+| **Void Trader** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. |
+| **Weekly / daily price change** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
+| **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For experienced traders as a reference; **re-check buy / sell orders before you trade**. |
+
+#### How to use "Paste List"
+
+On This Week, Nightwave or Void Trader, click "Paste List" and paste item names:
+
+- Separators: **new lines, commas, periods, enumeration commas, semicolons**, in Chinese or English punctuation.
+- Names must match the site's names; Traditional, Simplified and English names are all recognised.
+- Click "Apply and show list" to tick every item in the list; names that can't be found are listed for you to check.
+- One name per line is safest (some names may contain a period).
+
+---
+
+### FAQ
+
+**Why do prices differ from the game?**
+The site shows an **order snapshot** fetched every 12 hours; weekly prices are last week's median, not live trade prices. For actual trading, check the game and warframe.market.
+
+**Why does an item have no source, or an odd name?**
+Sources and multilingual names live in hand-maintained tables (`manual/`), and new items may not be filled in yet. Please report it with an Issue template, or edit the table on GitHub and submit the change.
+
+**Why do some items have no price?**
+Items with no buy or sell orders, or too little data after just being listed, show blank or 0. Use "min buy / min sell orders" to filter them out.
+
+**Do my settings follow me?**
+Page order, hidden items, ticked lists, language and cursor are stored in your own browser, so they reset on another computer or after clearing data. Use backup export / import in the right panel to move them.
+
+### How the project works
+
+```
+GitHub Actions (runs automatically every 12 hours)
+ ├─ WFM_Searcher.py        fetch orders for all tradable items on warframe.market, save as data/snapshots/*.json.gz
+ ├─ scripts/build_site.py  snapshots + hand-kept tables in manual/ → site/data.js, site/history.js
+ ├─ Deploy to GitHub Pages the live site updates automatically
+ └─ Commit the new snapshot back to the repository
+```
+
+- Folders: `data/snapshots/` holds the raw snapshots; `legacy/` holds historical prices exported from the spreadsheet before 2026-12-07; `manual/` holds hand-maintained lookup tables (item sources, standing, endo conversion, exchange, language table, all CSV and editable right on GitHub); `scripts/` holds build and check scripts.
+- Item names and source names always follow `manual/lang_table.csv` and `manual/src_names.csv`; nothing is auto-translated at build time. New items missing from the tables are listed in `待處理清單.txt`.
+- For the format of the hand-kept tables, the routine after big game updates and building on your own computer, see **[docs/usage.md](docs/usage.md)**.
+
+### Progress
+
+- [x] Import the API from WFM, parse and filter all tradable items.
+- [x] Highest buyer bids and lowest seller asks, rank 0 / max rank prices for mods and arcanes.
+- [x] Keep a snapshot every run to track price movement and history.
+- [x] Generate the website directly, with no Google Sheets dependency (2026/12).
+- [x] Website: multi-page market analysis, Traditional / Simplified / English switching, custom page order and hiding, video mode.
+- [x] Public URL through GitHub Pages.
+- [ ] Keep filling in sources and language entries for new items.
+- [ ] Improve pages and calculations based on feedback.
+
+An early version presented the data in a Google Sheet; the sample sheet is still here (updated by hand by the author, irregularly):
+https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYwtzo/edit?usp=sharing
+
+### Feedback and contact
+
+If you find a wrong price or category, or want a new feature, please report it in this repository's **Issues** (ready-made templates are available). For security problems see [SECURITY.md](SECURITY.md) and report privately.
+
+### Contributing
+
+- **Report a problem**: open an **Issue** and pick a template (wrong item data, bug, feature request).
+- **Fix the tables**: the CSVs in `manual/` can be edited right on GitHub; submit a Pull Request. Item and source names must follow `manual/lang_table.csv` and `manual/src_names.csv`; please don't translate them yourself.
+
+### Acknowledgements
+
+Data comes from the public API of [warframe.market](https://warframe.market). Warframe is a trademark of Digital Extremes Ltd.; this project is not affiliated with it.
+
+### License
+
+[MIT License](LICENSE) © 2026 小刺 Spines (Howard Lin)
+
+---
 
 ## 繁體中文
 
@@ -178,181 +353,6 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 ### 授權
 
 [MIT License](LICENSE) © 2026 小刺 Spines（Howard Lin）
-
----
-
-## English
-
-Every 12 hours it fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market) and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
-
-[![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Market-Searcher)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Market-Searcher/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Market-Searcher)](https://github.com/Spines2517/Warframe-Market-Searcher/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
-
-### 👉 [Open the live site](https://spines2517.github.io/Warframe-Market-Searcher/)
-
-![Cover](docs/img/cover-en.jpg)
-![Syndicate Standing page](docs/img/page-en.jpg)
-
-**Features**
-
-- Auto-updated every 12 hours (8 AM and 8 PM Taiwan time); nothing to download or install.
-- Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices.
-- Calculations built for farming: standing per plat, mod / endo conversion, storage container expected value, exchange profit per hour.
-- Traditional / Simplified Chinese and English, and items can be searched in any of them.
-- Reorderable pages and sub-pages, a pickable "This Week" list, and a video mode for recording.
-- Data comes only from warframe.market's public API, fetched well below the official rate limit.
-
-> Author: Howard Lin / 小刺 Spines
-
----
-
-### Disclaimer
-
-- This is an **unofficial**, fan-made tool. It has **no affiliation, license or endorsement** from Digital Extremes Ltd. (DE) or warframe.market.
-- Warframe and related names and images are trademarks or property of Digital Extremes Ltd. This project does not use DE or Warframe logos, images or game music.
-- Price data comes from warframe.market's public API and is an **order snapshot**, for reference only: it is not guaranteed to be real-time, complete or correct, and is **not trading or investment advice**. Always check the game and warframe.market for actual prices.
-- This project follows warframe.market's API rules: it fetches well below the official limit (about 3 requests per second or less) and uses an identifiable User-Agent. The site only shows pre-fetched snapshots; visitors' browsers never send requests to warframe.market.
-- Released under the [MIT License](LICENSE). Use at your own risk.
-
----
-
-### How to use the site
-
-#### Ways to open it
-
-| Method | Description |
-|---|---|
-| **Click the URL (recommended)** | Open the live site above. It updates twice a day and needs no download or install. |
-| Download the Actions artifact | In the GitHub **Actions** tab, open the latest successful **Run WFM_Script**, download `wfm-site` from **Artifacts** at the bottom, unzip it and open `index.html` (keep `data.js` and `history.js` in the same folder). Kept for 14 days. |
-| Build on your own computer | `git pull` for the latest snapshots, run `python scripts/build_site.py`, then open `site/index.html`. See [docs/usage.md](docs/usage.md). |
-
-A desktop browser (Edge / Chrome) is recommended. The layout is designed for 1920×1080 and scales proportionally to the window.
-
-#### Basic controls
-
-<details><summary>Controls table (click to open)</summary>
-
-| Feature | How to use |
-|---|---|
-| **Change page** | Move the mouse to the **far left** of the screen and the menu slides out; click a page name. The menu is invisible otherwise. |
-| **Next / previous page** | Move the mouse to the **bottom centre** for a down arrow (next page, skipping hidden pages), or the **top centre** for an up arrow (previous page). |
-| **Search** | The search box at the top accepts Traditional, Simplified or English item names. |
-| **Min buy / min sell orders** | Show only items with at least this many buy / sell orders, to filter out things nobody buys or sells. |
-| **Week / Day** | Switch between the "last week's median" and "latest day" prices. Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
-| **Sort** | Click a column header to sort; click again to reverse. |
-| **Language** | **繁 / 简 / EN** at the top right. |
-| **Font size** | **A− / A+** at the top right, 80% to 140%. |
-| **Scroll** | **▶ Auto-scroll** scrolls the table by itself; pick the speed next to it. Handy for recording. |
-| **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
-| **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the cover glow sliders, the mouse-cursor picker, and backup export / import. |
-| **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
-
-</details>
-
-
-#### Page order, sub-pages and modes
-
-- **Reorder pages**: **drag** page names in the left menu. The order is saved in your browser.
-- **Hide a page**: the "×" on the right of a menu entry. "Show all pages" at the bottom restores them at once.
-- **Sub-pages**: the tabs at the top of a page (e.g. each Standing ranking), the blocks on Overview, the tabs on Trade Opportunities, and the gainers / losers on the price-change page can all be **dragged to reorder**, and show an "×" on hover to hide them. The buttons at the top of pick pages (This Week, Nightwave, Baro) can be hidden too. Once something is hidden, "Show all sub-pages of this page" appears at the bottom of the menu.
-- **Reset everything**: "↺ Reset all pages and sub-pages" at the bottom of the menu restores page order and all hidden pages and sub-pages (your hidden rows, checklists and language are untouched).
-- **View mode / Video mode**: toggle at the bottom of the menu. Video mode hides search, min orders, language, font, hidden items, every "×" and the right panel, for a cleaner picture when recording.
-- **Mouse cursor**: pick one of six site-styled cursors in the right panel. It replaces your native cursor on the page only, and its glow follows the "Cursor" slider. If your recording software captures the cursor, turn that off to avoid two cursors.
-
-> All of these settings live in **your own browser**; they return to default on another computer or after clearing browser data.
-
----
-
-### Page guide
-
-Each page has a short "how to read this table" hint at the top. What each page is for:
-
-| Page | Purpose and how to read it |
-|---|---|
-| **Cover** | Shows this week's date range (the start date is editable), the disclaimer and credit. |
-| **This Week** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. |
-| **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
-| **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
-| **Source** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
-| **Syndicate Standing** | Standing items for each syndicate. "Standing per Plat" = standing spent to get 1 platinum, **smaller is better**. Has rank 0 / max rank rankings and the best item per source. |
-| **Mod / Endo** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
-| **Plains resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
-| **Storage** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
-| **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
-| **Void dust** | Expected value of Vosfor packs and platinum value per exchange. |
-| **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". |
-| **Void Trader** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. |
-| **Weekly / daily price change** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
-| **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For experienced traders as a reference; **re-check buy / sell orders before you trade**. |
-
-#### How to use "Paste List"
-
-On This Week, Nightwave or Void Trader, click "Paste List" and paste item names:
-
-- Separators: **new lines, commas, periods, enumeration commas, semicolons**, in Chinese or English punctuation.
-- Names must match the site's names; Traditional, Simplified and English names are all recognised.
-- Click "Apply and show list" to tick every item in the list; names that can't be found are listed for you to check.
-- One name per line is safest (some names may contain a period).
-
----
-
-### FAQ
-
-**Why do prices differ from the game?**
-The site shows an **order snapshot** fetched every 12 hours; weekly prices are last week's median, not live trade prices. For actual trading, check the game and warframe.market.
-
-**Why does an item have no source, or an odd name?**
-Sources and multilingual names live in hand-maintained tables (`manual/`), and new items may not be filled in yet. Please report it with an Issue template, or edit the table on GitHub and submit the change.
-
-**Why do some items have no price?**
-Items with no buy or sell orders, or too little data after just being listed, show blank or 0. Use "min buy / min sell orders" to filter them out.
-
-**Do my settings follow me?**
-Page order, hidden items, ticked lists, language and cursor are stored in your own browser, so they reset on another computer or after clearing data. Use backup export / import in the right panel to move them.
-
-### How the project works
-
-```
-GitHub Actions (runs automatically every 12 hours)
- ├─ WFM_Searcher.py        fetch orders for all tradable items on warframe.market, save as data/snapshots/*.json.gz
- ├─ scripts/build_site.py  snapshots + hand-kept tables in manual/ → site/data.js, site/history.js
- ├─ Deploy to GitHub Pages the live site updates automatically
- └─ Commit the new snapshot back to the repository
-```
-
-- Folders: `data/snapshots/` holds the raw snapshots; `legacy/` holds historical prices exported from the spreadsheet before 2026-12-07; `manual/` holds hand-maintained lookup tables (item sources, standing, endo conversion, exchange, language table, all CSV and editable right on GitHub); `scripts/` holds build and check scripts.
-- Item names and source names always follow `manual/lang_table.csv` and `manual/src_names.csv`; nothing is auto-translated at build time. New items missing from the tables are listed in `待處理清單.txt`.
-- For the format of the hand-kept tables, the routine after big game updates and building on your own computer, see **[docs/usage.md](docs/usage.md)**.
-
-### Progress
-
-- [x] Import the API from WFM, parse and filter all tradable items.
-- [x] Highest buyer bids and lowest seller asks, rank 0 / max rank prices for mods and arcanes.
-- [x] Keep a snapshot every run to track price movement and history.
-- [x] Generate the website directly, with no Google Sheets dependency (2026/12).
-- [x] Website: multi-page market analysis, Traditional / Simplified / English switching, custom page order and hiding, video mode.
-- [x] Public URL through GitHub Pages.
-- [ ] Keep filling in sources and language entries for new items.
-- [ ] Improve pages and calculations based on feedback.
-
-An early version presented the data in a Google Sheet; the sample sheet is still here (updated by hand by the author, irregularly):
-https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYwtzo/edit?usp=sharing
-
-### Feedback and contact
-
-If you find a wrong price or category, or want a new feature, please report it in this repository's **Issues** (ready-made templates are available). For security problems see [SECURITY.md](SECURITY.md) and report privately.
-
-### Contributing
-
-- **Report a problem**: open an **Issue** and pick a template (wrong item data, bug, feature request).
-- **Fix the tables**: the CSVs in `manual/` can be edited right on GitHub; submit a Pull Request. Item and source names must follow `manual/lang_table.csv` and `manual/src_names.csv`; please don't translate them yourself.
-
-### Acknowledgements
-
-Data comes from the public API of [warframe.market](https://warframe.market). Warframe is a trademark of Digital Extremes Ltd.; this project is not affiliated with it.
-
-### License
-
-[MIT License](LICENSE) © 2026 小刺 Spines (Howard Lin)
 
 ---
 
