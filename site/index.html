@@ -60,7 +60,8 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
 @keyframes nxbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 #content.fo{opacity:0;transition:opacity .22s ease}
 .ni.dover{outline:1px dashed var(--cyan)}.ni.dragging{opacity:.4}
-.chip.dover,.blk.dover{outline:1px dashed var(--cyan)}
+.pw{position:relative;display:inline-flex}.pw .pwx{position:absolute;top:-7px;right:-3px;background:none;border:0;color:var(--dim);font-size:16px;line-height:1;padding:2px 3px;cursor:pointer;opacity:0;transition:opacity .15s}.pw:hover .pwx{opacity:.4}.pw .pwx:hover{opacity:.95;color:#fff}
+.chip.dover,.blk.dover,.lp.dover{outline:1px dashed var(--cyan)}
 .chip .cx{margin-left:8px;color:var(--dim);font-size:15px;opacity:0;transition:opacity .15s}.chip:hover .cx{opacity:.35}.chip .cx:hover{opacity:.95;color:#fff}
 .bt .bx{margin-left:auto;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer;padding:0 4px;opacity:0;transition:opacity .15s}.bt:hover .bx{opacity:.35}.bt .bx:hover{opacity:.95;color:#fff}
 .chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap}
@@ -298,6 +299,13 @@ function vb(p,all){let bl=p.blocks.slice();const o=(S.blkOrder||{})[p.id];
 function blkMove(p,from,to){S.blkOrder=S.blkOrder||{};S.blkOrder[p.id]=moveIn(vb(p,true).map(b=>b.id),from,to);save()}
 function blkHide(p,id){S.blkHide=S.blkHide||{};const a=S.blkHide[p.id]=S.blkHide[p.id]||[];if(vb(p).length<=1||a.includes(id))return;a.push(id);save()}
 applyNavOrder();
+const hidList=k=>((S.blkHide||{})[k]||[]);
+const hidAdd=(k,id)=>{S.blkHide=S.blkHide||{};const a=S.blkHide[k]=S.blkHide[k]||[];if(!a.includes(id)){a.push(id);save()}};
+const hidCount=()=>[S.page,S.page+'.pk'].reduce((n,k)=>n+hidList(k).length,0);
+function xBtn(cls,fn){const x=document.createElement('button');x.className=cls;x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();fn()};return x}
+function dragWire(el,handle,k,id,after){handle.draggable=true;handle.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',id);ev.dataTransfer.effectAllowed='move'};
+  el.ondragover=ev=>{ev.preventDefault();el.classList.add('dover')};el.ondragleave=()=>el.classList.remove('dover');
+  el.ondrop=ev=>{ev.preventDefault();el.classList.remove('dover');const f=ev.dataTransfer.getData('text/plain');if(f&&f!==id){S.blkOrder=S.blkOrder||{};const cur=(S.blkOrder[k]||[]);S.blkOrder[k]=moveIn(cur.includes(f)&&cur.includes(id)?cur:after.order,f,id);save();after.redraw()}}}
 function buildNav(){
   const box=$('#navlist');box.innerHTML='';
   const hid=S.navHide||(S.navHide=[]);
@@ -321,8 +329,8 @@ function buildNav(){
   r.onclick=()=>{S.navHide=[];save();buildNav()};
   const ro=$('#nro');ro.style.display=Array.isArray(S.navOrder)&&S.navOrder.length?'':'none';ro.textContent=conv('還原預設頁面順序',S.lang);
   ro.onclick=()=>{S.navOrder=null;save();location.reload()};
-  const rb=$('#nrb'),hb=((S.blkHide||{})[S.page]||[]).length;rb.style.display=hb?'':'none';rb.textContent=conv('顯示此頁全部小頁面',S.lang)+' ('+hb+')';
-  rb.onclick=()=>{S.blkHide[S.page]=[];save();render()};
+  const rb=$('#nrb'),hb=hidCount();rb.style.display=hb?'':'none';rb.textContent=conv('顯示此頁全部小頁面',S.lang)+' ('+hb+')';
+  rb.onclick=()=>{S.blkHide=S.blkHide||{};S.blkHide[S.page]=[];S.blkHide[S.page+'.pk']=[];save();render()};
   updNext();
 }
 /* 每頁正下方的「下一頁」箭頭：跳到選單中沒被隱藏的下一頁；已是最後一頁就不顯示 */
@@ -546,7 +554,11 @@ function blockEl(p,b){
   let sum=null;
   if(p.pick){
     const pk0=pkGet(p),nEl=t.querySelector('.n');
-    const mk=(txt,fn)=>{const x=document.createElement('button');x.className='chip';x.textContent=txt;x.onclick=fn;t.insertBefore(x,nEl);return x};
+    const PKK=p.id+'.pk',PKI={};
+    const mk=(txt,fn)=>{const x=document.createElement('button');x.className='chip';x.textContent=txt;x.onclick=fn;const w=document.createElement('span');w.className='pw';w.appendChild(x);x._w=w;
+      const id=['mode','list','clear','paste'][Object.keys(PKI).length];PKI[id]=x;
+      w.appendChild(xBtn('pwx',()=>{hidAdd(PKK,id);w.style.display='none';buildNav()}));
+      if(hidList(PKK).includes(id))w.style.display='none';t.insertBefore(w,nEl);return x};
     const b1=mk('',()=>{pk0.mode='pick';ctl()}),b2=mk('',()=>{pk0.mode='list';const rc=cols.find(c=>c.l.startsWith('白金/每')&&c.l.endsWith('(0等)'));if(p.pick.order)delete sortState[key];else if(rc)sortState[key]={i:rc.i,d:-1};ctl()}),b3=mk('',()=>{pk0.sel={};pkSave(p);ctl()});
     const b4=mk('',()=>openPaste());
     const norm=s=>String(s).toLowerCase().replace(/\s+/g,' ').trim();
@@ -756,8 +768,12 @@ function renderHist(){
   const rows=r?r.rows:[];
   const heads=[['商品名','l'],['基準價'],['今日價'],['漲跌'],['漲跌幅'],['走勢','c']];
   const mk=(title,list,up)=>listPane(title,heads,list.map(x=>[nameCell(x.i),f1(x.base),f1(x.now),{h:sg(x.chg,1),cls:up?'up':'dn'},{h:sg(x.pct,1)+'%',cls:up?'up':'dn'},spark(x.sp,up)]));
-  wrap.appendChild(mk('漲幅排行',rows.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct),true));
-  wrap.appendChild(mk('跌幅排行',rows.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct),false));
+  const pH={id:'hist',blocks:[{id:'up'},{id:'dn'}]},vH=vb(pH);
+  const mkH={up:()=>mk('漲幅排行',rows.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct),true),dn:()=>mk('跌幅排行',rows.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct),false)};
+  vH.forEach(({id})=>{const el=mkH[id]();const t=el.querySelector('.bt');el.classList.add('lp');
+    if(t){t.style.cursor='grab';dragWire(el,t,'hist',id,{order:vb(pH,true).map(x=>x.id),redraw:renderHist});
+      if(vH.length>1)t.appendChild(xBtn('bx',()=>{blkHide(pH,id);buildNav();renderHist()}))}
+    wrap.appendChild(el)});
 }
 
 /* ---------- 交易機會榜 ---------- */
@@ -767,7 +783,12 @@ function renderOpp(){
   if(!H){noHist();return}
   const o=S.opp,bs=o.basis;
   const chips=document.createElement('div');chips.className='chips';
-  OPP.forEach(([id,n])=>{const b=document.createElement('button');b.className='chip'+(id===o.tab?' on':'');b.textContent=zh(n);b.onclick=()=>{o.tab=id;save();renderOpp()};chips.appendChild(b)});
+  const pO={id:'opp',blocks:OPP.map(([id,n])=>({id,title:n}))},vO=vb(pO);
+  if(!vO.some(b=>b.id===o.tab))o.tab=vO[0].id;
+  vO.forEach(({id,title:n})=>{const b=document.createElement('button');b.className='chip'+(id===o.tab?' on':'');b.appendChild(document.createTextNode(zh(n)));b.onclick=()=>{o.tab=id;save();renderOpp()};
+    dragWire(b,b,'opp',id,{order:vb(pO,true).map(x=>x.id),redraw:renderOpp});
+    if(vO.length>1)b.appendChild((()=>{const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(pO,id);buildNav();renderOpp()};return x})());
+    chips.appendChild(b)});
   {const ch=hintT('opp',o.tab);if(ch)chips.appendChild(ch)}
   content.appendChild(chips);
   const c=mkCtl();
