@@ -39,7 +39,7 @@ class Ctx:
         for r in readcsv(os.path.join(manual, 'source_class.csv')):
             n = self.n(r[0].strip())
             if n and n not in self.sources:
-                self.sources[n] = [x.strip() for x in r[7:16]] + [''] * (9 - len(r[7:16]))
+                self.sources[n] = [x.strip() for x in r[7:]] + [''] * max(0, 9 - len(r[7:]))
                 self.tags[n] = [x.strip() for x in r[1:7]]
     def n(self, name):
         """舊名稱/暫代名稱 → 現行名稱 (name_aliases.csv)"""
