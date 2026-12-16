@@ -93,24 +93,24 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | Page | Purpose and how to read it |
 |---|---|
 | **Cover** | Shows this week's date range (the start date is editable), the disclaimer and credit. |
-| **This Week** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. |
+| **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. |
 | **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
-| **Source** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
+| **Sources** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
 | **Syndicate Standing** | Standing items for each syndicate. "Standing per Plat" = standing spent to get 1 platinum, **smaller is better**. Has rank 0 / max rank rankings and the best item per source. |
-| **Mod / Endo** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
-| **Plains resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
-| **Storage** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
+| **Arcane Vosfor** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
+| **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
+| **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
-| **Void dust** | Expected value of Vosfor packs and platinum value per exchange. |
+| **Vosfor Packs** | Expected value of Vosfor packs and platinum value per exchange. |
 | **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". |
-| **Void Trader** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. |
-| **Weekly / daily price change** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
+| **Baro Ki'Teer** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. |
+| **Weekly/Daily Spread** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
 | **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For experienced traders as a reference; **re-check buy / sell orders before you trade**. |
 
 #### How to use "Paste List"
 
-On This Week, Nightwave or Void Trader, click "Paste List" and paste item names:
+On This Week's Highlights, Nightwave or Baro Ki'Teer, click "Paste List" and paste item names:
 
 - Separators: **new lines, commas, periods, enumeration commas, semicolons**, in Chinese or English punctuation.
 - Names must match the site's names; Traditional, Simplified and English names are all recognised.
