@@ -1,6 +1,6 @@
 # Warframe-Market-Searcher
 
-<p align="center"><b>每週白金行情 · Weekly Platinum Market</b></p>
+<p align="center"><b>Warframe 白金掛單分析 · Warframe Platinum Order Analysis</b></p>
 
 <p align="center"><a href="#繁體中文">繁體中文</a> · <a href="#english">English</a> · <a href="#简体中文">简体中文</a></p>
 
