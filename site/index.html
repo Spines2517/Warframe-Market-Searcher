@@ -809,7 +809,7 @@ function spark(v,up){
 }
 /* 標題「白金」配色：白字外圍銀白＋中間一橫藍；英文 Platinum 的 i：點藍、豎銀白 */
 const PSV='#e3eaf0',PBL='#52d6ea';
-const platFx=s=>s.replace(/白/g,'<svg class="pw1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"><path d="M56 2 L46 18" stroke="'+PSV+'"/><path d="M11 22.5H89V94H11Z" stroke="'+PSV+'"/><path d="M15 58.5H85" stroke="'+PBL+'" class="pb"/></g></svg>')
+const platFx=s=>s.replace(/白/g,'<svg class="pw1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"><path d="M56 2 L46 18" stroke="'+PSV+'"/><path d="M11 22.5H89V94H11Z" stroke="'+PSV+'"/><path d="M16 58.5H84" stroke="'+PBL+'" class="pb" stroke-linecap="butt"/></g></svg>')
   .replace(/Platinum/g,'Plat<svg class="pi1" viewBox="0 0 30 80" xmlns="http://www.w3.org/2000/svg"><rect x="8.5" y="22" width="13" height="50" fill="'+PSV+'"/><circle cx="15" cy="8.2" r="7.8" fill="'+PBL+'" class="pb"/></svg>num');
 const zh=k=>conv(k,S.lang);
 const f1=v=>v==null?'—':fmt(v,{dec:Math.abs(v)>=1000?0:1});
