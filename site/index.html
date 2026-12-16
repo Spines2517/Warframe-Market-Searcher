@@ -134,6 +134,7 @@ thead tr:first-child th.g.e:first-child{border-right:1px solid var(--grid)!impor
 th.g.e{background:#142230;border-bottom:0;border-right:0;box-shadow:0 -1px 0 #142230}
 th.g{top:0;font-size:15px;color:var(--cyan);cursor:default;border-bottom:1px solid var(--line);background:#0f1b27;text-align:center;box-shadow:0 -1px 0 #0f1b27}
 td{padding:6px 10px;border-bottom:1px solid #223445;white-space:nowrap}
+td.cap{max-width:340px;overflow:hidden;text-overflow:ellipsis}
 td.t{text-align:left;color:#e6edf2}
 td.r{text-align:right}
 /* 概覽：同一列有多個商品名時，各組之間留出明顯間隔並交替底色 */
@@ -259,7 +260,7 @@ const UIEN={"每日 平均核心/白金":"Daily avg endo per plat","每週 平�
 '開場(本週日期)':'Intro (This Week)','概覽':'Overview','最低值':'Min Value','入手方式分類篩選':'Source Category Filter','以聲望為基準的項目表':'Standing-Based Items','豆卡表':'Mods For Dissolution','平原資源相關':'Plains Resources','兌換':'Exchange','賦能組合包':'Arcane Bundles','儲藏箱':'Storage Containers','周/日價差比較':'Weekly/Daily Spread','交易機會榜':'Trade Opportunities',
 '聲望 · 0等':'Standing · Rank 0','聲望 · 滿等':'Standing · Max Rank','入手方式':'Source','每白金/聲望':'Standing per Plat','名稱':'Name','滿等':'Max Rank','0等':'Rank 0','每日(僅十等) 最高買價':'Daily (Rank 10 only) Highest Bid','每白金換多少豆子':'Endo per Plat','每日(僅十等) 最低賣價':'Daily (Rank 10 only) Lowest Ask','每白金投入多少豆子':'Endo Spent per Plat','每週(僅十等) 最高買價':'Weekly (Rank 10 only) Highest Bid','每週(僅十等) 最低賣價':'Weekly (Rank 10 only) Lowest Ask',
 '商品名':'Item','最高買單價格(0等)':'Highest Bid (Rank 0)','價格':'Price','最高買單價格(滿等)':'Highest Bid (Max Rank)','價格/每兌換':'Price per Exchange','各自期望值':'Expected Value by Source','期望值 週 價格/兌換數':'Expected · Weekly · Price/Exchange','期望值 日 價格/兌換數':'Expected · Daily · Price/Exchange',
-'總表入手標籤':'Source Tag','總表標籤數':'Tag Count (Master)','匯入表標籤數':'Tag Count (Import)','匯入標籤排序':'Tag Ranking','數量':'Count','文字篩選 / 全篩表':'Text Filter / Full List','總表文字篩選':'Master Text Filter','全篩表':'Full Filter','最大等級':'Max Rank','標籤1':'Tag 1','標籤2':'Tag 2','標籤3':'Tag 3','標籤4':'Tag 4','數值':'Value','反向篩選表':'Reverse Filter','反向篩選':'Reverse Filter','0等最高價':'Rank 0 Highest','滿等最高價':'Max Rank Highest','最高價':'Highest',
+'數量':'Count','文字篩選 / 全篩表':'Text Filter / Full List','總表文字篩選':'Master Text Filter','全篩表':'Full Filter','最大等級':'Max Rank','數值':'Value','反向篩選表':'Reverse Filter','反向篩選':'Reverse Filter','0等最高價':'Rank 0 Highest','滿等最高價':'Max Rank Highest','最高價':'Highest',
 '商品明細(依聲望來源)':'Items (by Standing Source)','聲望來源':'Standing Source','聲望':'Standing','額外倍數(滿等)':'Bonus Multiplier (Max)','掛買單總數':'Buy Orders','掛賣單總數':'Sell Orders','最高買(0等)':'Top Bid (R0)','最低賣(0等)':'Low Ask (R0)','最高買(滿等)':'Top Bid (Max)','最低賣(滿等)':'Low Ask (Max)','價差(0等)':'Spread (R0)','價差(滿等)':'Spread (Max)','每白金聲望(0等)':'Standing/Plat (R0)','每白金聲望(滿等)':'Standing/Plat (Max)','每白金聲望排行 (最高買單 0等)':'Standing/Plat Ranking (Top Bid, R0)','每白金聲望排行 (最高買單 滿等)':'Standing/Plat Ranking (Top Bid, Max)','各入手方式最佳 (0等)':'Best per Source (R0)','各入手方式最佳 (滿等)':'Best per Source (Max)',
 '每日 平均核心/白金 · 買':'Daily Avg Endo/Plat · Buy','每日 平均核心/白金 · 賣':'Daily Avg Endo/Plat · Sell','每週 平均核心/白金 · 買':'Weekly Avg Endo/Plat · Buy','每週 平均核心/白金 · 賣':'Weekly Avg Endo/Plat · Sell','滿等最高價':'Max Rank Highest','0等最高價':'Rank 0 Highest','滿等最低價':'Max Rank Lowest','0等最低價':'Rank 0 Lowest','核心/白金':'Endo/Plat','每日(僅十等)':'Daily (Rank 10 only)','每週(僅十等)':'Weekly (Rank 10 only)','最高買價(滿等)':'Highest Bid (Max)','最低賣價(滿等)':'Lowest Ask (Max)','每白金換豆子':'Endo per Plat','每白金投入豆子':'Endo Spent per Plat','核心換算表(可兌換/需投入)':'Endo Conversion Table','可兌換核心':'Endo Gained',
 '商品明細':'Item Details','來源':'Source','週(上週中位數)':'Weekly (Last Week Median)','日(最新一天)':'Daily (Latest)','平原資源價格':'Plains Resource Prices','保育活動等(原樣)':'Conservation etc. (Raw)','需兌換數':'Cost to Exchange','週 價格/兌換數':'Weekly Price/Exchange','週 價格/每小時':'Weekly Price/Hour','日 價格/兌換數':'Daily Price/Exchange','日 價格/每小時':'Daily Price/Hour','兌換物資源效率':'Exchange Resource Efficiency','兌換物':'Currency','一輪平均可獲得':'Avg per Run','一小時可打幾輪':'Runs per Hour','一小時平均獲得':'Avg per Hour','備註':'Notes','價格/兌換':'Price/Exchange','價格/每小時':'Price per Hour','抽取機率':'Drop Chance','抽取':'Drop','週 期望值p':'Weekly Expected p','日 期望值p':'Daily Expected p','各來源期望值':'Expected Value by Source','週 期望值(0等)':'Weekly Expected (R0)','週 期望值(滿等)':'Weekly Expected (Max)','日 期望值(0等)':'Daily Expected (R0)','日 期望值(滿等)':'Daily Expected (Max)','價格/每兌換 排行':'Price/Exchange Ranking',
@@ -774,7 +775,7 @@ function blockEl(p,b){
           if(gMulti&&nameOf(grpDefs[gIdx[k]])===c.i){const gi=gIdx[k],nb=document.createElement('button');nb.className='hx';nb.textContent='×';nb.title=conv('隱藏此列',S.lang);
             nb.onclick=()=>{S.hidden[gkey(gi,grpDefs[gi].map(ci=>r[ci]))]={label:L(v,p),where:L(p.name+' › '+b.title,p)+(c.grp?' · '+L(c.grp,p):'')};save();draw();renderSide()};
             td.appendChild(nb);td.appendChild(document.createTextNode(L(v,p)))}
-          else td.textContent=L(v,p)}
+          else{td.textContent=L(v,p);if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}}
         else td.textContent=fmt(v,c);
         tr.appendChild(td)});
       frag.appendChild(tr);
