@@ -84,7 +84,8 @@ for ch in chars:
     if ord(ch) < 0x2E80: continue
     s = t2s_cc.convert(ch)
     if s != ch: t2s_chars[ch] = s
-data = {'pages': pages, 't2s_terms': {t: s for t, s in LS.items() if t != s}, 't2s_chars': t2s_chars,
+UI_S = {'虛空塵': '荧尘'}      # 介面用詞：簡體的固定叫法 (不是逐字轉換出來的「虚空尘」)
+data = {'pages': pages, 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
         'e_terms': {t: e for t, e in LE.items() if t != e}, 'se_terms': {s_: e for s_, e in SE.items() if s_ != e}}
 os.makedirs(OUTD, exist_ok=True)
 with open(os.path.join(OUTD, 'data.js'), 'w', encoding='utf-8') as f:
