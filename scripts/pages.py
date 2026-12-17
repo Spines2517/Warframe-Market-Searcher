@@ -265,6 +265,29 @@ def page_newitems(cx, snap_rows, days=7):
             cols.append({'l': l, 'g': gk, 'grp': grp})
     return {'id': 'new', 'name': '新商品', 'blocks': [{'id': 'main', 'title': '新商品（資料最久不超過一週）', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
+# ---------------- Prime重生（入庫核桃 + Prime 戰甲／武器，可挑選，欄位同新商品） ----------------
+def page_prime(cx, snap_rows):
+    """入手方式含「入庫核桃」的遺物，加上 Prime 戰甲／武器 (標籤有 prime，且有 warframe 或 weapon，排除 MOD)。
+    沒有兌換物欄位，欄位與新商品相同；可挑選，勾選結果存在瀏覽器。"""
+    live = {cx.n((r[1] or '').strip()) for r in snap_rows}
+    relics, primes, seen = [], [], set()
+    for r in readcsv(os.path.join(cx.M, 'source_class.csv')):
+        n = cx.n(r[0].strip())
+        if not n or n in seen or n not in live: continue
+        tags, srcs = [t.strip() for t in r[1:7]], [x.strip() for x in r[7:]]
+        if '入庫核桃' in srcs: relics.append(n); seen.add(n)
+        elif 'prime' in tags and ('warframe' in tags or 'weapon' in tags) and 'mod' not in tags: primes.append(n); seen.add(n)
+    rows = []
+    for n in relics + primes:
+        it = item_row(cx, 'Prime重生', n)
+        rows.append(['Prime重生', n] + it[2:8] + it[10:16])
+    cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}]
+    for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
+        for l in BASE[:6]:
+            cols.append({'l': l, 'g': gk, 'grp': grp})
+    return {'id': 'prime', 'name': 'Prime重生', 'pick': {'keep': True, 'order': True, 'list': '本期清單', 'clear': '清空本期'},
+            'blocks': [{'id': 'main', 'title': 'Prime重生', 'cols': cols, 'rows': rows, 'groupCol': None}]}
+
 def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
     """exchange=False：沒有「需兌換數」(例如儲藏箱，只有抽取機率與期望值)，不放需兌換數、價格/兌換數、排行。"""
     rows, raw_p = [], []
