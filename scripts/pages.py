@@ -118,19 +118,25 @@ def page_rep(cx):
             for n, s in srcs:
                 if s[col] and s[col] not in seen: seen.add(s[col]); order.append(s[col])
         val = {n: v for n, v, _ in rk}
-        out = []
+        out, cand = [], {}
         for src in order:
             m = min(val[n] for n, s in srcs if src in s)
             name = None
+            lst, got = [], set()
             for col in range(3):
                 for n, s in srcs:
-                    if s[col] == src and val[n] == m: name = n; break
-                if name: break
-            out.append([src, m, name])
-        return out
+                    if s[col] == src and n not in got: got.add(n); lst.append([val[n], n])      # 候選清單 (同值時的先後順序同上)
+                    if s[col] == src and val[n] == m and name is None: name = n
+            out.append([src, m, name]); cand[src] = lst
+        return out, cand
     r0, r1 = rank(1), rank(2)
     r0d, r1d = rank(3), rank(4)
-    def blkr(id_, title, labels, rows_, g='週'): return {'id': id_, 'title': title, 'cols': [{'l': l} for l in labels], 'rows': rows_, 'groupCol': None, 'key': [1], 'g': g}
+    def blkr(id_, title, labels, rows_, g='週'):
+        cand = None
+        if isinstance(rows_, tuple): rows_, cand = rows_          # 各入手方式最佳：附上候選清單，網站套用篩選時重新選出第一名
+        d = {'id': id_, 'title': title, 'cols': [{'l': l} for l in labels], 'rows': rows_, 'groupCol': None, 'key': [1], 'g': g}
+        if cand is not None: d['cand'] = cand
+        return d
     b = [main,
          blkr('r0', '週 每白金聲望排行 (最高買單 0等)', ['名稱', '每白金/聲望', '入手方式'], r0),
          blkr('r1', '週 每白金聲望排行 (最高買單 滿等)', ['名稱', '每白金/聲望', '入手方式'], r1),
@@ -448,6 +454,8 @@ def page_overview(P):
     R, E, PL, EX, AR = (_blocks(P[k]) for k in ('rep', 'endo', 'plain', 'exch', 'arc'))
     out = [mk('rep0', '週 聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows'], [('rep', 's0', 3)]),
            mk('rep1', '週 聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'], [('rep', 's1', 3)])]
+    for _d, _k in zip(out, ('s0', 's1')):
+        if R[_k].get('cand'): _d['cand'] = R[_k]['cand']
     out.append(mk('plain', '週 平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None), [('plain', 'pr_0', 2), ('plain', 'pr_1', 2)]))
     ev = [E['vd_0'], E['vd_1'], E['vw_0'], E['vw_1']]
     out.append(mk('endo', '豆卡表', ['滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子', '滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子'],

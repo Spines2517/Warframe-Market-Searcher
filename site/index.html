@@ -852,9 +852,17 @@ function blockEl(p,b){
   let stkN=0;while(stkN<2&&stkN<cols.length&&!cols[stkN].num)stkN++;
   const pk=p.pick?pkGet(p):null;
   let shown=0,view=[],stkL=[];
+  /* 「各入手方式最佳」：每個入手方式只留一名第一名，套用最少買賣單／最低值後，要從剩下的候選裡重新選，而不是把整列拿掉 */
+  function bestRows(){const mn=S.minV[key]||0,o=[];
+    b.rows.forEach(r=>{const c=b.cand[r[0]];if(!c){o.push(r);return}
+      let bs=null;for(const [v,n] of c){if(v<mn)continue;
+        if(S.minB||S.minS){const e=CNT[n]||CNT[conv(n,'s')];if(e&&!(e.b>=S.minB&&e.s>=S.minS))continue}
+        if(bs==null||v<bs[0])bs=[v,n]}
+      if(bs)o.push([r[0],bs[0],bs[1]].concat(r.slice(3)))});
+    return o}
   function filtered(){
     const gs=grpSel?grpSel.value:'';
-    let rows=(gMulti?regroup():b.rows).filter(r=>{
+    let rows=(gMulti?regroup():(b.cand?bestRows():b.rows)).filter(r=>{
       if(pk&&pk.mode==='list')return !!pk.sel[r[1]];
       if(!gMulti&&S.hidden[hkey(p,b,r)])return false;
       if(gs&&String(r[b.groupCol])!==gs)return false;
