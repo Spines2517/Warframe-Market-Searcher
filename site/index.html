@@ -177,10 +177,10 @@ tr:hover td{background:rgba(82,214,234,.09)}
 td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 .spark{display:block;margin:auto}
 /* 側欄 */
-#side{position:absolute;right:0;top:106px;bottom:20px;width:440px;transform:translateX(100%);transition:transform .25s;z-index:30;display:flex;flex-direction:column}
+#side{position:absolute;right:0;top:106px;bottom:20px;width:440px;transform:translateX(100%);transition:transform .25s;z-index:30;display:flex;flex-direction:column;overflow-y:auto}
 #side.open{transform:translateX(-40px)}
 #side .bt{justify-content:space-between}
-#side .list{flex:1;overflow:auto;padding:8px 14px}
+#side .list{flex:1 0 96px;overflow:auto;padding:8px 14px}
 #side .it{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #16232f;font-size:15px}
 #side .it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #side .it small{color:var(--dim);display:block;font-size:13px}
@@ -194,6 +194,17 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 #side .cv .cvb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #side .cv .cvb button{height:34px;font-size:14px;width:100%;white-space:nowrap}
 #side .cv .cvn{margin-top:6px;font-size:12px;color:var(--dim)}
+#side .cv #cvpv{display:block;max-width:100%;max-height:200px;margin:0 auto 8px;border:1px solid #2b3d4d;background:#06090d}
+#side .cv .cvr,#side .cv .cvc{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+#side .cv .cvl{color:var(--dim);white-space:nowrap;margin-right:2px}
+#side .cv .cvr button{height:28px;font-size:13px;padding:0 10px}
+#side .cv .cvr button.on{border-color:#52d6ea;color:#52d6ea}
+#side .cv #cvsw{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+#side .cv .sw{width:22px;height:22px;border-radius:50%;border:2px solid #2b3d4d;padding:0;cursor:pointer}
+#side .cv .sw.on{border-color:#fff;box-shadow:0 0 0 2px #52d6ea55}
+#side .cv #cvcol{width:30px;height:28px;padding:0;border:1px solid #2b3d4d;background:none;cursor:pointer}
+#side .cv #cveye{width:34px;height:28px;padding:0;display:flex;align-items:center;justify-content:center}
+#side .cv #cveye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #side .ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 12px;border-top:1px solid #16232f}
 #side .ft button{height:34px;font-size:14px;padding:0 10px;width:100%;white-space:nowrap}
 .empty{padding:40px;color:var(--dim);text-align:center;font-size:18px;line-height:1.9}
@@ -231,7 +242,12 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
    </div>
   <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div></div>
   <div class="gl cv"><div class="gh" data-t="影片封面">影片封面</div>
+   <canvas id="cvpv" width="1280" height="720"></canvas>
+   <div class="cvr"><span class="cvl" data-t="預覽">預覽</span><button id="cvr169" data-t="16:9">16:9</button><button id="cvr43" data-t="4:3">4:3</button></div>
    <input type="text" id="cvhook" maxlength="24" data-tp="關鍵字（選填，會放在日期上方）" placeholder="關鍵字（選填，會放在日期上方）">
+   <div class="cvc"><span class="cvl" data-t="關鍵字顏色">關鍵字顏色</span><div id="cvsw"></div>
+    <input type="color" id="cvcol" data-ti="自訂顏色">
+    <button id="cveye" data-ti="吸色（點選畫面上的任何顏色）"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 1-8 8-4 1 1-4 8-8z"/><path d="M13 5l6 6"/><path d="M5 19l-1 1"/></svg></button></div>
    <div class="cvb"><button id="cv169" data-t="下載 16:9">下載 16:9</button><button id="cv43" data-t="下載 4:3">下載 4:3</button></div>
    <div class="cvn" data-t="依目前語言與起始日產生 PNG">依目前語言與起始日產生 PNG</div></div>
   <div class="ft"><button id="glr" data-t="重設背光">重設背光</button><button id="rall" data-t="全部還原">全部還原</button><button id="exp" data-t="匯出備份">匯出備份</button><button id="imp" data-t="匯入備份">匯入備份</button><input type="file" id="impf" accept=".json" style="display:none"></div>
@@ -340,7 +356,7 @@ function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textCo
 /* ---------- 左側選單 ---------- */
 const NAMES={intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'入手方式',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',hist:'週/日價差比較',opp:'交易機會榜'};
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
-Object.entries({'影片封面':'Video cover','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
+Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','交易機會榜':'Opportunities'}[k]});
 const PAGES=[{id:'intro',name:NAMES.intro}].concat(D.pages.map(p=>({id:p.id,name:p.name,lang:p.lang}))).concat([{id:'hist',name:NAMES.hist},{id:'opp',name:NAMES.opp}]);
 if(S.page==='videosc')S.page='video';
@@ -449,7 +465,7 @@ function coverFx(ch,size,weight,FF,kind){
   let t=0;for(let x=x0;x<=x1&&ink(x,yy);x++)t++;t=t||Math.round(size*.09);
   return {ox,base,rect:[x0+t,r[0],wid-2*t,r[1]-r[0]+1],w:W,h:H}
 }
-async function makeCover(W,H,hook){
+async function makeCover(W,H,hook,hcol){
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   const lang=S.lang,s0=startDate(),e0=new Date(s0);e0.setDate(e0.getDate()+6);
   const rng=ymd(s0)+' ~ '+ymd(e0);
@@ -474,7 +490,7 @@ async function makeCover(W,H,hook){
   let y=0;lines.forEach(l=>{y+=l.mt;l.y=y;y+=l.h});
   const dvY=y+24;y=dvY+dvH+22;
   const extra=[];
-  if(hook){extra.push({t:hook,size:46,ls:.04,w:700,col:'#52d6ea',gl:'rgba(82,214,234,.45)',gb:14,y:y,h:56});y+=62}
+  if(hook){const hc=hcol||'#52d6ea',hm=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hc),hg=hm?'rgba('+parseInt(hm[1],16)+','+parseInt(hm[2],16)+','+parseInt(hm[3],16)+',.45)':'rgba(82,214,234,.45)';extra.push({t:hook,size:46,ls:.04,w:700,col:hc,gl:hg,gb:14,y:y,h:56});y+=62}
   extra.push({t:rng,size:34,ls:.04,w:400,col:'#d8e2ea',gl:null,gb:0,y:y,h:42});y+=42;
   const bh=y,total=LW+GAP+tw,x0=(W-total)/2,tx=x0+LW+GAP,ty=(H-bh)/2;
   g.save();g.shadowColor='rgba(212,180,106,.5)';g.shadowBlur=22;g.drawImage(img,x0,(H-LH)/2,LW,LH);g.restore();
@@ -503,11 +519,34 @@ async function makeCover(W,H,hook){
 }
 async function saveCover(W,H){
   const hook=($('#cvhook').value||'').trim();
-  const cv=await makeCover(W,H,hook);
+  const cv=await makeCover(W,H,hook,S.cvc);
   const s0=startDate(),nm='WFM_cover_'+S.lang+'_'+s0.getFullYear()+pad(s0.getMonth()+1)+pad(s0.getDate())+'_'+W+'x'+H+'.png';
   cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
 }
 $('#cv169').onclick=()=>saveCover(1280,720);$('#cv43').onclick=()=>saveCover(1280,960);
+/* 封面預覽：側欄開著時，語言、起始日、關鍵字、顏色、比例任一改變就重畫；顏色用常用色票、色盤或滴管 */
+const CVCOL=[['青藍','#52d6ea'],['金','#d4b46a'],['白','#e3eaf0'],['橘','#f2994a'],['紅','#ef5350'],['綠','#66d19e'],['紫','#b794f6']];
+if(!/^#[0-9a-f]{6}$/i.test(S.cvc||''))S.cvc='#52d6ea';if(S.cvr!=='43')S.cvr='169';
+let cvKey='',cvTok=0;
+function cvUi(){
+  $('#cvr169').classList.toggle('on',S.cvr==='169');$('#cvr43').classList.toggle('on',S.cvr==='43');
+  document.querySelectorAll('#cvsw .sw').forEach(b=>{b.classList.toggle('on',b.dataset.c.toLowerCase()===S.cvc.toLowerCase());b.title=conv(b.dataset.n,S.lang)});
+  $('#cvcol').value=S.cvc;
+  document.querySelectorAll('#side .cv [data-ti]').forEach(e=>e.title=conv(e.dataset.ti,S.lang))}
+CVCOL.forEach(([n,c])=>{const b=document.createElement('button');b.className='sw';b.dataset.c=c;b.dataset.n=n;b.style.background=c;b.onclick=()=>cvSet(c);$('#cvsw').appendChild(b)});
+function cvSet(c){S.cvc=c;save();cvUi();cvPreview()}
+$('#cvcol').oninput=e=>cvSet(e.target.value);
+$('#cvr169').onclick=()=>{S.cvr='169';save();cvUi();cvPreview()};$('#cvr43').onclick=()=>{S.cvr='43';save();cvUi();cvPreview()};
+if(window.EyeDropper)$('#cveye').onclick=async()=>{try{const r=await new EyeDropper().open();cvSet(r.sRGBHex)}catch(e){}};
+else{$('#cveye').disabled=true;$('#cveye').dataset.ti='此瀏覽器不支援吸色，請改用色盤'}
+async function cvPreview(){
+  const hook=($('#cvhook').value||'').trim(),key=[S.lang,ymd(startDate()),hook,S.cvc,S.cvr].join('|');
+  if(key===cvKey)return;cvKey=key;const tk=++cvTok,W=1280,H=S.cvr==='43'?960:720;
+  const c=await makeCover(W,H,hook,S.cvc);if(tk!==cvTok)return;
+  const pv=$('#cvpv');pv.width=W;pv.height=H;pv.getContext('2d').drawImage(c,0,0)}
+$('#cvhook').addEventListener('input',()=>cvPreview());
+setInterval(()=>{if($('#side').classList.contains('open')){cvUi();cvPreview()}},400);
+cvUi();
 
 applyGlow();
 /* ---------- 自訂滑鼠圖示 (只在網頁內，原生滑鼠隱藏；背光跟「滑鼠」滑桿綁定) ---------- */
