@@ -149,10 +149,10 @@ def page_rep(cx):
     return {'id': 'rep', 'name': '以聲望為基準的項目表', 'layout': 'tabs', 'blocks': b}
 
 # ---------------- 共用 ----------------
-def rank_desc(rows, ci, vi):
+def rank_desc(rows, ci, vi, si=None):
     """sort({FILTER(名稱, 值<>"", 值<>0), FILTER(值,...)}, 值, 0) → 由大到小(穩定排序)"""
-    out = [[r[ci], r[vi]] for r in rows if isinstance(r[vi], (int, float)) and r[vi] != 0]
-    out.sort(key=lambda x: -x[1])
+    out = [[r[ci], r[vi]] + ([r[si]] if si is not None else []) for r in rows if isinstance(r[vi], (int, float)) and r[vi] != 0]
+    out.sort(key=lambda x: -x[1])      # si：多帶一欄「來源」，排行表不會只有兩欄太空
     return out
 
 def item_row(cx, src, name):
@@ -173,9 +173,9 @@ def panes(id_, title, defs):
 def page_plain(cx):
     items = [item_row(cx, r[0].strip(), cx.n(r[1].strip())) for r in readcsv(os.path.join(cx.M, 'plains.csv')) if r[1].strip()]
     main = {'id': 'main', 'title': '商品明細', 'cols': base_cols(), 'rows': items, 'groupCol': 0}
-    lab = ['商品名', '價格']
-    pr = panes('pr', '週 平原資源價格', [(rank_desc(items, 1, 4), lab, '0等'), (rank_desc(items, 1, 6), lab, '滿等')])
-    prd = panes('prd', '日 平原資源價格', [(rank_desc(items, 1, 12), lab, '0等'), (rank_desc(items, 1, 14), lab, '滿等')])
+    lab = ['商品名', '價格', '來源']
+    pr = panes('pr', '週 平原資源價格', [(rank_desc(items, 1, 4, 0), lab, '0等'), (rank_desc(items, 1, 6, 0), lab, '滿等')])
+    prd = panes('prd', '日 平原資源價格', [(rank_desc(items, 1, 12, 0), lab, '0等'), (rank_desc(items, 1, 14, 0), lab, '滿等')])
     # 保育活動等：各來源(有買價的)列出 商品名… 再接 價格…
     srcs, seen = ['來源'], {'來源'}
     for it in items:
@@ -209,8 +209,8 @@ def page_exchange(cx):
     items = {'id': 'items', 'title': '兌換物資源效率', 'cols': [{'l': h} for h in ['兌換物', '名稱', '一輪平均可獲得', '一小時可打幾輪', '一小時平均獲得', '備註']], 'rows': res_rows, 'groupCol': None}
     b = [main, items]
     for id_, t, (a, c), unit in (('w1', '週 價格/兌換數 排行', (20, 21), '價格/每兌換'), ('w2', '週 價格/每小時 排行', (22, 23), '價格/每小時'), ('d1', '日 價格/兌換數 排行', (24, 25), '價格/每兌換'), ('d2', '日 價格/每小時 排行', (26, 27), '價格/每小時')):
-        lab = ['商品名', unit]
-        b.append(panes(id_, t, [(rank_desc(rows, 1, a), lab, '0等'), (rank_desc(rows, 1, c), lab, '滿等')]))
+        lab = ['商品名', unit, '來源']
+        b.append(panes(id_, t, [(rank_desc(rows, 1, a, 0), lab, '0等'), (rank_desc(rows, 1, c, 0), lab, '滿等')]))
     return {'id': 'exch', 'name': '兌換', 'layout': 'tabs', 'blocks': b}
 
 # ---------------- 午夜電波 / Baro ----------------
@@ -325,9 +325,9 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
             res.append(rn(tot))
         ev.append(res)
     evb = {'id': 'ev', 'title': '各來源期望值', 'cols': [{'l': h} for h in ['來源', '週 期望值(0等)', '週 期望值(滿等)', '日 期望值(0等)', '日 期望值(滿等)']], 'rows': ev, 'groupCol': None}
-    lab = ['商品名', '價格/每兌換']
-    rk = panes('rk', '週 價格/每兌換 排行', [(rank_desc(rows, 1, 21), lab, '0等'), (rank_desc(rows, 1, 22), lab, '滿等')])
-    rkd = panes('rkd', '日 價格/每兌換 排行', [(rank_desc(rows, 1, 23), lab, '0等'), (rank_desc(rows, 1, 24), lab, '滿等')]) if exchange else None
+    lab = ['商品名', '價格/每兌換', '來源']
+    rk = panes('rk', '週 價格/每兌換 排行', [(rank_desc(rows, 1, 21, 0), lab, '0等'), (rank_desc(rows, 1, 22, 0), lab, '滿等')])
+    rkd = panes('rkd', '日 價格/每兌換 排行', [(rank_desc(rows, 1, 23, 0), lab, '0等'), (rank_desc(rows, 1, 24, 0), lab, '滿等')]) if exchange else None
     return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk, rkd] if exchange else [main, evb]}
 
 # ---------------- 豆卡 ----------------
@@ -452,6 +452,8 @@ def page_overview(P):
         if srcs and len(srcs) == 1: d['src'] = [srcs[0][0], srcs[0][1]]
         return d
     R, E, PL, EX, AR = (_blocks(P[k]) for k in ('rep', 'endo', 'plain', 'exch', 'arc'))
+    two = lambda b: dict(b, cols=b['cols'][:2], rows=[r[:2] for r in b['rows']])      # 概覽只要 商品名+價格，不帶「來源」欄
+    PL = {k: two(v) for k, v in PL.items()}; EX = {k: (two(v) if k.startswith('w2') else v) for k, v in EX.items()}
     out = [mk('rep0', '週 聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows'], [('rep', 's0', 3)]),
            mk('rep1', '週 聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'], [('rep', 's1', 3)])]
     for _d, _k in zip(out, ('s0', 's1')):
