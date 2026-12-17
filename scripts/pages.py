@@ -393,7 +393,9 @@ def page_endo(cx, snap_rows):
             mu = max(U if isinstance(U, (int, float)) else 0, 1)
             H, I, K, L = wk[3], wk[4], wk[2], wk[5]
             N, O, Q, R = d[1], d[2], d[4], d[5]
-            vals = dict(W=div(mu, H), X=div(S, K), Y=div(V, L), Z=div(T, I), AA=div(mu, N), AB=div(S, Q), AC=div(V, O), AD=div(T, R))
+            # 買家：花白金跟別人買滿級(或0等)的卡再分解 → 按「最低賣價」買 → 每白金換到的核心 = 可兌換核心 / 最低賣價
+            # 賣家：先投入核心把 MOD 升級 → 賣給出價最高的買單 → 每白金要投入的核心 = 需投入核心 / 最高買價
+            vals = dict(W=div(mu, K), X=div(S, H), Y=div(V, I), Z=div(T, L), AA=div(mu, Q), AB=div(S, N), AC=div(V, R), AD=div(T, O))
             if n in special or n in ayatan: vals['W'] = vals['AA'] = None      # 沒有投入，投入相關的數字都不算
             items.append((n, mx, vals))
     def srt(key, only10=False):
@@ -414,12 +416,12 @@ def page_endo(cx, snap_rows):
     conv = {'id': 'conv', 'title': '核心換算表(可兌換/需投入)', 'cols': [{'l': h} for h in head], 'rows': crow[1:], 'groupCol': None}
     conv2 = {'id': 'conv2', 'title': '特殊MOD換算表(安魂/防毒/效價)', 'cols': [{'l': h} for h in ['類型', '名稱', '0', '1', '2', '3']], 'rows': [r + [None] * (6 - len(r)) for r in special_rows], 'groupCol': None}
     conv3 = {'id': 'conv3', 'title': '阿耶檀識塑像換算表', 'cols': [{'l': h} for h in ayatan_head], 'rows': ayatan_rows, 'groupCol': None}
-    b = [two('db', '每日 平均核心/白金 · 買', 'AB', 'AD', '0等最高價', '滿等最高價'),
-         two('ds', '每日 平均核心/白金 · 賣', 'AA', 'AC', '0等最低價', '滿等最低價'),
-         two('wb', '每週 平均核心/白金 · 買', 'X', 'Z', '0等最高價', '滿等最高價'),
-         two('ws', '每週 平均核心/白金 · 賣', 'W', 'Y', '0等最低價', '滿等最低價'),
-         ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
-         ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最高買價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最低賣價(滿等)')]),
+    b = [two('db', '每日 平均核心/白金 · 買', 'AB', 'AD', '0等最低價', '滿等最低價'),
+         two('ds', '每日 平均核心/白金 · 賣', 'AA', 'AC', '0等最高價', '滿等最高價'),
+         two('wb', '每週 平均核心/白金 · 買', 'X', 'Z', '0等最低價', '滿等最低價'),
+         two('ws', '每週 平均核心/白金 · 賣', 'W', 'Y', '0等最高價', '滿等最高價'),
+         ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金換豆子'], '最低賣價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最高買價(滿等)')]),
+         ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最低賣價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最高買價(滿等)')]),
          conv, conv2, conv3]
     return {'id': 'endo', 'name': '豆卡表', 'layout': 'tabs', 'blocks': b}
 
@@ -461,7 +463,7 @@ def page_overview(P):
     out.append(mk('plain', '週 平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None), [('plain', 'pr_0', 2), ('plain', 'pr_1', 2)]))
     ev = [E['vd_0'], E['vd_1'], E['vw_0'], E['vw_1']]
     out.append(mk('endo', '豆卡表', ['滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子', '滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子'],
-                  ['每日(僅十等) 最高買價'] * 2 + ['每日(僅十等) 最低賣價'] * 2 + ['每週(僅十等) 最高買價'] * 2 + ['每週(僅十等) 最低賣價'] * 2, zipcols(ev, None, None), [('endo', 'vd_0', 2), ('endo', 'vd_1', 2), ('endo', 'vw_0', 2), ('endo', 'vw_1', 2)]))
+                  ['每日(僅十等) 最低賣價'] * 2 + ['每日(僅十等) 最高買價'] * 2 + ['每週(僅十等) 最低賣價'] * 2 + ['每週(僅十等) 最高買價'] * 2, zipcols(ev, None, None), [('endo', 'vd_0', 2), ('endo', 'vd_1', 2), ('endo', 'vw_0', 2), ('endo', 'vw_1', 2)]))
     out.append(mk('exch', '週 兌換', ['商品名', '價格/每小時', '商品名', '價格/每小時'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([EX['w2_0'], EX['w2_1']], None, None), [('exch', 'w2_0', 2), ('exch', 'w2_1', 2)]))
     out.append(mk('arc', '賦能組合包', ['各自期望值', '最高買單價格(0等)', '最高買單價格(滿等)', '最高買單價格(0等)', '最高買單價格(滿等)'],
                   [None, '期望值 週 價格/兌換數', '期望值 週 價格/兌換數', '期望值 日 價格/兌換數', '期望值 日 價格/兌換數'], AR['ev']['rows'], [('arc', 'ev', 5)]))
