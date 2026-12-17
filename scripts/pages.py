@@ -400,14 +400,17 @@ def page_endo(cx, snap_rows):
             items.append((n, mx, vals))
     def srt(key, only10=False):
         rows = [[n, v[key]] for n, mx, v in items if (not only10 or (mx == 10 and v[key] is not None))]
-        withv = sorted([x for x in rows if x[1] is not None], key=lambda x: -x[1])
+        # 投入豆子/白金(賣家)：數字越小越划算 → 由小到大；換豆子/白金(買家)：越大越划算 → 由大到小
+        inv = key in ('W', 'Y', 'AA', 'AC')
+        withv = sorted([x for x in rows if x[1] is not None and not (inv and x[1] == 0)], key=(lambda x: x[1]) if inv else (lambda x: -x[1]))
         out = withv      # 沒有數字的列不放進網站資料
         return [[a, rn(b)] for a, b in out]
     nm = ['名稱', '核心/白金']
     def two(id_, title, a, b, la, lb):
-        return {'id': id_, 'title': title, 'panes': [
-            {'id': f'{id_}_0', 'title': f'{title} · {la}', 'cols': [{'l': l} for l in nm], 'rows': srt(a), 'groupCol': None, 'key': [1]},
-            {'id': f'{id_}_1', 'title': f'{title} · {lb}', 'cols': [{'l': l} for l in nm], 'rows': srt(b), 'groupCol': None, 'key': [1]}]}
+        ps = []
+        if a: ps.append({'id': f'{id_}_0', 'title': f'{title} · {la}', 'cols': [{'l': l} for l in nm], 'rows': srt(a), 'groupCol': None, 'key': [1]})
+        if b: ps.append({'id': f'{id_}_1', 'title': f'{title} · {lb}', 'cols': [{'l': l} for l in nm], 'rows': srt(b), 'groupCol': None, 'key': [1]})
+        return {'id': id_, 'title': title, 'panes': ps}      # 賣家 0 等不用投入核心，沒有意義 → 只放滿等 (a=None)
     def ten(id_, title, specs):
         return {'id': id_, 'title': title, 'panes': [{'id': f'{id_}_{i}', 'title': f'{title} · {sub}', 'cols': [{'l': l} for l in labs], 'rows': srt(k, True), 'groupCol': None, 'key': [1]} for i, (k, labs, sub) in enumerate(specs)]}
     head = [str(x) if x is not None else '' for x in [num(x) if num(x) is not None else '' for x in conv_rows[0][:12]]]
@@ -417,9 +420,9 @@ def page_endo(cx, snap_rows):
     conv2 = {'id': 'conv2', 'title': '特殊MOD換算表(安魂/防毒/效價)', 'cols': [{'l': h} for h in ['類型', '名稱', '0', '1', '2', '3']], 'rows': [r + [None] * (6 - len(r)) for r in special_rows], 'groupCol': None}
     conv3 = {'id': 'conv3', 'title': '阿耶檀識塑像換算表', 'cols': [{'l': h} for h in ayatan_head], 'rows': ayatan_rows, 'groupCol': None}
     b = [two('db', '每日 平均核心/白金 · 買', 'AB', 'AD', '0等最低價', '滿等最低價'),
-         two('ds', '每日 平均核心/白金 · 賣', 'AA', 'AC', '0等最高價', '滿等最高價'),
+         two('ds', '每日 平均核心/白金 · 賣', None, 'AC', '0等最高價', '滿等最高價'),
          two('wb', '每週 平均核心/白金 · 買', 'X', 'Z', '0等最低價', '滿等最低價'),
-         two('ws', '每週 平均核心/白金 · 賣', 'W', 'Y', '0等最高價', '滿等最高價'),
+         two('ws', '每週 平均核心/白金 · 賣', None, 'Y', '0等最高價', '滿等最高價'),
          ten('vd', '每日(僅十等)', [('AD', ['名稱', '每白金換豆子'], '最低賣價(滿等)'), ('AC', ['名稱', '每白金投入豆子'], '最高買價(滿等)')]),
          ten('vw', '每週(僅十等)', [('Z', ['名稱', '每白金換豆子'], '最低賣價(滿等)'), ('Y', ['名稱', '每白金投入豆子'], '最高買價(滿等)')]),
          conv, conv2, conv3]
