@@ -265,9 +265,9 @@ def page_newitems(cx, snap_rows, days=7):
             cols.append({'l': l, 'g': gk, 'grp': grp})
     return {'id': 'new', 'name': '新商品', 'blocks': [{'id': 'main', 'title': '新商品（資料最久不超過一週）', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
-# ---------------- Prime重生（入庫核桃 + Prime 戰甲／武器，可挑選，欄位同新商品） ----------------
+# ---------------- Prime重生（入庫、出庫核桃 + Prime 戰甲／武器，可挑選，欄位同新商品） ----------------
 def page_prime(cx, snap_rows):
-    """入手方式含「入庫核桃」的遺物，加上 Prime 戰甲／武器 (標籤有 prime，且有 warframe 或 weapon，排除 MOD)。
+    """入手方式含「入庫核桃」「出庫核桃」的遺物，加上 Prime 戰甲／武器 (標籤有 prime，且有 warframe 或 weapon，排除 MOD)。
     沒有兌換物欄位，欄位與新商品相同；可挑選，勾選結果存在瀏覽器。"""
     live = {cx.n((r[1] or '').strip()) for r in snap_rows}
     relics, primes, seen = [], [], set()
@@ -275,7 +275,7 @@ def page_prime(cx, snap_rows):
         n = cx.n(r[0].strip())
         if not n or n in seen or n not in live: continue
         tags, srcs = [t.strip() for t in r[1:7]], [x.strip() for x in r[7:]]
-        if '入庫核桃' in srcs: relics.append(n); seen.add(n)
+        if '入庫核桃' in srcs or '出庫核桃' in srcs: relics.append(n); seen.add(n)
         elif 'prime' in tags and ('warframe' in tags or 'weapon' in tags) and 'mod' not in tags: primes.append(n); seen.add(n)
     rows = []
     for n in relics + primes:
