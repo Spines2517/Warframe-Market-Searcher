@@ -585,9 +585,15 @@ function renderSide(){
     d.appendChild(b);box.appendChild(d)});
 }
 $('#rall').onclick=()=>{S.hidden={};save();renderSide();renderBlocks()};
-$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({hidden:S.hidden},null,1)],{type:'application/json'}));a.download='wfm_hidden_backup.json';a.click()};
+/* 備份：隱藏的項目、隱藏的頁面／小頁面、頁面順序、挑選的名單、最少買賣單／最低值、週日開關、封面設定、分析頁設定 */
+const BK_KEYS=['hidden','navHide','navOrder','blkHide','blkOrder','pk','minB','minS','minV','groups','cvc','cvr','hist','opp'];
+$('#exp').onclick=()=>{const o={v:2,saved:new Date().toISOString()};BK_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});
+  const d=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+  a.download='wfm_backup_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';a.click()};
 $('#imp').onclick=()=>$('#impf').click();
-$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{Object.assign(S.hidden,JSON.parse(t).hidden||{});save();renderSide();renderBlocks()}catch(err){alert('檔案格式不正確')}});e.target.value=''};
+$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!=='object')throw 0;
+  BK_KEYS.forEach(k=>{if(o[k]===undefined)return;if(k==='hidden')Object.assign(S.hidden,o.hidden||{});else S[k]=o[k]});   /* 隱藏項目沿用「合併」，其餘整組還原 */
+  save();location.reload()}catch(err){alert('檔案格式不正確')}});e.target.value=''};
 
 /* ---------- 自動滾動：同頁所有垂直列表同步 ---------- */
 let sc={on:false,spd:1,t:0,last:0,wait:0,raf:0};
@@ -866,7 +872,7 @@ function blockEl(p,b){
       if(pk&&pk.mode==='list')return !!pk.sel[r[1]];
       if(!gMulti&&S.hidden[hkey(p,b,r)])return false;
       if(gs&&String(r[b.groupCol])!==gs)return false;
-      if(!gMulti&&!passCount(b,r))return false;
+      if(!gMulti&&p.id!=='new'&&!passCount(b,r))return false;      /* 新商品頁不受最少買單／賣單影響 */
       if(b.key){const v=kv(r);if(v==null||v<(S.minV[key]||0))return false}
       if(query&&!gMulti){const h=r.map(v=>v==null?'':String(v)).join(' ').toLowerCase()+' '+r.map(v=>typeof v==='string'?conv(v,'s')+' '+conv(v,'e'):'').join(' ').toLowerCase();if(!h.includes(query))return false}
       return true});
