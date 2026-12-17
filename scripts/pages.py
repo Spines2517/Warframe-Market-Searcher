@@ -168,7 +168,8 @@ def page_plain(cx):
     items = [item_row(cx, r[0].strip(), cx.n(r[1].strip())) for r in readcsv(os.path.join(cx.M, 'plains.csv')) if r[1].strip()]
     main = {'id': 'main', 'title': '商品明細', 'cols': base_cols(), 'rows': items, 'groupCol': 0}
     lab = ['商品名', '價格']
-    pr = panes('pr', '平原資源價格', [(rank_desc(items, 1, 4), lab, '0等'), (rank_desc(items, 1, 6), lab, '滿等')])
+    pr = panes('pr', '週 平原資源價格', [(rank_desc(items, 1, 4), lab, '0等'), (rank_desc(items, 1, 6), lab, '滿等')])
+    prd = panes('prd', '日 平原資源價格', [(rank_desc(items, 1, 12), lab, '0等'), (rank_desc(items, 1, 14), lab, '滿等')])
     # 保育活動等：各來源(有買價的)列出 商品名… 再接 價格…
     srcs, seen = ['來源'], {'來源'}
     for it in items:
@@ -178,8 +179,8 @@ def page_plain(cx):
         sel = [it for it in items if it[0] == s and it[2] not in (None, 0)]
         raw.append([s] + [it[1] for it in sel] + [it[4] for it in sel])
     wd = max(len(x) for x in raw); raw = [x + [None] * (wd - len(x)) for x in raw]
-    rawb = {'id': 'raw', 'title': '保育活動等(原樣)', 'cols': [{'l': ''} for _ in range(wd)], 'rows': raw, 'groupCol': None, 'noHeader': True}
-    return {'id': 'plain', 'name': '平原資源相關', 'layout': 'tabs', 'blocks': [main, pr, rawb]}
+    rawb = {'id': 'raw', 'title': '週 保育活動等(原樣)', 'cols': [{'l': ''} for _ in range(wd)], 'rows': raw, 'groupCol': None, 'noHeader': True}
+    return {'id': 'plain', 'name': '平原資源相關', 'layout': 'tabs', 'blocks': [main, pr, prd, rawb]}
 
 # ---------------- 兌換 ----------------
 def page_exchange(cx):
@@ -201,7 +202,7 @@ def page_exchange(cx):
     main = {'id': 'main', 'title': '商品明細', 'cols': cols, 'rows': rows, 'groupCol': 0}
     items = {'id': 'items', 'title': '兌換物資源效率', 'cols': [{'l': h} for h in ['兌換物', '名稱', '一輪平均可獲得', '一小時可打幾輪', '一小時平均獲得', '備註']], 'rows': res_rows, 'groupCol': None}
     b = [main, items]
-    for id_, t, (a, c), unit in (('w1', '週 價格/兌換數 排行', (20, 21), '價格/每兌換'), ('w2', '週 價格/每小時 排行', (22, 23), '價格/每小時'), ('d2', '日 價格/每小時 排行', (26, 27), '價格/每小時')):
+    for id_, t, (a, c), unit in (('w1', '週 價格/兌換數 排行', (20, 21), '價格/每兌換'), ('w2', '週 價格/每小時 排行', (22, 23), '價格/每小時'), ('d1', '日 價格/兌換數 排行', (24, 25), '價格/每兌換'), ('d2', '日 價格/每小時 排行', (26, 27), '價格/每小時')):
         lab = ['商品名', unit]
         b.append(panes(id_, t, [(rank_desc(rows, 1, a), lab, '0等'), (rank_desc(rows, 1, c), lab, '滿等')]))
     return {'id': 'exch', 'name': '兌換', 'layout': 'tabs', 'blocks': b}
@@ -319,8 +320,9 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
         ev.append(res)
     evb = {'id': 'ev', 'title': '各來源期望值', 'cols': [{'l': h} for h in ['來源', '週 期望值(0等)', '週 期望值(滿等)', '日 期望值(0等)', '日 期望值(滿等)']], 'rows': ev, 'groupCol': None}
     lab = ['商品名', '價格/每兌換']
-    rk = panes('rk', '價格/每兌換 排行', [(rank_desc(rows, 1, 21), lab, '0等'), (rank_desc(rows, 1, 22), lab, '滿等')])
-    return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk] if exchange else [main, evb]}
+    rk = panes('rk', '週 價格/每兌換 排行', [(rank_desc(rows, 1, 21), lab, '0等'), (rank_desc(rows, 1, 22), lab, '滿等')])
+    rkd = panes('rkd', '日 價格/每兌換 排行', [(rank_desc(rows, 1, 23), lab, '0等'), (rank_desc(rows, 1, 24), lab, '滿等')]) if exchange else None
+    return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk, rkd] if exchange else [main, evb]}
 
 # ---------------- 豆卡 ----------------
 def page_endo(cx, snap_rows):
@@ -444,13 +446,13 @@ def page_overview(P):
         if srcs and len(srcs) == 1: d['src'] = [srcs[0][0], srcs[0][1]]
         return d
     R, E, PL, EX, AR = (_blocks(P[k]) for k in ('rep', 'endo', 'plain', 'exch', 'arc'))
-    out = [mk('rep0', '聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows'], [('rep', 's0', 3)]),
-           mk('rep1', '聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'], [('rep', 's1', 3)])]
-    out.append(mk('plain', '平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None), [('plain', 'pr_0', 2), ('plain', 'pr_1', 2)]))
+    out = [mk('rep0', '週 聲望 · 0等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s0']['rows'], [('rep', 's0', 3)]),
+           mk('rep1', '週 聲望 · 滿等', ['入手方式', '每白金/聲望', '名稱'], [None] * 3, R['s1']['rows'], [('rep', 's1', 3)])]
+    out.append(mk('plain', '週 平原資源相關', ['商品名', '價格', '商品名', '價格'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([PL['pr_0'], PL['pr_1']], None, None), [('plain', 'pr_0', 2), ('plain', 'pr_1', 2)]))
     ev = [E['vd_0'], E['vd_1'], E['vw_0'], E['vw_1']]
     out.append(mk('endo', '豆卡表', ['滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子', '滿等', '每白金換多少豆子', '滿等', '每白金投入多少豆子'],
                   ['每日(僅十等) 最高買價'] * 2 + ['每日(僅十等) 最低賣價'] * 2 + ['每週(僅十等) 最高買價'] * 2 + ['每週(僅十等) 最低賣價'] * 2, zipcols(ev, None, None), [('endo', 'vd_0', 2), ('endo', 'vd_1', 2), ('endo', 'vw_0', 2), ('endo', 'vw_1', 2)]))
-    out.append(mk('exch', '兌換', ['商品名', '價格/每小時', '商品名', '價格/每小時'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([EX['w2_0'], EX['w2_1']], None, None), [('exch', 'w2_0', 2), ('exch', 'w2_1', 2)]))
+    out.append(mk('exch', '週 兌換', ['商品名', '價格/每小時', '商品名', '價格/每小時'], ['最高買單價格(0等)'] * 2 + ['最高買單價格(滿等)'] * 2, zipcols([EX['w2_0'], EX['w2_1']], None, None), [('exch', 'w2_0', 2), ('exch', 'w2_1', 2)]))
     out.append(mk('arc', '賦能組合包', ['各自期望值', '最高買單價格(0等)', '最高買單價格(滿等)', '最高買單價格(0等)', '最高買單價格(滿等)'],
                   [None, '期望值 週 價格/兌換數', '期望值 週 價格/兌換數', '期望值 日 價格/兌換數', '期望值 日 價格/兌換數'], AR['ev']['rows'], [('arc', 'ev', 5)]))
     return {'id': 'video', 'name': '概覽', 'layout': 'row', 'blocks': out}
