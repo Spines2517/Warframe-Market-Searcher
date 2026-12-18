@@ -251,8 +251,8 @@ def page_highlight(cx, snap_rows):
             'blocks': [{'id': 'main', 'title': '本週重點', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
 # ---------------- 新商品（資料最久不超過 N 天） ----------------
-def page_newitems(cx, snap_rows, days=7):
-    """第一筆資料距今不超過 days 天的商品 (含舊歷史資料；剛上架/剛出現掛單的新商品)。"""
+def page_newitems(cx, snap_rows, days=60, default=7):
+    """第一筆資料距今不超過 days 天的商品全部放進頁面，並附上每件商品的天數 age；網站上的「天數」欄決定實際顯示幾天內的（預設 default 天）。"""
     st = cx.S; today = cx.today
     first = {}
     for n in st.names():
@@ -262,15 +262,15 @@ def page_newitems(cx, snap_rows, days=7):
                 first[n] = st.dates[i]; break
     live = {cx.n((r[1] or '').strip()) for r in snap_rows}
     new = sorted((n for n, d in first.items() if (today - d).days <= days and n in live), key=lambda n: (-first[n].toordinal(), n))
-    rows = []
+    rows = []; age = {}
     for n in new:
         it = item_row(cx, '新商品', n)
-        rows.append(['新商品', n] + it[2:8] + it[10:16])
+        rows.append(['新商品', n] + it[2:8] + it[10:16]); age[n] = (today - first[n]).days
     cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}]
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in BASE[:6]:
             cols.append({'l': l, 'g': gk, 'grp': grp})
-    return {'id': 'new', 'name': '新商品', 'blocks': [{'id': 'main', 'title': '新商品（資料最久不超過一週）', 'cols': cols, 'rows': rows, 'groupCol': None}]}
+    return {'id': 'new', 'name': '新商品', 'blocks': [{'id': 'main', 'title': '新商品', 'cols': cols, 'rows': rows, 'groupCol': None, 'age': age, 'ageDefault': default}]}
 
 # ---------------- Prime重生（入庫、出庫核桃 + Prime 戰甲／武器，可挑選，欄位同新商品） ----------------
 def page_prime(cx, snap_rows):
